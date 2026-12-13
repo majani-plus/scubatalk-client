@@ -19,13 +19,12 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-          cache: npm
           registry-url: https://registry.npmjs.org
       - run: npm ci
       # Opens a "Version packages" PR from pending changesets; publishing happens when that PR merges.
-      - uses: changesets/action@v1
+      # Publishing uses npm trusted publishing (OIDC, id-token above): no npm token is stored anywhere.
+      - uses: changesets/action@v2
         with:
-          version: npx changeset version
-          publish: npm run release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          version-script: npx changeset version
+          publish-script: npm run release
+          github-token: ${{ secrets.GITHUB_TOKEN }}
