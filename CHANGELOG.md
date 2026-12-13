@@ -4,6 +4,12 @@ Versions before 0.5.0 were development milestones and weren't published.
 
 ## Unreleased
 
+## 0.5.1
+
+### Patch Changes
+
+- ebbc33e: README: npm, CI and licence badges. First release published from GitHub Actions with npm provenance.
+
 ## 0.5.0 (2026-12-13)
 
 First release on npm.
