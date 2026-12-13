@@ -23,7 +23,7 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: npm ci
       # Opens a "Version packages" PR from pending changesets; publishing happens when that PR merges.
-      - uses: changesets/action@v1
+      - uses: changesets/action@v2
         with:
           version: npx changeset version
           publish: npm run release
