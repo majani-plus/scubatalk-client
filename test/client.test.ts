@@ -236,16 +236,43 @@ test('attachments: upload into a form, inline markup, delete', async () => {
   await db.attachments.delete(form, 9);
 });
 
-test('avatar upload reads the reply without a status field', async () => {
+// The reply's `avatars` are rendered snippets by size, not URLs (shape from a live upload, anonymised).
+const avatarHtml = (size: string, img: string) =>
+  `<a href="/community/members/member7.1007/" class="avatar avatar--${size}" data-user-id="1007" data-xf-init="member-tooltip">\n\t\t\t${img} \n\t\t</a>`;
+
+test('avatar upload reads the reply without a status field; image URLs come out of the avatar snippets', async () => {
   const { db } = make([
     [
       'POST',
       '/account/avatar',
-      () => reply.json({ userId: 1, avatars: { o: '/community/o.jpg', s: '/community/s.jpg' }, cropX: 35, cropY: 0 }),
+      () =>
+        reply.json({
+          userId: 1007,
+          avatars: {
+            o: avatarHtml('o', '<img src="/community/data/avatars/o/1/1007.jpg?5" alt="member7" width="384" height="384" />'),
+            m: avatarHtml(
+              'm',
+              '<img src="/community/data/avatars/m/1/1007.jpg?5" srcset="/community/data/avatars/l/1/1007.jpg?5 2x" alt="member7" />',
+            ),
+            l: avatarHtml(
+              'l',
+              '<img srcset="/community/data/avatars/l/1/1007.jpg?5 1x, /community/data/avatars/h/1/1007.jpg?5 2x" alt="member7" />',
+            ),
+            h: avatarHtml('h', '<img src="javascript:alert(1)" alt="member7" />'),
+            s: '<span class="avatar avatar--s avatar--default avatar--default--dynamic" data-user-id="1007"><span class="avatar-u1007-s" role="img" aria-label="member7">M</span></span>',
+          },
+          cropX: 35,
+          cropY: 0,
+        }),
     ],
   ]);
   const r = await db.account.uploadAvatar(new Blob(['x'], { type: 'image/jpeg' }), 'me.jpg', { cropX: 35 });
-  assert.equal(r.urls.o, `${BASE}/o.jpg`);
+  assert.deepEqual(r.urls, {
+    o: `${BASE}/data/avatars/o/1/1007.jpg?5`,
+    m: `${BASE}/data/avatars/m/1/1007.jpg?5`,
+    // No src: the largest srcset entry.
+    l: `${BASE}/data/avatars/h/1/1007.jpg?5`,
+  });
   assert.equal(r.cropX, 35);
 });
 

@@ -86,7 +86,7 @@ await db.account.setBannerPosition(60);
 await db.account.removeBanner();
 ```
 
-`uploadAvatar` returns the new avatar URLs by size, plus the crop offsets. The crop offsets are what the site's drag-to-crop sends, and they default to 0. `positionY` runs from 0 (top) to 100 (bottom) and defaults to 50. There's no avatar removal method.
+`uploadAvatar` and `setAvatarCrop` return the new avatar image URLs by size (`o`, `h`, `l`, `m`, `s`), plus the crop offsets. A size with no image (the default letter avatar) is left out. The crop offsets are what the site's drag-to-crop sends, and they default to 0. `positionY` runs from 0 (top) to 100 (bottom) and defaults to 50. There's no avatar removal method.
 
 `setAvatarCrop` and `setBannerPosition` were built from the site's forms and tested on the mock site only.
 

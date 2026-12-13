@@ -1,6 +1,7 @@
 // 0.3 coverage: account settings, media gallery, resources, push, and extra methods on the core namespaces.
 // Built only on public primitives (request, ajax, page), like any extension.
 import type { CallOptions, ScubaTalk, WriteOptions } from './client.ts';
+import { safeUrl } from './content.ts';
 import { ScubaTalkError } from './errors.ts';
 import { type FormChanges, type FormModel, formBody, parseForm } from './forms.ts';
 import { absUrl, dom, parseNode, parsePollResults, parseReplyForm, parseThreadList, routeId } from './parse.ts';
@@ -54,6 +55,27 @@ import type {
 const sitePath = (db: ScubaTalk, action: string) => action.replace(new URL(db.baseUrl).pathname, '') || '/';
 const bool = (v: string | string[] | undefined) => (Array.isArray(v) ? v.length > 0 : !!v && v !== '0');
 const inner = (name: string) => name.match(/\[([^\]]+)\]/)?.[1] ?? name;
+
+/**
+ * The avatar reply's `avatars` map: by size (`o`, `h`, `l`, `m`, `s`), the avatar as the site renders it
+ * (`<a …><img src="…" srcset="… 2x"></a>`), not a URL. Keeps each size's image URL (its `src`, else the
+ * largest `srcset` entry); a default letter avatar has no image and is left out.
+ */
+function avatarUrls(avatars: unknown): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (!avatars || typeof avatars !== 'object') return out;
+  for (const [size, snippet] of Object.entries(avatars)) {
+    const img = dom(String(snippet)).querySelector('img');
+    const srcset = (img?.getAttribute('srcset') ?? '')
+      .split(',')
+      .map((c) => c.trim().split(/\s+/))
+      .filter(([u]) => u)
+      .sort((a, b) => Number.parseFloat(b[1] ?? '1') - Number.parseFloat(a[1] ?? '1'));
+    const url = safeUrl(img?.getAttribute('src') || srcset[0]?.[0]);
+    if (url) out[size] = url;
+  }
+  return out;
+}
 
 // ---------------------------------------------------------------- generic forms
 
@@ -516,9 +538,8 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
         { use_custom: 1, avatar_crop_x: opts.cropX ?? 0, avatar_crop_y: opts.cropY ?? 0, upload: asFile(file, filename) },
         opts,
       );
-      const avatars = (r.avatars ?? {}) as Record<string, string>;
       return {
-        urls: Object.fromEntries(Object.entries(avatars).map(([k, v]) => [k, absUrl(v)])),
+        urls: avatarUrls(r.avatars),
         cropX: r.cropX as number,
         cropY: r.cropY as number,
       };
@@ -556,9 +577,8 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
         ...call(o),
         parse: (x) => x.json!,
       });
-      const avatars = (r.avatars ?? {}) as Record<string, string>;
       return {
-        urls: Object.fromEntries(Object.entries(avatars).map(([k, v]) => [k, absUrl(v)])),
+        urls: avatarUrls(r.avatars),
         cropX: r.cropX as number,
         cropY: r.cropY as number,
       };

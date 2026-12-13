@@ -328,7 +328,15 @@ test('watch modes: forum notify none, watched forums report how; bookmark labels
     [
       'POST',
       '/account/avatar',
-      () => reply.json({ userId: 7, avatars: { o: '/community/data/avatars/o/0/7.jpg?2' }, cropX: 12, cropY: 30 }),
+      () =>
+        reply.json({
+          userId: 7,
+          avatars: {
+            o: '<a href="/community/members/me.7/" class="avatar avatar--o"><img src="/community/data/avatars/o/0/7.jpg?2" alt="me" /></a>',
+          },
+          cropX: 12,
+          cropY: 30,
+        }),
     ],
     ['POST', '/account/banner', ok],
     ['GET', '/posts/8/reactions', () => reply.html(fx('post-reactions.html'))],
