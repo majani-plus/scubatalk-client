@@ -44,7 +44,17 @@ export function createMockSite(routes: MockRoute[], opts: { basePath?: string } 
       );
     const call = (counts.get(route) ?? 0) + 1;
     counts.set(route, call);
-    return route[2](req, { call });
+    const res = Promise.resolve(route[2](req, { call }));
+    // Abort like real fetch, from the caller's signal. `req.signal` alone isn't enough: undici follows the
+    // caller's signal through a WeakRef, so once `req` is garbage-collected its signal never fires.
+    const signal = init?.signal ?? (input instanceof Request ? input.signal : undefined);
+    if (!signal) return res;
+    return new Promise<Response>((resolve, reject) => {
+      const onAbort = () => reject(signal.reason);
+      if (signal.aborted) return onAbort();
+      signal.addEventListener('abort', onAbort, { once: true });
+      res.then(resolve, reject).finally(() => signal.removeEventListener('abort', onAbort));
+    });
   };
   return {
     fetch: fetchFn as typeof fetch,

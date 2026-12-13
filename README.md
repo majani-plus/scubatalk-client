@@ -5,7 +5,7 @@
 [![CI](https://github.com/majani-plus/scubatalk-client/actions/workflows/ci.yml/badge.svg)](https://github.com/majani-plus/scubatalk-client/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-> **Unofficial.** ScubaTalk isn't affiliated with or endorsed by ScubaBoard. Posts and usernames belong to ScubaBoard and its members. The SDK is part of ScubaTalk, an open-source (MIT) community project published by Majani Plus, with no ads, no tracking and no product promotion. Use it the way a person uses the site, and follow ScubaBoard's rules ([being a good citizen](#being-a-good-citizen)).
+> **Unofficial.** ScubaTalk isn't affiliated with or endorsed by ScubaBoard. Posts and usernames belong to ScubaBoard and its members. The SDK is part of ScubaTalk, an open-source (MIT) community project published by Majani Plus, with no ads, no tracking and no product promotion. Use it the way a person uses the site, and follow ScubaBoard's rules ([being a good citizen](#being-a-good-citizen)). It comes with no warranty, and you're responsible for how you use it: read the [disclaimer](DISCLAIMER.md).
 
 **Guides:** [getting started](docs/guides/getting-started.md), [authentication](docs/guides/authentication.md), [reading](docs/guides/reading.md), [writing safely](docs/guides/writing.md), [conversations](docs/guides/conversations.md), [alerts and push](docs/guides/alerts-and-push.md), [chat](docs/guides/chat.md), [account and settings](docs/guides/account.md), [errors and retries](docs/guides/errors.md), [testing with the mock site](docs/guides/testing.md), [being a good citizen](docs/guides/good-citizen.md). They will also be published at [scubatalk.app/sdk](https://scubatalk.app/sdk).
 
@@ -279,4 +279,4 @@ SB_LOGIN=… SB_PASSWORD=… npm run test:live   # opt-in; add -- --writes for r
 
 ## License
 
-[MIT](LICENSE) © Majani Plus LLC and contributors. Posts and usernames returned by the SDK belong to ScubaBoard and its members.
+[MIT](LICENSE) © Majani Plus LLC and contributors. Posts and usernames returned by the SDK belong to ScubaBoard and its members. See the [disclaimer and responsible use](DISCLAIMER.md): provided as is, with no warranty or liability, and you're responsible for how you use it.

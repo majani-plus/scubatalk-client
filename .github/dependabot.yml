@@ -4,8 +4,15 @@ updates:
     directory: /
     schedule: { interval: weekly }
     cooldown: { default-days: 14 }
+    ignore:
+      # Until typedoc supports TypeScript 7 (its peer range stops at 6.0.x, so `npm ci` fails).
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
     groups:
-      dev-dependencies: { dependency-type: development }
+      # Minor and patch dev updates in one PR; majors come one PR each, so one breaking change can't block the rest.
+      dev-dependencies:
+        dependency-type: development
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }

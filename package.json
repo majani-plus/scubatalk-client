@@ -10,16 +10,20 @@
     "xenforo",
     "sdk",
     "client",
-    "react-native"
+    "react-native",
+    "scubatalk",
+    "typescript"
   ],
   "license": "MIT",
-  "author": "majani-plus",
+  "author": "Majani Plus",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/majani-plus/scubatalk-client.git"
   },
-  "homepage": "https://github.com/majani-plus/scubatalk-client#readme",
-  "bugs": "https://github.com/majani-plus/scubatalk-client/issues",
+  "homepage": "https://scubatalk.app/sdk",
+  "bugs": {
+    "url": "https://github.com/majani-plus/scubatalk-client/issues"
+  },
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -40,6 +44,7 @@
   "files": [
     "dist",
     "src",
+    "DISCLAIMER.md",
     "!src/**/*.test.ts"
   ],
   "engines": {

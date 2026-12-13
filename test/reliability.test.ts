@@ -1,6 +1,8 @@
 // Errors, retries, deadlines, cancellation, CSRF/session recovery, write verification, cookie scoping, extensions.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { setFlagsFromString } from 'node:v8';
+import { runInNewContext } from 'node:vm';
 import { classifyResponse } from '../src/classify.ts';
 import { defaultErrorPhrases, defineExtension, isScubaTalkError, recordMiddleware, ScubaTalk, type ScubaTalkError } from '../src/index.ts';
 import { createMockSite, type MockRoute, page, reply } from '../src/testing.ts';
@@ -150,6 +152,19 @@ test('attempt timeout is retried; overall deadline stops everything', async () =
 
   const never = make([['GET', '/never/', (r) => reply.hang(r)]], { attemptTimeout: 1000, timeout: 50 });
   await assert.rejects(never.db.page('/never/'), code('TIMEOUT'));
+});
+
+test('mock site aborts a hung request even after the Request is garbage-collected', { timeout: 5000 }, async () => {
+  setFlagsFromString('--expose-gc');
+  const gc = runInNewContext('gc') as () => void;
+  const site = createMockSite([['GET', '/never/', (r) => reply.hang(r)]]);
+  const ctl = new AbortController();
+  const pending = site.fetch(`${BASE}/never/`, { signal: ctl.signal });
+  site.requests.length = 0; // drop the recorded clone too
+  await new Promise((r) => setTimeout(r, 0));
+  gc();
+  ctl.abort(new Error('stop'));
+  await assert.rejects(pending, /stop/);
 });
 
 test('caller abort cancels in flight and is not retried', async () => {

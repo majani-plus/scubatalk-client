@@ -4,6 +4,7 @@ Not yet published to npm. Versions below are development milestones before the f
 
 ## Unreleased
 
+- `createMockSite` aborts a pending handler from the caller's signal, like real `fetch`. `reply.hang` could otherwise hang forever once the `Request` was garbage-collected (seen on Node 22).
 - `account.ignored({ page })` pages through the ignore list.
 - Chat polls report likes on existing messages (`ChatUpdate.likes`).
 - Quotes in sent messages keep their BBCode brackets (only `"` is escaped), pinned by a test.
