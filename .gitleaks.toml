@@ -1,0 +1,7 @@
+# gitleaks config: default rules, plus values that are public by design.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "ScubaBoard's Web Push application server key (VAPID public key): served to every visitor, not a secret"
+regexes = ['''BNvCp2eZacrdjp5Ek5wR7EPUCOSnAcpWjynF_BYNAljiwQKzZsarbSkoBso1gG3pKVG1szz_v87zJH__X32ub1Y''']
