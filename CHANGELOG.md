@@ -4,6 +4,12 @@ Versions before 0.5.0 were development milestones and weren't published.
 
 ## Unreleased
 
+## 0.6.1
+
+### Patch Changes
+
+- 1b54562: `account.uploadAvatar` and `account.setAvatarCrop` return real image URLs in `urls`. The site sends each size as a rendered `<a><img></a>` snippet, which was passed through as a broken URL; the SDK now takes the image's `src` (or its largest `srcset` entry) and leaves out sizes without an image.
+
 ## 0.6.0
 
 ### Minor Changes
