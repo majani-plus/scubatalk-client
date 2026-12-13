@@ -1,5 +1,7 @@
 # ScubaTalk SDK
 
+[![npm](https://img.shields.io/npm/v/scubatalk-client)](https://www.npmjs.com/package/scubatalk-client) [![CI](https://github.com/majani-plus/scubatalk-client/actions/workflows/ci.yml/badge.svg)](https://github.com/majani-plus/scubatalk-client/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 **A TypeScript SDK for ScubaBoard** (package `scubatalk-client`). Log in, browse forums, read threads, post, react, upload media, search, and handle alerts and direct messages. It has typed errors, automatic retries, safe writes, and runs on React Native, Node, Bun and Deno.
 
 [![CI](https://github.com/majani-plus/scubatalk-client/actions/workflows/ci.yml/badge.svg)](https://github.com/majani-plus/scubatalk-client/actions/workflows/ci.yml)
