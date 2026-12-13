@@ -60,7 +60,7 @@ try {
 
 ## Writes and `outcome`
 
-Idempotent writes (settings saves, avatar and banner uploads, password and email changes, push subscribe and unsubscribe, `alerts.markAllRead`, chat `setStatus`, edits, watches) are retried like reads. Other writes are never blindly retried. Flood control and maintenance are the exception: the site refused the request, so it's retried after the wait even for writes.
+Idempotent writes (settings saves, avatar and banner uploads, password and email changes, push subscribe and unsubscribe, `alerts.markAllRead`, `alerts.setRead`, chat `setStatus`, edits, watches) are retried like reads. Other writes are never blindly retried. Flood control and maintenance are the exception: the site refused the request, so it's retried after the wait even for writes.
 
 When a non-idempotent write fails in a way that leaves it unclear whether it was saved (`NETWORK`, `TIMEOUT`, `SERVER` or `UNEXPECTED_RESPONSE`), what happens depends on the method.
 

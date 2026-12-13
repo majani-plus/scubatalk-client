@@ -24,7 +24,7 @@ Each `Alert` has:
 
 | Field    | Meaning                                                                 |
 | -------- | ----------------------------------------------------------------------- |
-| `id`     | Alert id (for `toggleRead`)                                             |
+| `id`     | Alert id (for `setRead` and `toggleRead`)                               |
 | `unread` | Not read yet                                                            |
 | `user`   | Who caused it (`{ id, name, url, avatarUrl? }`), when there is someone  |
 | `text`   | Plain text, e.g. "divebuddy updated the resource Reef Planner." |
@@ -40,10 +40,11 @@ Pass `url` to `resolveLink` to open the right screen in your app (see [Reading](
 
 ```ts
 await db.alerts.markAllRead(); // everything
+await db.alerts.setRead(a.id, true); // one alert read (false: unread)
 await db.alerts.toggleRead(a.id); // flip one between read and unread
 ```
 
-Both return nothing. `toggleRead` flips the current state, so check `a.unread` first if you want "mark as read" rather than "toggle".
+All three return nothing. `setRead` sets the state you ask for, like the site's own alert list, so it's safe to repeat and is retried like a read: use it when someone opens an alert. `toggleRead` flips whatever the site has, so an alert the site has already marked read flips back to unread.
 
 ## Unread counts and the `visitor` event
 

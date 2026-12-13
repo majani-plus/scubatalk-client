@@ -827,6 +827,22 @@ export function createResources(db: ScubaTalk) {
         ...call(o),
       });
     },
+    /**
+     * Mark one alert read (`read: true`) or unread, as the site's own alert list does (`unread=0|1`).
+     * Safe to repeat, so it's retried like a read. Prefer it to `toggleRead`, which flips whatever the site has.
+     */
+    async setRead(alertId: number, read: boolean, o?: WriteOptions) {
+      await db.request({
+        operation: 'alerts.setRead',
+        action: `mark alert ${alertId} ${read ? 'read' : 'unread'}`,
+        path: `/account/alert-toggle?alert_id=${int(alertId, 'alert')}`,
+        method: 'POST',
+        idempotent: true,
+        fields: { unread: read ? 0 : 1 },
+        ...call(o),
+      });
+    },
+    /** Flip one alert between read and unread. */
     async toggleRead(alertId: number, o?: WriteOptions) {
       await db.request({
         operation: 'alerts.toggleRead',

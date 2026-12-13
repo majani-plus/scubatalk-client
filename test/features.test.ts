@@ -550,3 +550,20 @@ test('member banner from the banner inline style (absent when there is none)', a
   );
   assert.deepEqual(m.banner, { url: 'https://scubaboard.com/community/data/profile_banners/l/0/7.jpg?1', positionY: 35 });
 });
+
+test('alerts.setRead sends the state (unread=0|1) and is retried like a read; toggleRead sends none', async () => {
+  const { site, db } = make([
+    ['POST', /^\/account\/alert-toggle\?alert_id=5$/, (_r, { call }) => (call === 1 ? reply.serverError() : ok())],
+    ['POST', /^\/account\/alert-toggle\?alert_id=6$/, () => ok()],
+  ]);
+  await db.alerts.setRead(5, true);
+  const five = site.calls('POST', /alert_id=5$/);
+  assert.equal(five.length, 2, 'retried after a 503');
+  assert.equal((await form(five[1])).get('unread'), '0');
+  await db.alerts.setRead(6, false);
+  await db.alerts.toggleRead(6);
+  const [unread, toggle] = site.calls('POST', /alert_id=6$/);
+  assert.equal((await form(unread)).get('unread'), '1');
+  assert.equal((await form(toggle)).get('unread'), null);
+  await assert.rejects(db.alerts.setRead(0, true), { code: 'CONFIG' });
+});
