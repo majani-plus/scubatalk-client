@@ -9,7 +9,7 @@ This page gets you from nothing to a working read call, and explains the client 
 
 ## Install
 
-The package isn't on npm yet. Until it is, add the repository to your project (the ScubaTalk app uses it as a git submodule) and import it from there. Once it's published, installing will be:
+Install it from npm:
 
 ```sh
 npm install scubatalk-client

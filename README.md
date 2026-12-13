@@ -18,16 +18,11 @@ ScubaBoard runs XenForo 2.3. Its REST API needs an admin-issued key, so communit
 
 ## Install
 
-The package will be published to npm as `scubatalk-client` (see [Status](#status)). Until then, install it from git:
-
-- **React Native (Metro):** add the repo as a git submodule or a git dependency. Metro resolves the package's `react-native` export to the TypeScript source in `src/`, so no build step is needed. This is how the ScubaTalk app uses it.
-- **Node, Bun, Deno and bundlers:** these load the compiled `dist/`, which isn't in git. Clone and build it, then install the folder:
-
 ```sh
-git clone https://github.com/majani-plus/scubatalk-client
-cd scubatalk-client && npm install && npm run build
-cd ../your-app && npm install ../scubatalk-client
+npm install scubatalk-client
 ```
+
+Works in React Native (Metro resolves the `react-native` export to the TypeScript source), Node, Bun, Deno and bundlers. To work on the SDK itself, clone the repo and run `npm install`.
 
 Requires Node 20 or newer at runtime (Node 22.18 or newer to develop the SDK itself).
 
@@ -227,7 +222,7 @@ Ready-made failures include `floodControl`, `csrfError`, `loginRequired`, `noPer
 
 ## Status
 
-Version 0.4.0, not yet on npm: it will be published to npm (and JSR) once the ScubaTalk app ships. Until then, install it from git ([Install](#install)); the app uses it as a git submodule. The API may still change before 1.0. See [docs/SPEC.md](docs/SPEC.md) for the design and what's left.
+Version 0.5.0, on npm as [`scubatalk-client`](https://www.npmjs.com/package/scubatalk-client). The API may still change before 1.0. See [docs/SPEC.md](docs/SPEC.md) for the design and what's left.
 
 **Verified live against scubaboard.com** (with a real account, `test/live*.ts`):
 

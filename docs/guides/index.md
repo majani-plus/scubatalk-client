@@ -20,7 +20,7 @@ Every call goes through one request pipeline that spaces requests out, retries s
 
 ## Status
 
-- Version **0.4.0**. It is **not on npm yet**: it will be published once the ScubaTalk app ships. Until then the app uses it from the repository as a git submodule.
+- Version **0.5.0**, on npm as `scubatalk-client`.
 - The API may still change before 1.0.
 - MIT licensed.
 

@@ -1,8 +1,12 @@
 # scubatalk-client
 
-Not yet published to npm. Versions below are development milestones before the first release.
+Versions before 0.5.0 were development milestones and weren't published.
 
 ## Unreleased
+
+## 0.5.0 (2026-12-13)
+
+First release on npm.
 
 - `createMockSite` aborts a pending handler from the caller's signal, like real `fetch`. `reply.hang` could otherwise hang forever once the `Request` was garbage-collected (seen on Node 22).
 - `account.ignored({ page })` pages through the ignore list.
