@@ -3,10 +3,12 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly }
-    cooldown: { default-days: 14 }
     ignore:
       # Until typedoc supports TypeScript 7 (its peer range stops at 6.0.x, so `npm ci` fails).
       - dependency-name: typescript
+        update-types: [version-update:semver-major]
+      # Node types follow the oldest supported runtime (engines), so code can't use newer APIs by accident.
+      - dependency-name: "@types/node"
         update-types: [version-update:semver-major]
     groups:
       # Minor and patch dev updates in one PR; majors come one PR each, so one breaking change can't block the rest.
