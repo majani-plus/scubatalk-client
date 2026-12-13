@@ -67,7 +67,7 @@
     "docs": "typedoc"
   },
   "dependencies": {
-    "node-html-parser": "9.0.7"
+    "node-html-parser": "9.0.17"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
