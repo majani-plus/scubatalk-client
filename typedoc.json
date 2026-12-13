@@ -1,0 +1,10 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": ["src/index.ts", "src/testing.ts"],
+  "out": "docs/api",
+  "name": "scubatalk-client",
+  "readme": "README.md",
+  "excludeInternal": true,
+  "excludePrivate": true,
+  "tsconfig": "tsconfig.build.json"
+}

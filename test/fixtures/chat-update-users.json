@@ -1,0 +1,51 @@
+{
+ "active": true,
+ "rooms": {
+  "1": {
+   "messages": "",
+   "users": {
+    "1001": {
+     "activity": "idle",
+     "status": "",
+     "html": ""
+    }
+   },
+   "userCount": 1
+  }
+ },
+ "joinedRooms": [
+  1
+ ],
+ "lastRow": [],
+ "lastId": {
+  "1": 79788
+ },
+ "userCount": 1,
+ "playSound": "normal",
+ "hasImages": false,
+ "isSelf": {
+  "1": false
+ },
+ "convContacts": [],
+ "convMessages": [],
+ "convLastRow": [],
+ "convUnread": "",
+ "convTabCount": 0,
+ "convPlaySound": "",
+ "actions": {
+  "rooms": {
+   "1": {
+    "79762": {
+     "action": {
+      "edit": 1790877466
+     },
+     "html": "<div class=\"bbWrapper\">do all headland spring a &quot;cay&quot; to sea with a knot scuba tank that is light with sun journey?</div>"
+    }
+   }
+  }
+ },
+ "notice": "",
+ "serverTime": 1797182087,
+ "action": "update",
+ "updateUsers": true
+}

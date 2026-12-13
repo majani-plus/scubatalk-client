@@ -1,0 +1,15 @@
+name: Site change / broken parser
+description: Something that used to parse now comes back empty or wrong.
+labels: [site-change]
+body:
+  - type: input
+    id: page
+    attributes: { label: Page URL, description: The ScubaBoard page or action that broke. }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What came back, description: The method you called and the output (redact usernames you don't want public). }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: ScubaTalk SDK version }

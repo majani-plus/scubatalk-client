@@ -1,0 +1,15 @@
+{
+    "html": {
+        "content": "<span class=\"reaction reaction--small reaction--1\" data-reaction-id=\"1\"><i aria-hidden=\"true\"></i><img src=\"https://www.scubaboard.com/community/styles/scubaboard/reactions/like32x32.png\" srcset=\"https://www.scubaboard.com/community/styles/scubaboard/reactions/like64x64.png 2x\" loading=\"lazy\" class=\"reaction-image js-reaction\" alt=\"Like\" title=\"Like\" /> <span class=\"reaction-text js-reactionText\"><bdi>Like</bdi></span></span>"
+    },
+    "reactionList": {
+        "content": "\n\t\n\t\n\t\t<ul class=\"reactionSummary\">\n\t\t\n\t\t\t<li><span class=\"reaction reaction--small reaction--1\" data-reaction-id=\"1\"><i aria-hidden=\"true\"></i><img src=\"https://www.scubaboard.com/community/styles/scubaboard/reactions/like32x32.png\" srcset=\"https://www.scubaboard.com/community/styles/scubaboard/reactions/like64x64.png 2x\" loading=\"lazy\" class=\"reaction-image js-reaction\" alt=\"Like\" title=\"Like\" /></span></li>\n\t\t\n\t\t</ul>\n\t\n\n\n<span class=\"u-srOnly\">Reactions:</span>\n<a class=\"reactionsBar-link\" href=\"/community/posts/10860010/reactions\" data-xf-click=\"overlay\" data-cache=\"false\" rel=\"nofollow\">You</a>"
+    },
+    "reactionId": 1,
+    "linkReactionId": 1,
+    "visitor": {
+        "conversations_unread": "0",
+        "alerts_unviewed": "0",
+        "total_unread": "0"
+    }
+}

@@ -1,0 +1,8 @@
+name: Feature request
+description: A ScubaBoard capability the SDK does not cover yet.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What should the SDK do?, description: Which page or action on ScubaBoard, and what your app needs from it. }
+    validations: { required: true }

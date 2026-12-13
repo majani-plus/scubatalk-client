@@ -1,0 +1,117 @@
+/**
+ * A fake ScubaBoard for tests.
+ * @module scubatalk-client/testing
+ */
+// Test helpers for apps built on scubatalk-client: a fake ScubaBoard you pass as `fetch`.
+//
+//   import { createMockSite, reply, page } from 'scubatalk-client/testing';
+//   const site = createMockSite([
+//     ['GET', '/threads/1/', () => reply.html(page({ loggedIn: true, body: '...' }))],
+//     ['POST', '/threads/1/add-reply', () => reply.floodControl(28)],
+//   ]);
+//   const db = new ScubaTalk({ fetch: site.fetch, minIntervalMs: 100 });
+
+export type MockHandler = (req: Request, info: { call: number }) => Response | Promise<Response>;
+/** [method, path or pattern (matched against path + query, without the /community prefix), handler] */
+export type MockRoute = [method: string, path: string | RegExp, handler: MockHandler];
+
+export interface MockSite {
+  fetch: typeof fetch;
+  /** Every request received, in order (clones, so bodies are readable). */
+  requests: Request[];
+  /** Requests matching a method and path. */
+  calls(method: string, path: string | RegExp): Request[];
+}
+
+export function createMockSite(routes: MockRoute[], opts: { basePath?: string } = {}): MockSite {
+  const base = opts.basePath ?? '/community';
+  const requests: Request[] = [];
+  const counts = new Map<MockRoute, number>();
+  const target = (req: Request) => {
+    const u = new URL(req.url);
+    return (u.pathname.startsWith(base) ? u.pathname.slice(base.length) : u.pathname) + u.search;
+  };
+  const matches = (path: string | RegExp, t: string) => (typeof path === 'string' ? t === path || t.split('?')[0] === path : path.test(t));
+  const fetchFn = async (input: RequestInfo | URL, init?: RequestInit) => {
+    const req = new Request(input, init);
+    requests.push(req.clone());
+    const t = target(req);
+    const route = routes.find(([m, path]) => m === req.method && matches(path, t));
+    if (!route)
+      return new Response(
+        `<html data-template="error"><div class="blockMessage blockMessage--error">No mock for ${req.method} ${t}</div></html>`,
+        { status: 404, headers: { 'content-type': 'text/html' } },
+      );
+    const call = (counts.get(route) ?? 0) + 1;
+    counts.set(route, call);
+    return route[2](req, { call });
+  };
+  return {
+    fetch: fetchFn as typeof fetch,
+    requests,
+    calls: (method, path) => requests.filter((r) => r.method === method && matches(path, target(r))),
+  };
+}
+
+const withCookies = (res: Response, cookies: string[] = []) => {
+  for (const c of cookies) res.headers.append('set-cookie', c);
+  return res;
+};
+
+/** Ready-made responses, including every error the SDK classifies. */
+export const reply = {
+  html: (body: string, init: { status?: number; cookies?: string[]; headers?: Record<string, string> } = {}) =>
+    withCookies(
+      new Response(body, { status: init.status ?? 200, headers: { 'content-type': 'text/html; charset=utf-8', ...init.headers } }),
+      init.cookies,
+    ),
+  json: (body: object, init: { status?: number; cookies?: string[]; headers?: Record<string, string> } = {}) =>
+    withCookies(
+      new Response(JSON.stringify(body), { status: init.status ?? 200, headers: { 'content-type': 'application/json', ...init.headers } }),
+      init.cookies,
+    ),
+  redirect: (location: string, status = 303, cookies?: string[]) =>
+    withCookies(new Response(null, { status, headers: { location } }), cookies),
+  /** XenForo JSON-mode error, as returned for permission, validation and similar failures. */
+  xfError: (message: string | string[] | Record<string, string>, status = 200) =>
+    reply.json({ status: 'error', errors: typeof message === 'string' ? [message] : message }, { status }),
+  floodControl: (seconds: number) => reply.xfError(`You must wait at least ${seconds} seconds before performing this action.`),
+  csrfError: () => reply.xfError('Security error occurred. Please press back, refresh the page, and try again.', 400),
+  loginRequired: () => reply.xfError('You must be logged-in to do that.', 403),
+  noPermission: () => reply.xfError('You do not have permission to view this page or perform this action.', 403),
+  notFound: (what = 'thread') =>
+    reply.html(page({ template: 'error', error: `The requested ${what} could not be found.` }), { status: 404 }),
+  challenge: () =>
+    reply.html('<html><head><title>Just a moment...</title></head><body class="challenge-platform"></body></html>', {
+      status: 403,
+      headers: { 'cf-mitigated': 'challenge' },
+    }),
+  serverError: (status = 503, headers?: Record<string, string>) =>
+    reply.html('<html><body>Service Unavailable</body></html>', { status, headers }),
+  /** Rejects like fetch does when the network is down. */
+  networkError: (): Promise<Response> => Promise.reject(new TypeError('fetch failed', { cause: { code: 'ECONNRESET' } })),
+  /** Never answers; resolves only when the request is aborted (for timeout tests). */
+  hang: (req: Request): Promise<Response> =>
+    new Promise((_, reject) => req.signal.addEventListener('abort', () => reject(req.signal.reason), { once: true })),
+};
+
+/** Minimal XenForo-shaped page with the session markers the SDK reads. */
+export function page(
+  opts: {
+    loggedIn?: boolean;
+    csrf?: string;
+    user?: { id: number; name: string };
+    template?: string;
+    title?: string;
+    canonical?: string;
+    body?: string;
+    error?: string;
+  } = {},
+) {
+  const user = opts.loggedIn ? (opts.user ?? { id: 1, name: 'tester' }) : undefined;
+  return `<!DOCTYPE html><html data-template="${opts.template ?? 'page'}" data-logged-in="${opts.loggedIn ? 'true' : 'false'}" data-csrf="${opts.csrf ?? '1700000000,00000000000000000000000000000000'}">
+<head>${opts.canonical ? `<link rel="canonical" href="${opts.canonical}" />` : ''}</head><body>
+${user ? `<a href="/community/account/" class="p-navgroup-link p-navgroup-link--user"><span class="avatar avatar--xxs"><img src="/a.jpg" alt="${user.name}" class="avatar-u${user.id}-xxs"></span><span class="p-navgroup-linkText">${user.name}</span></a>` : ''}
+<div class="p-body-pageContent">${opts.title ? `<h1 class="p-title-value">${opts.title}</h1>` : ''}${opts.error ? `<div class="blockMessage blockMessage--error">${opts.error}</div>` : ''}${opts.body ?? ''}</div>
+</body></html>`;
+}

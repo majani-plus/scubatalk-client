@@ -1,0 +1,18 @@
+name: Bug report
+description: A method throws, hangs or returns the wrong thing.
+labels: [bug]
+body:
+  - type: textarea
+    id: repro
+    attributes: { label: Reproduction, description: Smallest code that shows the problem. Never paste passwords or cookies. }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: Expected vs actual }
+    validations: { required: true }
+  - type: input
+    id: runtime
+    attributes: { label: Runtime, placeholder: "Node 24.11 / Bun 1.3 / React Native 0.82 (Hermes)" }
+  - type: input
+    id: version
+    attributes: { label: ScubaTalk SDK version }

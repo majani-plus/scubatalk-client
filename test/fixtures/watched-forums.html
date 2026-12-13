@@ -1,0 +1,4895 @@
+<!DOCTYPE html>
+<html id="XF" lang="en-US" dir="LTR"
+	data-app="public"
+	data-template="watched_forums_list"
+	data-container-key=""
+	data-content-key=""
+	data-logged-in="true"
+	data-cookie-prefix="xf_"
+	data-csrf="1700000000,00000000000000000000000000000000"
+	class="has-no-js template-watched_forums_list"
+	 data-run-jobs="">
+<head>
+	<meta charset="utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+	
+	
+	
+
+	<title>Watched forums | ScubaBoard</title>
+
+	<link rel="manifest" href="/community/webmanifest.php">
+	
+		<meta name="theme-color" content="#000000" />
+	
+
+	<meta name="apple-mobile-web-app-title" content="ScubaBoard">
+	
+
+	
+
+	
+		
+	
+	
+	<meta property="og:site_name" content="ScubaBoard" />
+
+
+	
+	
+		
+	
+	
+	<meta property="og:type" content="website" />
+
+
+	
+	
+		
+	
+	
+	
+		<meta property="og:title" content="Watched forums" />
+		<meta property="twitter:title" content="Watched forums" />
+	
+
+
+	
+	
+	
+		
+	
+	
+	<meta property="og:url" content="https://scubaboard.com/community/watched/forums" />
+
+
+	
+	
+
+	
+	
+	
+	
+
+	<link rel="stylesheet" href="/community/css.php?css=public%3Anormalize.css%2Cpublic%3Afa.css%2Cpublic%3Acore.less%2Cpublic%3Aapp.less&amp;s=7&amp;l=1&amp;d=1789228706&amp;k=6887b0aefbe7aedb63eb5c0c1f2fa7456dfab037" />
+
+	<link rel="stylesheet" href="/community/css.php?css=public%3Anode_list.less%2Cpublic%3Anotices.less%2Cpublic%3Asiropu_ads_manager_ad.less%2Cpublic%3Aextra.less&amp;s=7&amp;l=1&amp;d=1789228706&amp;k=f3a0cd8287e12b937b00acf5de79eefa2e1e11ff" />
+
+
+	
+		<script src="/community/js/xf/preamble.min.js?_v=ba37c73e"></script>
+	
+
+	
+	<script src="/community/js/vendor/vendor-compiled.js?_v=ba37c73e" defer></script>
+	<script src="/community/js/xf/core-compiled.js?_v=ba37c73e" defer></script>
+
+	<script>
+	XF.samViewCountMethod = "view";
+	XF.samServerTime = 1795953382;
+	XF.samItem = ".samItem";
+	XF.samCodeUnit = ".samCodeUnit";
+	XF.samBannerUnit = ".samBannerUnit";
+</script>
+
+
+<script>
+	window.addEventListener('DOMContentLoaded', () => {
+		var bkp = document.querySelectorAll('div[data-ba]');
+		if (bkp) {
+			bkp.forEach(item => {
+				var ad = item;
+				if (ad.querySelector('ins.adsbygoogle').style.display == 'none') {
+					 XF.ajax('GET', XF.canonicalizeUrl('index.php?sam-item/' + ad.dataset.ba + '/get-backup'), {}, data => {
+						 if (data.backup) {
+							 ad.html(data.backup);
+						 }
+					 }, { skipDefault: true, global: false});
+				}
+			});
+		}
+		const advHere = document.querySelectorAll('.samAdvertiseHereLink');
+		if (advHere) {
+			advHere.forEach(item => {
+				var unit = item.parentNode;
+				if (unit.classList.contains('samCustomSize')) {
+					unit.style.marginBottom = 20;
+				}
+			});
+		}
+		const ff = document.querySelectorAll('div[data-position="footer_fixed"] > div[data-cv="true"]');
+		if (ff) {
+			ff.forEach(item => {
+				XF.trigger(item, 'adView');
+			});
+		}
+	});
+</script>
+	
+	
+
+		
+			
+		
+
+		
+	
+
+
+
+	<script>
+		XF.ready(() =>
+		{
+			XF.extendObject(true, XF.config, {
+				// 
+
+	mad: {
+		fptLink: '/community/members/fpt',
+		evcLink: '/community/members/evc',
+		lastCheckLink: '/community/members/mad-last-check',
+	
+	
+		evc: ["0ac4515a88e0782add360bb600685891"],
+	
+	},
+
+				userId: 1003,
+				enablePush: true,
+				pushAppServerKey: 'BNvCp2eZacrdjp5Ek5wR7EPUCOSnAcpWjynF_BYNAljiwQKzZsarbSkoBso1gG3pKVG1szz_v87zJH__X32ub1Y',
+				url: {
+					fullBase: 'https://scubaboard.com/community/',
+					basePath: '/community/',
+					css: '/community/css.php?css=__SENTINEL__&s=7&l=1&d=1789228706',
+					js: '/community/js/__SENTINEL__?_v=ba37c73e',
+					icon: '/community/data/local/icons/__VARIANT__.svg?v=1795213244#__NAME__',
+					iconInline: '/community/styles/fa/__VARIANT__/__NAME__.svg?v=5.15.3',
+					keepAlive: '/community/login/keep-alive'
+				},
+				cookie: {
+					path: '/',
+					domain: '',
+					prefix: 'xf_',
+					secure: true,
+					consentMode: 'simple',
+					consented: ["optional","_third_party"]
+				},
+				cacheKey: 'f3ed7234243583f554e27d349fe769c5',
+				csrf: '1700000000,00000000000000000000000000000000',
+				js: {"\/community\/js\/siropu\/am\/core.min.js?_v=ba37c73e":true},
+				fullJs: false,
+				css: {"public:node_list.less":true,"public:notices.less":true,"public:siropu_ads_manager_ad.less":true,"public:extra.less":true},
+				time: {
+					now: 1795953382,
+					today: 1795903200,
+					todayDow: 0,
+					tomorrow: 1795989600,
+					yesterday: 1795816800,
+					week: 1795384800,
+					month: 1793484000,
+					year: 1767218400
+				},
+				style: {
+					light: '',
+					dark: '',
+					defaultColorScheme: 'light'
+				},
+				borderSizeFeature: '3px',
+				fontAwesomeWeight: 'r',
+				enableRtnProtect: true,
+				
+				enableFormSubmitSticky: true,
+				imageOptimization: '0',
+				imageOptimizationQuality: 0.85,
+				uploadMaxFilesize: 67108864,
+				uploadMaxWidth: 800,
+				uploadMaxHeight: 800,
+				allowedVideoExtensions: ["m4v","mov","mp4","mp4v","mpeg","mpg","ogv","webm"],
+				allowedAudioExtensions: ["mp3","opus","ogg","wav"],
+				shortcodeToEmoji: true,
+				visitorCounts: {
+					conversations_unread: '0',
+					alerts_unviewed: '0',
+					total_unread: '0',
+					title_count: true,
+					icon_indicator: true
+				},
+				jsMt: {"xf\/action.js":"3ffd4651","xf\/embed.js":"4ca37e90","xf\/form.js":"00d3e2aa","xf\/structure.js":"5811acbd","xf\/tooltip.js":"00d3e2aa"},
+				jsState: {},
+				publicMetadataLogoUrl: '',
+				publicPushBadgeUrl: 'https://scubaboard.com/community/styles/default/xenforo/bell.png'
+			})
+
+			XF.extendObject(XF.phrases, {
+				// 
+				date_x_at_time_y:     "{date} at {time}",
+				day_x_at_time_y:      "{day} at {time}",
+				yesterday_at_x:       "Yesterday at {time}",
+				x_minutes_ago:        "{minutes} minutes ago",
+				one_minute_ago:       "1 minute ago",
+				a_moment_ago:         "A moment ago",
+				today_at_x:           "Today at {time}",
+				in_a_moment:          "In a moment",
+				in_a_minute:          "In a minute",
+				in_x_minutes:         "In {minutes} minutes",
+				later_today_at_x:     "Later today at {time}",
+				tomorrow_at_x:        "Tomorrow at {time}",
+				short_date_x_minutes: "{minutes}m",
+				short_date_x_hours:   "{hours}h",
+				short_date_x_days:    "{days}d",
+
+				day0: "Sunday",
+				day1: "Monday",
+				day2: "Tuesday",
+				day3: "Wednesday",
+				day4: "Thursday",
+				day5: "Friday",
+				day6: "Saturday",
+
+				dayShort0: "Sun",
+				dayShort1: "Mon",
+				dayShort2: "Tue",
+				dayShort3: "Wed",
+				dayShort4: "Thu",
+				dayShort5: "Fri",
+				dayShort6: "Sat",
+
+				month0: "January",
+				month1: "February",
+				month2: "March",
+				month3: "April",
+				month4: "May",
+				month5: "June",
+				month6: "July",
+				month7: "August",
+				month8: "September",
+				month9: "October",
+				month10: "November",
+				month11: "December",
+
+				active_user_changed_reload_page: "The active user has changed. Reload the page for the latest version.",
+				server_did_not_respond_in_time_try_again: "The server did not respond in time. Please try again.",
+				oops_we_ran_into_some_problems: "Oops! We ran into some problems.",
+				oops_we_ran_into_some_problems_more_details_console: "Oops! We ran into some problems. Please try again later. More error details may be in the browser console.",
+				file_too_large_to_upload: "The file is too large to be uploaded.",
+				uploaded_file_is_too_large_for_server_to_process: "The uploaded file is too large for the server to process.",
+				files_being_uploaded_are_you_sure: "Files are still being uploaded. Are you sure you want to submit this form?",
+				attach: "Attach files",
+				rich_text_box: "Rich text box",
+				close: "Close",
+				link_copied_to_clipboard: "Link copied to clipboard.",
+				text_copied_to_clipboard: "Text copied to clipboard.",
+				loading: "Loading…",
+				you_have_exceeded_maximum_number_of_selectable_items: "You have exceeded the maximum number of selectable items.",
+
+				processing: "Processing",
+				'processing...': "Processing…",
+
+				showing_x_of_y_items: "Showing {count} of {total} items",
+				showing_all_items: "Showing all items",
+				no_items_to_display: "No items to display",
+
+				number_button_up: "Increase",
+				number_button_down: "Decrease",
+
+				push_enable_notification_title: "Push notifications enabled successfully at ScubaBoard",
+				push_enable_notification_body: "Thank you for enabling push notifications!",
+
+				pull_down_to_refresh: "Pull down to refresh",
+				release_to_refresh: "Release to refresh",
+				refreshing: "Refreshing…"
+			})
+		})
+	</script>
+
+	<script src="/community/js/siropu/am/core.min.js?_v=ba37c73e" defer></script>
+<script>
+XF.ready(() =>
+{
+
+	XF.extendObject(true, XF.config, {
+		skipPushNotificationSubscription: true
+	});
+
+})
+</script>
+
+
+
+	
+		<link rel="icon" type="image/png" href="/favicon.ico" sizes="32x32" />
+	
+	
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-2666828-1"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', 'UA-2666828-1', {
+			// 
+			
+			
+		});
+	</script>
+
+<script>
+(function (s, t, a, y, twenty, two) {
+  s.Stay22 = s.Stay22 || {};
+  s.Stay22.params = {
+    aid: "scubaboard"
+  };
+
+  twenty = t.createElement(a);
+  two = t.getElementsByTagName(a)[0];
+  twenty.async = 1;
+  twenty.src = y;
+  two.parentNode.insertBefore(twenty, two);
+})(window, document, "script", "https://scripts.stay22.com/letmeallez.js");
+</script>
+
+
+	
+
+		
+			
+		
+
+		
+	
+
+
+</head>
+<body data-template="watched_forums_list">
+
+	
+
+		
+			
+		
+
+		
+	
+
+
+	
+
+		
+			
+		
+
+		
+	
+
+
+<div class="p-pageWrapper" id="top">
+
+
+
+
+
+<header class="p-header" id="header">
+	<div class="p-header-inner">
+		<div class="p-header-content">
+
+			<div class="p-header-logo p-header-logo--image">
+				<a href="https://scubaboard.com/community/">
+					<img src="/community/data/assets/logo/sblogo.png" srcset="" alt="ScubaBoard"
+						width="100" height="36" />
+				</a>
+			</div>
+
+			 <div class="samBannerUnit samAlignCenter" data-xf-init="sam-unit" data-position="container_header"> <div class="samItem" data-xf-init="sam-item" data-id="42" data-cv="true" data-cc="true"> <a  href="https://dan.org/membership-insurance/membership?utm_source=website&utm_medium=banner&utm_id=scuba+board&utm_term=every+diver&utm_content=728x90" target="_blank" rel="nofollow"> <img src="https://scubaboard.com/community/data/siropu/am/user/165c63e0d3b1d8.jpg" alt=""  > </a> </div> </div> 
+
+		</div>
+	</div>
+</header>
+
+
+
+
+
+	<div class="p-navSticky p-navSticky--primary" data-xf-init="sticky-header">
+		
+	<nav class="p-nav">
+		<div class="p-nav-inner">
+			<button type="button" class="button button--plain p-nav-menuTrigger" data-xf-click="off-canvas" data-menu=".js-headerOffCanvasMenu" tabindex="0" aria-label="Menu"><span class="button-text">
+				<i aria-hidden="true"></i>
+			</span></button>
+
+			<div class="p-nav-smallLogo">
+				<a href="https://scubaboard.com/community/">
+					<img src="/community/data/assets/logo/sblogo.png" srcset="" alt="ScubaBoard"
+						width="100" height="36" />
+				</a>
+			</div>
+
+			<div class="p-nav-scroller hScroller" data-xf-init="h-scroller" data-auto-scroll=".p-navEl.is-selected">
+				<div class="hScroller-scroll">
+					<ul class="p-nav-list js-offCanvasNavSource">
+					
+						<li>
+							
+	<div class="p-navEl " >
+		
+
+			
+	
+	<a href="https://scubaboard.com/community/"
+		class="p-navEl-link "
+		
+		data-xf-key="1"
+		data-nav-id="home">Home</a>
+
+
+			
+
+		
+		
+	</div>
+
+						</li>
+					
+						<li>
+							
+	<div class="p-navEl is-selected" data-has-children="true">
+		
+
+			
+	
+	<a href="/community/forums/"
+		class="p-navEl-link p-navEl-link--splitMenu "
+		
+		
+		data-nav-id="forums">Forums</a>
+
+
+			<a data-xf-key="2"
+				data-xf-click="menu"
+				data-menu-pos-ref="< .p-navEl"
+				class="p-navEl-splitTrigger"
+				role="button"
+				tabindex="0"
+				aria-label="Toggle expanded"
+				aria-expanded="false"
+				aria-haspopup="true"></a>
+
+		
+		
+			<div class="menu menu--structural" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					
+						
+	
+	
+	<a href="/community/whats-new/posts/"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="newPosts">New posts</a>
+
+	
+
+					
+						
+	
+	
+	<a href="/community/find-threads/started"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="findThreads">Find threads</a>
+
+	
+		
+			
+	
+	
+	<a href="/community/find-threads/started"
+		class="menu-linkRow u-indentDepth1 js-offCanvasCopy "
+		
+		
+		data-nav-id="yourThreads">Your threads</a>
+
+	
+
+		
+			
+	
+	
+	<a href="/community/find-threads/contributed"
+		class="menu-linkRow u-indentDepth1 js-offCanvasCopy "
+		
+		
+		data-nav-id="contributedThreads">Threads with your posts</a>
+
+	
+
+		
+			
+	
+	
+	<a href="/community/find-threads/unanswered"
+		class="menu-linkRow u-indentDepth1 js-offCanvasCopy "
+		
+		
+		data-nav-id="unansweredThreads">Unanswered threads</a>
+
+	
+
+		
+		
+			<hr class="menu-separator" />
+		
+	
+
+					
+						
+	
+	
+	<a href="/community/watched/threads"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="watched">Watched</a>
+
+	
+		
+			
+	
+	
+	<a href="/community/watched/threads"
+		class="menu-linkRow u-indentDepth1 js-offCanvasCopy "
+		
+		
+		data-nav-id="watchedThreads">Watched threads</a>
+
+	
+
+		
+			
+	
+	
+	<a href="/community/watched/forums"
+		class="menu-linkRow u-indentDepth1 js-offCanvasCopy "
+		
+		
+		data-nav-id="watchedForums">Watched forums</a>
+
+	
+
+		
+		
+			<hr class="menu-separator" />
+		
+	
+
+					
+						
+	
+	
+	<a href="/community/search/?type=post"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="searchForums">Search forums</a>
+
+	
+
+					
+						
+	
+	
+	<a href="/community/forums/-/mark-read?date=1795953382"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		 data-xf-click="overlay"
+		
+		data-nav-id="markForumsRead">Mark forums read</a>
+
+	
+
+					
+				</div>
+			</div>
+		
+	</div>
+
+						</li>
+					
+						<li>
+							
+	<div class="p-navEl " data-has-children="true">
+		
+
+			
+	
+	<a href="/community/whats-new/"
+		class="p-navEl-link p-navEl-link--splitMenu "
+		
+		
+		data-nav-id="whatsNew">What's new</a>
+
+
+			<a data-xf-key="3"
+				data-xf-click="menu"
+				data-menu-pos-ref="< .p-navEl"
+				class="p-navEl-splitTrigger"
+				role="button"
+				tabindex="0"
+				aria-label="Toggle expanded"
+				aria-expanded="false"
+				aria-haspopup="true"></a>
+
+		
+		
+			<div class="menu menu--structural" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					
+						
+	
+	
+	<a href="/community/featured/"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="featured">Featured content</a>
+
+	
+
+					
+						
+	
+	
+	<a href="/community/whats-new/posts/"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		 rel="nofollow"
+		
+		data-nav-id="whatsNewPosts">New posts</a>
+
+	
+
+					
+						
+	
+	
+	<a href="/community/whats-new/media/"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		 rel="nofollow"
+		
+		data-nav-id="xfmgWhatsNewNewMedia">New media</a>
+
+	
+
+					
+						
+	
+	
+	<a href="/community/whats-new/media-comments/"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		 rel="nofollow"
+		
+		data-nav-id="xfmgWhatsNewMediaComments">New media comments</a>
+
+	
+
+					
+						
+	
+	
+	<a href="/community/whats-new/resources/"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		 rel="nofollow"
+		
+		data-nav-id="xfrmNewResources">New resources</a>
+
+	
+
+					
+						
+	
+	
+	<a href="/community/whats-new/news-feed"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		 rel="nofollow"
+		
+		data-nav-id="whatsNewNewsFeed">Your news feed</a>
+
+	
+
+					
+						
+	
+	
+	<a href="/community/whats-new/latest-activity"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		 rel="nofollow"
+		
+		data-nav-id="latestActivity">Latest activity</a>
+
+	
+
+					
+				</div>
+			</div>
+		
+	</div>
+
+						</li>
+					
+						<li>
+							
+	<div class="p-navEl " data-has-children="true">
+		
+
+			
+	
+	<a href="/community/media/"
+		class="p-navEl-link p-navEl-link--splitMenu "
+		
+		
+		data-nav-id="xfmg">Media</a>
+
+
+			<a data-xf-key="4"
+				data-xf-click="menu"
+				data-menu-pos-ref="< .p-navEl"
+				class="p-navEl-splitTrigger"
+				role="button"
+				tabindex="0"
+				aria-label="Toggle expanded"
+				aria-expanded="false"
+				aria-haspopup="true"></a>
+
+		
+		
+			<div class="menu menu--structural" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					
+						
+	
+	
+	<a href="/community/whats-new/media/"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		 rel="nofollow"
+		
+		data-nav-id="xfmgNewMedia">New media</a>
+
+	
+
+					
+						
+	
+	
+	<a href="/community/whats-new/media-comments/"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		 rel="nofollow"
+		
+		data-nav-id="xfmgNewComments">New comments</a>
+
+	
+
+					
+						
+	
+	
+	<a href="/community/media/add"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		 data-xf-click="overlay"
+		
+		data-nav-id="xfmgAddMedia">Add media</a>
+
+	
+
+					
+						
+	
+	
+	<a href="/community/media/users/member3.1003/"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="xfmgYourContent">Your content</a>
+
+	
+		
+			
+	
+	
+	<a href="/community/media/users/member3.1003/"
+		class="menu-linkRow u-indentDepth1 js-offCanvasCopy "
+		
+		
+		data-nav-id="xfmgYourMedia">Your media</a>
+
+	
+
+		
+			
+	
+	
+	<a href="/community/media/albums/users/member3.1003/"
+		class="menu-linkRow u-indentDepth1 js-offCanvasCopy "
+		
+		
+		data-nav-id="xfmgYourAlbums">Your albums</a>
+
+	
+
+		
+		
+			<hr class="menu-separator" />
+		
+	
+
+					
+						
+	
+	
+	<a href="/community/watched/media"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="xfmgWatchedContent">Watched</a>
+
+	
+		
+			
+	
+	
+	<a href="/community/watched/media"
+		class="menu-linkRow u-indentDepth1 js-offCanvasCopy "
+		
+		
+		data-nav-id="xfmgWatchedMedia">Watched media</a>
+
+	
+
+		
+			
+	
+	
+	<a href="/community/watched/media-albums"
+		class="menu-linkRow u-indentDepth1 js-offCanvasCopy "
+		
+		
+		data-nav-id="xfmgWatchedAlbums">Watched albums</a>
+
+	
+
+		
+			
+	
+	
+	<a href="/community/watched/media-categories"
+		class="menu-linkRow u-indentDepth1 js-offCanvasCopy "
+		
+		
+		data-nav-id="xfmgWatchedCategories">Watched categories</a>
+
+	
+
+		
+		
+			<hr class="menu-separator" />
+		
+	
+
+					
+						
+	
+	
+	<a href="/community/search/?type=xfmg_media"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="xfmgSearchMedia">Search media</a>
+
+	
+
+					
+						
+	
+	
+	<a href="/community/media/mark-viewed?date=1795953382"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		 data-xf-click="overlay"
+		
+		data-nav-id="xfmgMarkViewed">Mark viewed</a>
+
+	
+
+					
+				</div>
+			</div>
+		
+	</div>
+
+						</li>
+					
+						<li>
+							
+	<div class="p-navEl " data-has-children="true">
+		
+
+			
+	
+	<a href="/community/resources/"
+		class="p-navEl-link p-navEl-link--splitMenu "
+		
+		
+		data-nav-id="xfrm">Resources</a>
+
+
+			<a data-xf-key="5"
+				data-xf-click="menu"
+				data-menu-pos-ref="< .p-navEl"
+				class="p-navEl-splitTrigger"
+				role="button"
+				tabindex="0"
+				aria-label="Toggle expanded"
+				aria-expanded="false"
+				aria-haspopup="true"></a>
+
+		
+		
+			<div class="menu menu--structural" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					
+						
+	
+	
+	<a href="/community/resources/latest-reviews"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="xfrmLatestReviews">Latest reviews</a>
+
+	
+
+					
+						
+	
+	
+	<a href="/community/resources/authors/member3.1003/"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="xfrmYourResources">Your resources</a>
+
+	
+
+					
+						
+	
+	
+	<a href="/community/watched/resources"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="xfrmWatched">Watched</a>
+
+	
+		
+			
+	
+	
+	<a href="/community/watched/resources"
+		class="menu-linkRow u-indentDepth1 js-offCanvasCopy "
+		
+		
+		data-nav-id="xfrmWatchedResources">Watched resources</a>
+
+	
+
+		
+			
+	
+	
+	<a href="/community/watched/resource-categories"
+		class="menu-linkRow u-indentDepth1 js-offCanvasCopy "
+		
+		
+		data-nav-id="xfrmWatchedCategories">Watched categories</a>
+
+	
+
+		
+		
+			<hr class="menu-separator" />
+		
+	
+
+					
+						
+	
+	
+	<a href="/community/search/?type=resource"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="xfrmSearchResources">Search resources</a>
+
+	
+
+					
+				</div>
+			</div>
+		
+	</div>
+
+						</li>
+					
+						<li>
+							
+	<div class="p-navEl " data-has-children="true">
+		
+
+			
+	
+	<a href="/community/members/"
+		class="p-navEl-link p-navEl-link--splitMenu "
+		
+		
+		data-nav-id="members">Members</a>
+
+
+			<a data-xf-key="6"
+				data-xf-click="menu"
+				data-menu-pos-ref="< .p-navEl"
+				class="p-navEl-splitTrigger"
+				role="button"
+				tabindex="0"
+				aria-label="Toggle expanded"
+				aria-expanded="false"
+				aria-haspopup="true"></a>
+
+		
+		
+			<div class="menu menu--structural" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					
+						
+	
+	
+	<a href="/community/online/"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="currentVisitors">Current visitors</a>
+
+	
+
+					
+				</div>
+			</div>
+		
+	</div>
+
+						</li>
+					
+						<li>
+							
+	<div class="p-navEl " >
+		
+
+			
+	
+	<a href="/divesites"
+		class="p-navEl-link "
+		
+		data-xf-key="7"
+		data-nav-id="divesites">Dive sites</a>
+
+
+			
+
+		
+		
+	</div>
+
+						</li>
+					
+						<li>
+							
+	<div class="p-navEl " data-has-children="true">
+		
+
+			
+	
+	<a href="/community/chat/"
+		class="p-navEl-link p-navEl-link--splitMenu "
+		
+		
+		data-nav-id="siropuChat">Chat <span class="badge badge--highlighted">0</span></a>
+
+
+			<a data-xf-key="8"
+				data-xf-click="menu"
+				data-menu-pos-ref="< .p-navEl"
+				class="p-navEl-splitTrigger"
+				role="button"
+				tabindex="0"
+				aria-label="Toggle expanded"
+				aria-expanded="false"
+				aria-haspopup="true"></a>
+
+		
+		
+			<div class="menu menu--structural" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					
+						
+	
+	
+	<a href="/community/chat/archive/"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="siropuChatArchive">Archive</a>
+
+	
+
+					
+						
+	
+	
+	<a href="/community/chat/top-chatters"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="siropuChatTopChatters">Top chatters</a>
+
+	
+
+					
+				</div>
+			</div>
+		
+	</div>
+
+						</li>
+					
+					</ul>
+				</div>
+			</div>
+
+			<div class="p-nav-opposite">
+				<div class="p-navgroup p-account p-navgroup--member">
+					
+						
+							<a href="/community/account/"
+								class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--user"
+								data-xf-click="menu"
+								data-xf-key="m"
+								data-menu-pos-ref="< .p-navgroup"
+								title="member3"
+								aria-expanded="false"
+								aria-haspopup="true">
+								<span class="avatar avatar--xxs" data-user-id="1003">
+			<img src="/community/data/avatars/s/1/1003.jpg?1779048330"  alt="member3" class="avatar-u1003-s" width="48" height="48" loading="lazy" /> 
+		</span>
+								<span class="p-navgroup-linkText">member3</span>
+							</a>
+							<div class="menu menu--structural menu--wide menu--account" data-menu="menu" aria-hidden="true"
+								data-href="/community/account/visitor-menu"
+								data-load-target=".js-visitorMenuBody">
+								<div class="menu-content js-visitorMenuBody">
+									<div class="menu-row">
+										Loading…
+									</div>
+								</div>
+							</div>
+
+							<a href="/community/conversations/"
+								class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--conversations js-badge--conversations badgeContainer"
+								data-badge="0"
+								data-xf-click="menu"
+								data-xf-key=","
+								data-menu-pos-ref="< .p-navgroup"
+								title="Direct Messages"
+								aria-label="Direct Messages"
+								aria-expanded="false"
+								aria-haspopup="true">
+								<i aria-hidden="true"></i>
+								<span class="p-navgroup-linkText"></span>
+							</a>
+							<div class="menu menu--structural menu--medium" data-menu="menu" aria-hidden="true"
+								data-href="/community/conversations/popup"
+								data-nocache="true"
+								data-load-target=".js-convMenuBody">
+								<div class="menu-content">
+									<h3 class="menu-header">Direct Messages</h3>
+									<div class="js-convMenuBody">
+										<div class="menu-row">Loading…</div>
+									</div>
+									<div class="menu-footer menu-footer--split">
+										<div class="menu-footer-main">
+											<ul class="listInline listInline--bullet">
+												<li><a href="/community/conversations/">Show all</a></li>
+												
+													<li><a href="/community/conversations/add">Start a new Direct Message</a></li>
+												
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<a href="/community/account/alerts"
+								class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--alerts js-badge--alerts badgeContainer"
+								data-badge="0"
+								data-xf-click="menu"
+								data-xf-key="."
+								data-menu-pos-ref="< .p-navgroup"
+								title="Alerts"
+								aria-label="Alerts"
+								aria-expanded="false"
+								aria-haspopup="true">
+								<i aria-hidden="true"></i>
+								<span class="p-navgroup-linkText"></span>
+							</a>
+							<div class="menu menu--structural menu--medium" data-menu="menu" aria-hidden="true"
+								data-href="/community/account/alerts-popup"
+								data-nocache="true"
+								data-load-target=".js-alertsMenuBody">
+								<div class="menu-content">
+									<h3 class="menu-header">Alerts</h3>
+									<div class="js-alertsMenuBody">
+										<div class="menu-row">Loading…</div>
+									</div>
+									<div class="menu-footer menu-footer--split">
+										<div class="menu-footer-main">
+											<ul class="listInline listInline--bullet">
+												<li><a href="/community/account/alerts">Show all</a></li>
+												<li><a href="/community/account/alerts/mark-read" class="js-alertsMarkRead">Mark read</a></li>
+												<li><a href="/community/account/preferences">Preferences</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						
+					
+				</div>
+
+		
+		
+
+	<div class="p-navgroup p-account fc_style_switcher">
+		<a href="/community/quick-theme-switch/style?style_id=13" title="Toggle between Light and Dark styles"  
+		   class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--user" 
+		   data-xf-click="overlay"
+		   data-follow-redirects="on" >
+			<i class="far fa-lightbulb" aria-hidden = "true"></i>
+		</a>
+	</div>
+		
+
+
+	
+
+
+				<div class="p-navgroup p-discovery">
+					<a href="/community/whats-new/"
+						class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--whatsnew"
+						aria-label="What&#039;s new"
+						title="What&#039;s new">
+						<i aria-hidden="true"></i>
+						<span class="p-navgroup-linkText">What's new</span>
+					</a>
+
+					
+						
+	<a href="/community/chat/" class="p-navgroup-link p-navgroup-link--chat badgeContainer badgeContainer--highlighted" data-badge="0" aria-label="Chat" title="Chat"><i class="fa--xf far fa-comments "><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" ><use href="/community/data/local/icons/regular.svg?v=1795213244#comments"></use></svg></i></a>
+
+<a href="/community/search/"
+							class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--search"
+							data-xf-click="menu"
+							data-xf-key="/"
+							aria-label="Search"
+							aria-expanded="false"
+							aria-haspopup="true"
+							title="Search">
+							<i aria-hidden="true"></i>
+							<span class="p-navgroup-linkText">Search</span>
+						</a>
+						<div class="menu menu--structural menu--wide" data-menu="menu" aria-hidden="true">
+							<form action="/community/search/search" method="post"
+								class="menu-content"
+								data-xf-init="quick-search">
+
+								<h3 class="menu-header">Search</h3>
+								
+								<div class="menu-row">
+									
+										<input type="text" class="input" name="keywords" placeholder="Search…" aria-label="Search" data-menu-autofocus="true" />
+									
+								</div>
+
+								
+								<div class="menu-row">
+									<label class="iconic"><input type="checkbox"  name="c[title_only]" value="1" /><i aria-hidden="true"></i><span class="iconic-label">Search titles only
+
+												
+													<span tabindex="0" role="button"
+														data-xf-init="tooltip" data-trigger="hover focus click" title="Tags will also be searched in content where tags are supported">
+
+														<i class="fa--xf far fa-question-circle  u-muted u-smaller"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" ><use href="/community/data/local/icons/regular.svg?v=1795213244#question-circle"></use></svg></i>
+													</span></span></label>
+
+								</div>
+								
+								<div class="menu-row">
+									<div class="inputGroup">
+										<span class="inputGroup-text" id="ctrl_search_menu_by_member">By:</span>
+										<input type="text" class="input" name="c[users]" data-xf-init="auto-complete" placeholder="Member" aria-labelledby="ctrl_search_menu_by_member" />
+									</div>
+								</div>
+								
+<div class="menu-footer">
+									<span class="menu-footer-controls">
+										<button type="submit" class="button button--icon button--icon--search button--primary"><i class="fa--xf far fa-search "><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" ><use href="/community/data/local/icons/regular.svg?v=1795213244#search"></use></svg></i><span class="button-text">Search</span></button>
+										<a href="/community/search/" class="button "><span class="button-text">Advanced search…</span></a>
+									</span>
+								</div>
+
+								<input type="hidden" name="_xfToken" value="1700000000,00000000000000000000000000000000" />
+							</form>
+						</div>
+					
+				</div>
+			</div>
+		</div>
+	</nav>
+
+	</div>
+	
+	
+		<div class="p-sectionLinks">
+			<div class="p-sectionLinks-inner hScroller" data-xf-init="h-scroller">
+				<div class="hScroller-scroll">
+					<ul class="p-sectionLinks-list">
+					
+						<li>
+							
+	<div class="p-navEl " >
+		
+
+			
+	
+	<a href="/community/whats-new/posts/"
+		class="p-navEl-link "
+		
+		data-xf-key="alt+1"
+		data-nav-id="newPosts">New posts</a>
+
+
+			
+
+		
+		
+	</div>
+
+						</li>
+					
+						<li>
+							
+	<div class="p-navEl " data-has-children="true">
+		
+
+			
+	
+	<a href="/community/find-threads/started"
+		class="p-navEl-link p-navEl-link--splitMenu "
+		
+		
+		data-nav-id="findThreads">Find threads</a>
+
+
+			<a data-xf-key="alt+2"
+				data-xf-click="menu"
+				data-menu-pos-ref="< .p-navEl"
+				class="p-navEl-splitTrigger"
+				role="button"
+				tabindex="0"
+				aria-label="Toggle expanded"
+				aria-expanded="false"
+				aria-haspopup="true"></a>
+
+		
+		
+			<div class="menu menu--structural" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					
+						
+	
+	
+	<a href="/community/find-threads/started"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="yourThreads">Your threads</a>
+
+	
+
+					
+						
+	
+	
+	<a href="/community/find-threads/contributed"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="contributedThreads">Threads with your posts</a>
+
+	
+
+					
+						
+	
+	
+	<a href="/community/find-threads/unanswered"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="unansweredThreads">Unanswered threads</a>
+
+	
+
+					
+				</div>
+			</div>
+		
+	</div>
+
+						</li>
+					
+						<li>
+							
+	<div class="p-navEl " data-has-children="true">
+		
+
+			
+	
+	<a href="/community/watched/threads"
+		class="p-navEl-link p-navEl-link--splitMenu "
+		
+		
+		data-nav-id="watched">Watched</a>
+
+
+			<a data-xf-key="alt+3"
+				data-xf-click="menu"
+				data-menu-pos-ref="< .p-navEl"
+				class="p-navEl-splitTrigger"
+				role="button"
+				tabindex="0"
+				aria-label="Toggle expanded"
+				aria-expanded="false"
+				aria-haspopup="true"></a>
+
+		
+		
+			<div class="menu menu--structural" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					
+						
+	
+	
+	<a href="/community/watched/threads"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="watchedThreads">Watched threads</a>
+
+	
+
+					
+						
+	
+	
+	<a href="/community/watched/forums"
+		class="menu-linkRow u-indentDepth0 js-offCanvasCopy "
+		
+		
+		data-nav-id="watchedForums">Watched forums</a>
+
+	
+
+					
+				</div>
+			</div>
+		
+	</div>
+
+						</li>
+					
+						<li>
+							
+	<div class="p-navEl " >
+		
+
+			
+	
+	<a href="/community/search/?type=post"
+		class="p-navEl-link "
+		
+		data-xf-key="alt+4"
+		data-nav-id="searchForums">Search forums</a>
+
+
+			
+
+		
+		
+	</div>
+
+						</li>
+					
+						<li>
+							
+	<div class="p-navEl " >
+		
+
+			
+	
+	<a href="/community/forums/-/mark-read?date=1795953382"
+		class="p-navEl-link "
+		 data-xf-click="overlay"
+		data-xf-key="alt+5"
+		data-nav-id="markForumsRead">Mark forums read</a>
+
+
+			
+
+		
+		
+	</div>
+
+						</li>
+					
+					</ul>
+				</div>
+			</div>
+		</div>
+	
+
+
+
+<div class="offCanvasMenu offCanvasMenu--nav js-headerOffCanvasMenu" data-menu="menu" aria-hidden="true" data-ocm-builder="navigation">
+	<div class="offCanvasMenu-backdrop" data-menu-close="true"></div>
+	<div class="offCanvasMenu-content">
+		<div class="offCanvasMenu-header">
+			Menu
+			<a class="offCanvasMenu-closer" data-menu-close="true" role="button" tabindex="0" aria-label="Close"></a>
+		</div>
+		
+			<div class="p-offCanvasAccountLink">
+				<div class="offCanvasMenu-linkHolder">
+					<a href="/community/account/" class="offCanvasMenu-link">
+						<span class="avatar avatar--xxs" data-user-id="1003" title="member3">
+			<img src="/community/data/avatars/s/1/1003.jpg?1779048330"  alt="member3" class="avatar-u1003-s" width="48" height="48" loading="lazy" /> 
+		</span>
+						member3
+					</a>
+				</div>
+				<hr class="offCanvasMenu-separator" />
+			</div>
+		
+		<div class="js-offCanvasNavTarget"></div>
+		<div class="offCanvasMenu-installBanner js-installPromptContainer" style="display: none;" data-xf-init="install-prompt">
+			<div class="offCanvasMenu-installBanner-header">Install the app</div>
+			<button type="button" class="button js-installPromptButton"><span class="button-text">Install</span></button>
+			<template class="js-installTemplateIOS">
+				<div class="overlay-title">How to install the app on iOS</div>
+				<div class="block-body">
+					<div class="block-row">
+						<p>
+							Follow along with the video below to see how to install our site as a web app on your home screen.
+						</p>
+						<p style="text-align: center">
+							<img src="/community/styles/default/xenforo/add_to_home.gif" width="222" height="480" />
+						</p>
+						<p>
+							<small><strong>Note:</strong> this_feature_currently_requires_accessing_site_using_safari</small>
+						</p>
+					</div>
+				</div>
+			</template>
+		</div>
+	</div>
+</div>
+
+<div class="p-body">
+	<div class="p-body-inner">
+		<!--XF:EXTRA_OUTPUT-->
+
+
+		
+
+		
+
+		
+	
+
+		
+			
+		
+
+		
+	
+
+
+		
+	
+		<ul class="p-breadcrumbs "
+			itemscope itemtype="https://schema.org/BreadcrumbList">
+		
+			
+
+			
+			
+
+			
+				
+				
+	<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+		<a href="https://scubaboard.com/community/" itemprop="item">
+			<span itemprop="name">Home</span>
+		</a>
+		<meta itemprop="position" content="1" />
+	</li>
+
+			
+
+			
+				
+				
+	<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+		<a href="/community/forums/" itemprop="item">
+			<span itemprop="name">Forums</span>
+		</a>
+		<meta itemprop="position" content="2" />
+	</li>
+
+			
+			
+
+		
+		</ul>
+	
+
+		
+
+ <div class="samCodeUnit samAlignCenter" style="padding-bottom: 10px;" data-xf-init="sam-unit" data-position="container_breadcrumb_top_below"> <div class="samItem" data-xf-init="sam-item" data-id="13" data-cv="true" data-cc="true"> <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2523937279726743"
+     crossorigin="anonymous"></script> <!-- Horizontal wide 2021 --> <ins class="adsbygoogle"
+	 style="display:inline-block;width:728px;height:90px"
+     data-ad-client="ca-pub-2523937279726743"
+     data-ad-slot="3435401959"
+	 data-full-width-responsive="true"></ins> <script> (adsbygoogle = window.adsbygoogle || []).push({}); </script> </div> </div> 
+
+
+		
+	<noscript class="js-jsWarning"><div class="blockMessage blockMessage--important blockMessage--iconic u-noJsOnly">JavaScript is disabled. For a better experience, please enable JavaScript in your browser before proceeding.</div></noscript>
+
+		
+	<div class="blockMessage blockMessage--important blockMessage--iconic js-browserWarning" style="display: none">You are using an out of date browser. It  may not display this or other websites correctly.<br />You should upgrade or use an <a href="https://www.google.com/chrome/" target="_blank" rel="noopener">alternative browser</a>.</div>
+
+
+		
+			<div class="p-body-header">
+			
+				
+					<div class="p-title ">
+					
+						
+							<h1 class="p-title-value">Watched forums</h1>
+						
+						
+					
+					</div>
+				
+
+				
+			
+			</div>
+		
+
+		<div class="p-body-main  ">
+			
+			<div class="p-body-contentCol"></div>
+			
+
+			
+
+			<div class="p-body-content">
+				 <div class="samCodeUnit" data-position="container_content_above"> <div class="samItem"> <!-- ScubaBoard.com 720x90 Animated Leaderboard Banner --> <div id="scubaboard-ad-wrapper" style="width:720px;height:90px;overflow:hidden;"> <style> @import url('https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap');
+.sb-banner-720x90 { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+.sb-banner-link {
+      display: block;
+      width: 720px;
+      height: 90px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .sb-banner-720x90 {
+      position: relative;
+      width: 720px;
+      height: 90px;
+      overflow: hidden;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #041e3a 0%, #093b66 55%, #062544 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 14px 35px -8px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    /* Individual Slides */
+    .sb-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s;
+      z-index: 1;
+    }
+
+    .sb-slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 2;
+    }
+
+    /* Rich Underwater Fallbacks + Background Image Layer with Ken Burns */
+    .sb-bg-wrap {
+      position: absolute;
+      inset: -8%;
+      width: 116%;
+      height: 116%;
+      transform-origin: center center;
+    }
+
+    .sb-slide-1 .sb-bg-wrap {
+      background:
+        radial-gradient(circle at 78% 35%, rgba(14, 165, 233, 0.45), transparent 55%),
+        linear-gradient(125deg, #031930 0%, #0a497a 52%, #073154 100%);
+    }
+
+    .sb-slide-2 .sb-bg-wrap {
+      background:
+        radial-gradient(circle at 75% 40%, rgba(20, 184, 166, 0.42), transparent 55%),
+        linear-gradient(125deg, #032136 0%, #0b5369 50%, #062b42 100%);
+    }
+
+    .sb-slide-3 .sb-bg-wrap {
+      background:
+        radial-gradient(circle at 80% 45%, rgba(245, 158, 11, 0.35), transparent 50%),
+        linear-gradient(125deg, #041d38 0%, #0d4b75 48%, #073252 100%);
+    }
+
+    .sb-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      display: block;
+      filter: saturate(1.18) contrast(1.06);
+    }
+
+    .sb-slide-3 .sb-bg-img {
+      object-position: right 48%;
+    }
+
+    .sb-slide.is-active .sb-bg-wrap {
+      animation: sbKenBurns 4.6s ease-out forwards;
+    }
+
+    .sb-banner-720x90.is-paused .sb-slide.is-active .sb-bg-wrap,
+    .sb-banner-720x90.is-paused .sb-caustics,
+    .sb-banner-720x90.is-paused .sb-cta-btn {
+      animation-play-state: paused !important;
+    }
+
+    @keyframes sbKenBurns {
+      0% {
+        transform: scale(1.0) translate3d(0px, 0px, 0);
+      }
+      100% {
+        transform: scale(1.09) translate3d(-10px, -3px, 0);
+      }
+    }
+
+    /* High-contrast directional scrim for instant legibility */
+    .sb-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(2, 14, 30, 0.90) 0%,
+        rgba(3, 21, 44, 0.78) 54%,
+        rgba(4, 28, 56, 0.32) 82%,
+        rgba(4, 28, 56, 0.18) 100%
+      );
+      z-index: 2;
+    }
+
+    /* Subtle Caustic Underwater Light Shimmer */
+    .sb-caustics {
+      position: absolute;
+      inset: -20%;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.24;
+      mix-blend-mode: screen;
+      background-image:
+        radial-gradient(ellipse 35% 60% at 25% 20%, rgba(125, 211, 252, 0.65), transparent 70%),
+        radial-gradient(ellipse 28% 55% at 62% 15%, rgba(56, 189, 248, 0.55), transparent 68%),
+        radial-gradient(ellipse 32% 50% at 88% 30%, rgba(186, 230, 253, 0.5), transparent 70%);
+      animation: sbCausticDrift 5.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes sbCausticDrift {
+      0% {
+        transform: translate3d(-14px, -4px, 0) scale(1);
+      }
+      100% {
+        transform: translate3d(16px, 5px, 0) scale(1.06);
+      }
+    }
+
+    /* Rising Air Bubbles Canvas */
+    .sb-bubbles-canvas {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 90px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Foreground Copy & Layout */
+    .sb-content {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px 0 20px;
+    }
+
+    .sb-left-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 540px;
+    }
+
+    /* Mini Diver Flag / Brand Emblem */
+    .sb-diver-badge {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
+      background: rgba(6, 28, 54, 0.85);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .sb-flag-icon {
+      width: 24px;
+      height: 16px;
+      background: #dc2626;
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .sb-flag-icon::after {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      width: 34px;
+      height: 4px;
+      background: #ffffff;
+      transform: rotate(31deg);
+      transform-origin: left center;
+    }
+
+    .sb-flag-sub {
+      font-size: 7px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #7dd3fc;
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
+    /* Typography Stagger Entrance */
+    .sb-copy-box {
+      transform: translateY(7px);
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, opacity 0.55s ease 0.12s;
+    }
+
+    .sb-slide.is-active .sb-copy-box {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .sb-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #38bdf8;
+      margin-bottom: 2px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    .sb-headline {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      letter-spacing: -0.015em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92), 0 1px 2px rgba(0, 0, 0, 0.95);
+      margin: 0;
+    }
+
+    .sb-headline-sm {
+      font-size: 19.5px;
+    }
+
+    .sb-headline-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+
+    .sb-inline-logo {
+      height: 44px;
+      width: auto;
+      max-width: 205px;
+      object-fit: contain;
+      display: inline-block;
+      vertical-align: middle;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.85));
+      flex-shrink: 0;
+    }
+
+    .sb-accent-gold {
+      color: #fbbf24;
+      background: linear-gradient(90deg, #fcd34d, #fb923c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
+    }
+
+    .sb-accent-coral {
+      color: #ff7b54;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+    }
+
+    /* CTA Badge on Screen 3 */
+    .sb-cta-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 237, 213, 0.55);
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.55), 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+      transform: scale(0.92);
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.22s, opacity 0.4s ease 0.22s, filter 0.2s ease;
+    }
+
+    .sb-slide.is-active .sb-cta-btn {
+      transform: scale(1);
+      opacity: 1;
+      animation: sbCtaPulse 2s ease-in-out infinite 0.7s;
+    }
+
+    .sb-banner-720x90:hover .sb-cta-btn {
+      filter: brightness(1.1);
+    }
+
+    @keyframes sbCtaPulse {
+      0%, 100% {
+        box-shadow: 0 6px 18px rgba(234, 88, 12, 0.55), 0 0 0 0 rgba(251, 146, 60, 0.55);
+      }
+      50% {
+        box-shadow: 0 6px 22px rgba(234, 88, 12, 0.75), 0 0 0 6px rgba(251, 146, 60, 0);
+      }
+    }
+
+    /* Subtle Frame Progress Indicator Dots (Top Right) */
+    .sb-progress-dots {
+      position: absolute;
+      top: 7px;
+      right: 10px;
+      z-index: 6;
+      display: flex;
+      gap: 4px;
+    }
+
+    .sb-dot {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.28);
+      transition: background 0.3s ease, width 0.3s ease;
+    }
+
+    .sb-dot.is-active {
+      width: 22px;
+      background: #38bdf8;
+    } </style> <a id="scubaboardBannerLink" class="sb-banner-link" href="https://www.scubaboard.com/community/account/upgrades" target="_blank" rel="noopener noreferrer" aria-label="Support ScubaBoard.com — Upgrade your account to remove ads"> <div id="scubaboardBanner" class="sb-banner-720x90" role="region" aria-label="ScubaBoard.com Supporter Advertisement"> <!-- Rising Air Bubbles Canvas Overlay --> <canvas id="sbBubblesCanvas" class="sb-bubbles-canvas" width="720" height="90"></canvas> <!-- Caustic Water Light Shimmer --> <div class="sb-caustics"></div> <!-- Subtle Frame Progress Indicator --> <div class="sb-progress-dots" aria-hidden="true"> <span class="sb-dot" data-dot="0"></span> <span class="sb-dot is-active" data-dot="1"></span> <span class="sb-dot" data-dot="2"></span> </div> <!-- SCREEN 1: Reef Wall & Scuba Diver --> <div class="sb-slide sb-slide-1" data-slide="0"> <div class="sb-bg-wrap" style=""> <img class="sb-bg-img" src="https://shearwater.com/cdn/shop/articles/belize_Dive_the_Wit_Turneffe_Atoll_Marine_Reserve-4_f8f515e1-0bcd-4fe9-b686-fff6f9272107.jpg?v=1766434700&amp;width=2000" alt="Scuba diver exploring a vibrant underwater coral reef wall" onerror="this.style.display='none'"> </div> <div class="sb-scrim"></div> <div class="sb-content"> <div class="sb-left-cluster"> <div class="sb-diver-badge" aria-hidden="true"> <div class="sb-flag-icon"></div> <span class="sb-flag-sub">Dive</span> </div> <div class="sb-copy-box"> <div class="sb-eyebrow">ScubaBoard Community</div> <h2 class="sb-headline">While you're in a giving mood</h2> </div> </div> </div> </div> <!-- SCREEN 2: Sea Turtle & Divers --> <div class="sb-slide sb-slide-2 is-active" data-slide="1"> <div class="sb-bg-wrap" style=""> <img class="sb-bg-img" src="https://pacsafe.com/cdn/shop/articles/chunghoi-kim-gfmd2y2qemy-unsplash_1200x.jpg?v=1765774339" alt="Deep ocean sea turtle swimming with scuba divers" onerror="this.style.display='none'"> </div> <div class="sb-scrim"></div> <div class="sb-content"> <div class="sb-left-cluster"> <div class="sb-diver-badge" aria-hidden="true"> <div class="sb-flag-icon"></div> <span class="sb-flag-sub">Give</span> </div> <div class="sb-copy-box"> <div class="sb-eyebrow">Keep the Forum Thriving</div> <h2 class="sb-headline sb-headline-sm sb-headline-logo-row"> <span>Please take time to give to</span> <img class="sb-inline-logo" src="data:image/png;base64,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" alt="ScubaBoard.com"> </h2> </div> </div> </div> </div> <!-- SCREEN 3: Yellow Butterflyfish & Coral Reef + CTA --> <div class="sb-slide sb-slide-3" data-slide="2"> <div class="sb-bg-wrap" style=""> <img class="sb-bg-img" src="https://scubadiverlife.com/wp-content/uploads/2015/02/butterflyfish_insert2.jpg" alt="Vibrant yellow butterflyfish over a coral reef" onerror="this.onerror=null; this.src='http://scubadiverlife.com/wp-content/uploads/2015/02/butterflyfish_insert2.jpg'; this.onerror=function(){this.style.display='none';};"> </div> <div class="sb-scrim"></div> <div class="sb-content"> <div class="sb-left-cluster"> <div class="sb-diver-badge" aria-hidden="true"> <div class="sb-flag-icon"></div> <span class="sb-flag-sub">Ad-Free</span> </div> <div class="sb-copy-box"> <div class="sb-eyebrow">Become a Supporting Member</div> <h2 class="sb-headline sb-headline-sm"> ...and get rid of those <span class="sb-accent-coral">stinking ads!</span> </h2> </div> </div> <div class="sb-cta-btn"> <span>Support Now</span> <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"> <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"></path> </svg> </div> </div> </div> </div> </a> <script> (function() {
+  var banner = document.getElementById('scubaboardBanner');
+  var slides = banner.querySelectorAll('.sb-slide');
+  var dots = banner.querySelectorAll('.sb-dot');
+  var idx = 0;
+  setInterval(function() {
+    idx = (idx + 1) % slides.length;
+    for (var i = 0; i < slides.length; i++) {
+      slides[i].classList.toggle('is-active', i === idx);
+      if (dots[i]) dots[i].classList.toggle('is-active', i === idx);
+    }
+  }, 3500);
+
+  var canvas = document.getElementById('sbBubblesCanvas');
+  var ctx = canvas.getContext('2d');
+  var bubbles = [];
+  for (var i = 0; i < 26; i++) {
+    bubbles.push({
+      x: Math.random() * 720,
+      y: Math.random() * 90,
+      r: 1.2 + Math.random() * 3.1,
+      vy: 0.35 + Math.random() * 0.75,
+      phase: Math.random() * 6.28,
+      alpha: 0.25 + Math.random() * 0.45
+    });
+  }
+  function tick() {
+    ctx.clearRect(0, 0, 720, 90);
+    for (var i = 0; i < bubbles.length; i++) {
+      var b = bubbles[i];
+      b.y -= b.vy;
+      b.phase += 0.04;
+      if (b.y < -6) { b.y = 95; b.x = Math.random() * 720; }
+      var x = b.x + Math.sin(b.phase) * 4;
+      ctx.beginPath();
+      ctx.arc(x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(186,230,253,' + (b.alpha * 0.38) + ')';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(224,242,254,' + b.alpha + ')';
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})(); </script> </div> </div> </div> 
+
+				
+
+<div class="p-body-pageContent">
+
+
+
+
+	
+			<form action="/community/watched/forums/update" method="post" class="block"
+				 data-xf-init="ajax-submit" autocomplete="off"
+			>
+				<input type="hidden" name="_xfToken" value="1700000000,00000000000000000000000000000000" />
+				
+
+		<div class="block-outer">
+
+			<div class="block-outer-opposite">
+				<button type="button" class="button button--link menuTrigger" data-xf-click="menu" aria-expanded="false" aria-haspopup="true"><span class="button-text">Manage watched forums</span></button>
+				<div class="menu" data-menu="menu" aria-hidden="true">
+					<div class="menu-content">
+						<h3 class="menu-header">Manage watched forums</h3>
+						
+						<a href="/community/watched/forums/manage?state=watch_no_email" data-xf-click="overlay" class="menu-linkRow">Disable email notification</a>
+						<a href="/community/watched/forums/manage?state=delete" data-xf-click="overlay" class="menu-linkRow">Stop watching forums</a>
+						
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="block-container">
+			<div class="block-body">
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+						
+						
+
+	<div class="node node--id570 node--depth2 node--forum node--unread">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true">
+				<i class="fa--xf far fa-comments "><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" ><use href="/community/data/local/icons/regular.svg?v=1795213244#comments"></use></svg></i>
+			</span>
+			<div class="node-main js-nodeMain">
+				
+					<label class="iconic u-pullRight iconic--noLabel"><input type="checkbox"  name="node_ids[]" value="570" class="js-chooseItem" /><i aria-hidden="true"></i></label>
+
+				
+
+				
+				<h3 class="node-title">
+					
+	
+
+		
+			
+		
+
+		
+	
+
+<a href="/community/forums/australia.570/" data-xf-init="" data-shortcut="node-description">Australia</a>
+
+	
+
+		
+			
+		
+
+		
+	
+
+				</h3>
+				
+					<div class="node-description ">Come dive the 6th largest country in the world!</div>
+				
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							<dl class="pairs pairs--inline">
+								<dt>Threads</dt>
+								<dd>1,911</dd>
+							</dl>
+							<dl class="pairs pairs--inline">
+								<dt>Messages</dt>
+								<dd>18,002</dd>
+							</dl>
+						</div>
+					
+
+					
+				</div>
+
+				
+					
+	
+	
+
+				
+
+				
+					<div class="node-bonus">
+							<ul class="listInline listInline--bullet">
+								
+								<li>Alerts</li>
+								
+							</ul>
+						</div>
+				
+			</div>
+
+			
+				<div class="node-stats">
+					<dl class="pairs pairs--rows">
+						<dt>Threads</dt>
+						<dd>1,911</dd>
+					</dl>
+					<dl class="pairs pairs--rows">
+						<dt>Messages</dt>
+						<dd>18,002</dd>
+					</dl>
+				</div>
+			
+
+			<div class="node-extra">
+				
+					<div class="node-extra-icon">
+						
+							<a href="/community/members/member285.1285/" class="avatar avatar--xs" data-user-id="1285" data-xf-init="member-tooltip">
+			<img src="/community/data/avatars/s/1/1285.jpg?1548719300" srcset="/community/data/avatars/m/1/1285.jpg?1548719300 2x" alt="member285" class="avatar-u1285-s" width="48" height="48" loading="lazy" /> 
+		</a>
+						
+					</div>
+					<div class="node-extra-row">
+						
+							<a href="/community/threads/shark-island-is-the-pebble-float-it-i-gear-the-oyster-is-valve-and-the-dive-is-wet.668386/unread" class="node-extra-title" title="Shark Island – is the pebble float it? I gear the oyster is valve and the dive is wet">Shark Island – is the pebble float it? I gear the oyster is valve and the dive is wet</a>
+						
+					</div>
+					<div class="node-extra-row">
+						<ul class="listInline listInline--bullet">
+							<li><time  class="node-extra-date u-dt" dir="auto" datetime="2026-11-17T07:31:50+0200" data-timestamp="1794893510" data-date="Nov 17, 2026" data-time="7:31 AM" data-short="12d" title="Nov 17, 2026 at 7:31 AM">Nov 17, 2026</time></li>
+							
+								<li class="node-extra-user"><a href="/community/members/member285.1285/" class="username " dir="auto" data-user-id="1285" data-xf-init="member-tooltip">member285</a></li>
+							
+						</ul>
+					</div>
+				
+			</div>
+		</div>
+	</div>
+
+	
+
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+					
+					
+					
+				
+			</div>
+			<div class="block-footer block-footer--split">
+				<span class="block-footer-counter"></span>
+				<span class="block-footer-select"><label class="iconic"><input type="checkbox"  value="1" class="input--inline" data-xf-init="check-all" data-container="&lt; .block-container" /><i aria-hidden="true"></i><span class="iconic-label">Select all</span></label>
+</span>
+				<span class="block-footer-controls">
+					
+			<select name="action" class="input--inline input">
+				<option value="">With selected…</option>
+<option value="email">Enable email notification</option>
+<option value="no_email">Disable email notification</option>
+<option value="alert">Enable alerts</option>
+<option value="no_alert">Disable alerts</option>
+<option value="delete">Stop watching</option>
+
+			</select>
+		
+					<button type="submit" class="button "><span class="button-text">Go</span></button>
+				</span>
+			</div>
+		</div>
+	
+				
+			</form>
+		
+</div>
+
+
+				
+	
+
+		
+			
+		
+
+		
+	
+
+
+			</div>
+
+			
+		</div>
+
+		
+	
+
+		
+			
+		
+
+		
+	
+
+
+		
+	
+		<ul class="p-breadcrumbs p-breadcrumbs--bottom"
+			itemscope itemtype="https://schema.org/BreadcrumbList">
+		
+			
+
+			
+			
+
+			
+				
+				
+	<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+		<a href="https://scubaboard.com/community/" itemprop="item">
+			<span itemprop="name">Home</span>
+		</a>
+		<meta itemprop="position" content="1" />
+	</li>
+
+			
+
+			
+				
+				
+	<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+		<a href="/community/forums/" itemprop="item">
+			<span itemprop="name">Forums</span>
+		</a>
+		<meta itemprop="position" content="2" />
+	</li>
+
+			
+			
+
+		
+		</ul>
+	
+
+		 <div class="samCodeUnit samAlignCenter" style="padding-bottom: 10px;" data-xf-init="sam-unit" data-position="container_breadcrumb_bottom_below"> <div class="samItem" data-xf-init="sam-item" data-id="30" data-cv="true" data-cc="true"> <div id="AdsenseBottom"> <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2523937279726743"
+     crossorigin="anonymous"></script> <ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-2523937279726743"
+     data-ad-slot="3435401959"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins> <script> (adsbygoogle = window.adsbygoogle || []).push({}); </script> </div> </div> </div> 
+
+
+
+	</div>
+</div>
+
+<footer class="p-footer" id="footer">
+
+	<div class="p-footer-inner">
+		
+			 <div class="samCodeUnit samAlignCenter" data-position="footer"> <div class="samItem" data-xf-init="sam-item" data-id="29" data-cv="true" data-cc="true"> <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2523937279726743"
+     crossorigin="anonymous"></script> <ins class="adsbygoogle"
+     style="display:block"
+     data-ad-format="autorelaxed"
+     data-ad-client="ca-pub-2523937279726743"
+     data-ad-slot="2250458586"></ins> <script> (adsbygoogle = window.adsbygoogle || []).push({}); </script> </div> </div> 
+		
+	</div>
+
+	<div class="p-footer-inner">
+
+		<div class="p-footer-row">
+			
+				<div class="p-footer-row-main">
+					<ul class="p-footer-linkList">
+					
+						
+						
+							<li><a href="/community/misc/style" data-xf-click="overlay"
+								data-xf-init="tooltip" title="Style chooser" rel="nofollow">
+								<i class="fa--xf far fa-paint-brush "><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" ><use href="/community/data/local/icons/regular.svg?v=1795213244#paint-brush"></use></svg></i> ScubaBoard Light
+							</a></li>
+						
+						
+							<li><a href="/community/misc/language" data-xf-click="overlay"
+								data-xf-init="tooltip" title="Language chooser" rel="nofollow">
+								<i class="fa--xf far fa-globe "><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" ><use href="/community/data/local/icons/regular.svg?v=1795213244#globe"></use></svg></i> English (US)</a></li>
+						
+					
+					</ul>
+				</div>
+			
+			<div class="p-footer-row-opposite">
+				<ul class="p-footer-linkList">
+					
+						
+							<li><a href="/community/misc/contact" data-xf-click="overlay">Contact us</a></li>
+						
+					
+
+					
+						<li><a href="https://scubaboard.com/community/threads/swell-of-harness-and-valve.597914/">Terms and rules</a></li>
+					
+
+					
+						<li><a href="https://scubaboard.com/community/threads/channel-pebble.598116/">Privacy policy</a></li>
+					
+
+					
+						<li><a href="/community/help/">FAQs & Help</a></li>
+					
+
+					
+						<li><a href="https://scubaboard.com/community/">Home</a></li>
+					
+
+					<li><a href="/community/forums/-/index.rss" target="_blank" class="p-footer-rssLink" title="RSS"><span aria-hidden="true"><i class="fa--xf far fa-rss "><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" ><use href="/community/data/local/icons/regular.svg?v=1795213244#rss"></use></svg></i><span class="u-srOnly">RSS</span></span></a></li>
+				</ul>
+			</div>
+		</div>
+
+		
+			<div class="p-footer-copyright">
+			
+				<a href="https://xenforo.com" class="u-concealed" dir="ltr" target="_blank" rel="sponsored noopener">Community platform by XenForo<sup>&reg;</sup> <span class="copyright">&copy; 2010-2026 XenForo Ltd.</span></a>
+				<br /><span style="font-size: larger;">Copyright &copy; ScubaBoard.com 2000-<script>document.write( new Date().getFullYear() );</script>. All rights reserved.</span>
+			
+				<p>
+					<a href="http://mxguarddog.com/">Effective Spam Prevention</a>&nbsp;<a href="https://mxguarddog.fr/">protection contre les spams</a>
+				</p>
+			</div>
+		
+
+		
+	</div>
+</footer>
+
+	
+
+		
+			
+		
+
+		
+	
+
+
+</div> <!-- closing p-pageWrapper -->
+
+<div class="u-bottomFixer js-bottomFixTarget">
+	
+	
+		
+	
+		
+		
+
+		<ul class="notices notices--bottom_fixer  js-notices"
+			data-xf-init="notices"
+			data-type="bottom_fixer"
+			data-scroll-interval="6">
+
+			
+				
+	<li class="notice js-notice notice--primary notice--enablePush js-enablePushContainer"
+		data-notice-id=""
+		data-delay-duration="0"
+		data-display-duration="0"
+		data-auto-dismiss="0"
+		data-visibility="">
+
+		
+		<div class="notice-content">
+			
+			<a href="javascript:" class="notice-dismiss js-enablePushDismiss" aria-label="Dismiss notice"></a>
+
+<div data-xf-init="push-cta">
+	<div class="u-alignCenter">
+		<div class="js-initialMessage">
+			ScubaBoard would like your permission to <a href="/community/account/preferences" class="js-enablePushLink">enable push notifications</a>.
+		</div>
+		<div class="js-dismissMessage" style="display: none">
+			We strongly recommend enabling push notifications on this device so that you can be kept up-to-date with site activity.
+			<ul class="listInline listInline--bullet" style="margin-top: 5px">
+				<li><a href="/community/account/preferences" class="js-enablePushLink">Enable notifications</a></li>
+				<li><a href="javascript:" class="js-dismissTemp">Ask me another time</a></li>
+				<li><a href="javascript:" class="js-dismissPerm">Never ask again</a></li>
+			</ul>
+		</div>
+	</div>
+</div>
+
+
+		</div>
+	</li>
+
+			
+		</ul>
+	
+
+	
+</div>
+
+<div class="u-navButtons js-navButtons" data-trigger-type="both">
+	<a href="javascript:" class="button button--scroll"><span class="button-text"><i class="fa--xf far fa-arrow-left "><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" ><use href="/community/data/local/icons/regular.svg?v=1795213244#arrow-left"></use></svg></i><span class="u-srOnly">Back</span></span></a>
+</div>
+
+
+	<div class="u-scrollButtons js-scrollButtons" data-trigger-type="both">
+		<a href="#top" class="button button--scroll" data-xf-click="scroll-to"><span class="button-text"><i class="fa--xf far fa-arrow-up "><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" ><use href="/community/data/local/icons/regular.svg?v=1795213244#arrow-up"></use></svg></i><span class="u-srOnly">Top</span></span></a>
+		
+			<a href="#footer" class="button button--scroll" data-xf-click="scroll-to"><span class="button-text"><i class="fa--xf far fa-arrow-down "><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" ><use href="/community/data/local/icons/regular.svg?v=1795213244#arrow-down"></use></svg></i><span class="u-srOnly">Bottom</span></span></a>
+		
+	</div>
+
+
+
+	<form style="display:none" hidden="hidden">
+		<input type="text" name="_xfClientLoadTime" value="" id="_xfClientLoadTime" title="_xfClientLoadTime" tabindex="-1" />
+	</form>
+
+	
+
+
+
+	<script type="text/template" id="xfReactTooltipTemplate">
+		<div class="tooltip-content-inner">
+			<div class="reactTooltip">
+				
+					<a href="#" class="reaction reaction--1" data-reaction-id="1"><i aria-hidden="true"></i><img src="https://www.scubaboard.com/community/styles/scubaboard/reactions/like32x32.png" srcset="https://www.scubaboard.com/community/styles/scubaboard/reactions/like64x64.png 2x" loading="lazy" class="reaction-image js-reaction" alt="Like" title="Like" data-xf-init="tooltip" data-extra-class="tooltip--basic tooltip--noninteractive" /></a>
+				
+					<a href="#" class="reaction reaction--2" data-reaction-id="2"><i aria-hidden="true"></i><img src="https://www.scubaboard.com/community/styles/scubaboard/reactions/brilliant32x32.png" srcset="https://www.scubaboard.com/community/styles/scubaboard/reactions/brilliant64x64.png 2x" loading="lazy" class="reaction-image js-reaction" alt="Brilliant!" title="Brilliant!" data-xf-init="tooltip" data-extra-class="tooltip--basic tooltip--noninteractive" /></a>
+				
+					<a href="#" class="reaction reaction--3" data-reaction-id="3"><i aria-hidden="true"></i><img src="https://www.scubaboard.com/community/styles/scubaboard/reactions/bullseye32x32.png" srcset="https://www.scubaboard.com/community/styles/scubaboard/reactions/bullseye64x64.png 2x" loading="lazy" class="reaction-image js-reaction" alt="Bullseye!" title="Bullseye!" data-xf-init="tooltip" data-extra-class="tooltip--basic tooltip--noninteractive" /></a>
+				
+					<a href="#" class="reaction reaction--4" data-reaction-id="4"><i aria-hidden="true"></i><img src="https://www.scubaboard.com/community/styles/scubaboard/reactions/thanks32x32.png" srcset="https://www.scubaboard.com/community/styles/scubaboard/reactions/thanks64x64.png 2x" loading="lazy" class="reaction-image js-reaction" alt="Thanks" title="Thanks" data-xf-init="tooltip" data-extra-class="tooltip--basic tooltip--noninteractive" /></a>
+				
+					<a href="#" class="reaction reaction--5" data-reaction-id="5"><i aria-hidden="true"></i><img src="https://www.scubaboard.com/community/styles/scubaboard/reactions/funny32x32.png" srcset="https://www.scubaboard.com/community/styles/scubaboard/reactions/funny64x64.png 2x" loading="lazy" class="reaction-image js-reaction" alt="Funny" title="Funny" data-xf-init="tooltip" data-extra-class="tooltip--basic tooltip--noninteractive" /></a>
+				
+					<a href="#" class="reaction reaction--8" data-reaction-id="8"><i aria-hidden="true"></i><img src="https://www.scubaboard.com/community/styles/scubaboard/reactions/sadness32x32.png" srcset="https://www.scubaboard.com/community/styles/scubaboard/reactions/sadness64x64.png 2x" loading="lazy" class="reaction-image js-reaction" alt="Sadness" title="Sadness" data-xf-init="tooltip" data-extra-class="tooltip--basic tooltip--noninteractive" /></a>
+				
+					<a href="#" class="reaction reaction--6" data-reaction-id="6"><i aria-hidden="true"></i><img src="https://www.scubaboard.com/community/styles/scubaboard/reactions/confusing32x32.png" srcset="https://www.scubaboard.com/community/styles/scubaboard/reactions/confusing64x64.png 2x" loading="lazy" class="reaction-image js-reaction" alt="Confusing" title="Confusing" data-xf-init="tooltip" data-extra-class="tooltip--basic tooltip--noninteractive" /></a>
+				
+					<a href="#" class="reaction reaction--7" data-reaction-id="7"><i aria-hidden="true"></i><img src="https://www.scubaboard.com/community/styles/scubaboard/reactions/disagree32x32.png" srcset="https://www.scubaboard.com/community/styles/scubaboard/reactions/disagree64x64.png 2x" loading="lazy" class="reaction-image js-reaction" alt="Disagree" title="Disagree" data-xf-init="tooltip" data-extra-class="tooltip--basic tooltip--noninteractive" /></a>
+				
+			</div>
+		</div>
+	</script>
+
+
+
+
+
+	
+
+		
+			
+		
+
+		
+	
+
+
+	
+
+		
+			
+		
+
+		
+	
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+

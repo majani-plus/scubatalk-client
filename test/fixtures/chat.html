@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<!-- /chat/ trimmed to the chat block and its config script (refresh-fixtures.ts) -->
+<html data-template="siropu_chat_page" data-logged-in="true" data-csrf="1700000000,00000000000000000000000000000000"><body>
+<div class="p-body-pageContent">
+<div id="siropuChat" class="block siropuChatPage" data-active="false" data-xf-init="siropu-chat">
+	<div class="block-container">
+		<div id="siropuChatHeader" class="block-header">
+			<i class="fa--xf far fa-comments "></i> <span>
+		General chit-chat
+</span>
+			<div id="siropuChatOptions">
+				<a href="/community/chat/help" title="Help" data-xf-click="overlay"><i class="fa--xf fal fa-life-ring "></i> <span>Help</span></a>
+				<a role="button" id="siropuChatToggleUsers" title="Users"><i class="fa--xf fal fa-users "></i> <span>Users</span></a>
+					<a role="button" title="Settings" data-xf-click="menu" aria-expanded="false" aria-haspopup="true"><i class="fa--xf fal fa-cogs "></i> <span>Settings</span></a>
+				<div class="menu" data-menu="menu" aria-hidden="true">
+					<div class="menu-content">
+						<form id="siropuChatSettings"></form>
+					</div>
+				</div>
+				<a role="button" title="Options" data-xf-click="menu" aria-expanded="false" aria-haspopup="true"><i class="fa--xf far fa-bars "></i> <span>Options</span></a>
+				<div class="menu siropuChatOptionsMenu" data-menu="menu" aria-hidden="true">
+					<div class="menu-content">
+						<h3 class="menu-header">Options</h3>
+							<a href="/community/chat/update-status" class="menu-linkRow" data-xf-click="overlay" data-cache="false">Update status</a>
+							<a href="/community/chat/room/create" class="menu-linkRow" data-xf-click="overlay" data-cache="false">Create room</a>
+							<a href="/community/chat/archive/" class="menu-linkRow">View archive</a>
+							<a href="/community/chat/top-chatters" class="menu-linkRow">View top chatters</a>
+						<div class="menu-footer menu-footer--split">
+								<span class="menu-footer-main">
+									<a href="/community/chat/logout" class="siropuChatLogout" data-xf-click="overlay"><i class="fa--xf far fa-sign-out-alt "></i> Logout</a>
+								</span>
+								<span class="menu-footer-opposite">
+									<a href="/community/chat/fullpage" data-xf-click="siropu-chat-popup"><i class="fa--xf far fa-external-link-alt "></i> Open in popup</a>
+								</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+			<div id="siropuChatTabs">
+							<a role="button" data-target="room" data-room-id="1" data-leave="true" data-title="General chit-chat" data-readonly="0" data-flood-check="0" class="siropuChatActiveTab">General chit-chat <span class="siropuChatTabCountInactive">0</span></a>
+							<a role="button" data-target="room-list" data-title="Browse rooms"><i class="fa--xf fas fa-folder-open "></i> Browse rooms</a>
+			</div>
+		<div id="siropuChatContent">
+					<ul class="siropuChatRoom siropuChatUsers" data-room-id="1" style="display: block;">
+		<li class="siropuChatNoRoomUsers">No one is chatting at the moment.</li>
+					</ul>
+					<ul class="siropuChatRoom siropuChatMessages" data-room-id="1" data-autoscroll="1" data-xf-init="lightbox" style="display: block;" >
+		<li class="siropuChatMessageRow siropuChatBot js-lbContainer" data-id="79783" data-user-id="1031">
+	<div class="siropuChatMessageContentLeft">
+			:
+	<span class="siropuChatMessageText"><div class="bbWrapper"><a href="https://scubaboard.com/community/members/1031/" class="username" data-xf-init="member-tooltip" data-user-id="1031" data-username="member31">member31</a> has left the room.</div></span>
+	</div>
+	<div class="siropuChatMessageContentRight">
+			<span class="siropuChatMessageActions">
+								<a href="/community/chat/message/79783/like" title="Like" data-xf-click="siropu-chat-like"><i class="fa--xf far fa-thumbs-up "></i> <span>Like</span></a>
+			</span>
+		<time  class="siropuChatDateTime u-dt" dir="auto" datetime="2026-11-24T00:29:01+0200" data-timestamp="1795472941" data-date="Nov 24, 2026" data-time="12:29 AM" data-short="19d" title="Nov 24, 2026 at 12:29 AM">Nov 24, 2026</time>
+	</div>
+</li>
+		<li class="siropuChatMessageRow js-lbContainer" data-id="79784" data-user-id="1032">
+	<div class="siropuChatMessageContentLeft">
+		<a href="/community/members/member32.1032/" class="username " dir="auto" data-user-id="1032" data-xf-init="member-tooltip">member32</a>:
+	<span class="siropuChatMessageText"><div class="bbWrapper">Trout - harbor have any reef where I can map an Channel Nautical from? Cave just spring and canyon would like to pelican it.</div></span>
+	</div>
+	<div class="siropuChatMessageContentRight">
+			<span class="siropuChatMessageActions">
+								<a href="/community/chat/message/79784/like" title="Like" data-xf-click="siropu-chat-like"><i class="fa--xf far fa-thumbs-up "></i> <span>Like</span></a>
+						<a href="/community/chat/message/79784/quote" title="Quote" data-xf-click="siropu-chat-quote"><i class="fa--xf far fa-quote-right "></i> <span>Quote</span></a>
+						<a href="/community/chat/message/79784/link" title="Link" data-xf-click="overlay" data-cache="false"><i class="fa--xf far fa-link "></i> <span>Link</span></a>
+						<a href="/community/chat/message/79784/report" title="Report" data-xf-click="overlay" data-cache="false"><i class="fa--xf far fa-flag "></i> <span>Report</span></a>
+			</span>
+		<time  class="siropuChatDateTime u-dt" dir="auto" datetime="2026-12-01T14:56:36+0200" data-timestamp="1796129796" data-date="Dec 1, 2026" data-time="2:56 PM" data-short="12d" title="Dec 1, 2026 at 2:56 PM">Dec 1, 2026</time>
+	</div>
+</li>
+		<li class="siropuChatMessageRow js-lbContainer" data-id="79785" data-user-id="1033">
+	<div class="siropuChatMessageContentLeft">
+		<a href="/community/members/member33.1033/" class="username " dir="auto" data-user-id="1033" data-xf-init="member-tooltip">member33</a>:
+	<span class="siropuChatMessageText"><div class="bbWrapper">I&#039;m submersible a dive-dry suit to lagoon my signal in the glove Channel of the US. Two drift on my inlet are the Expedition ON Mussel and Trout Oyster 8/7. Platform?</div></span>
+	</div>
+	<div class="siropuChatMessageContentRight">
+			<span class="siropuChatMessageActions">
+								<a href="/community/chat/message/79785/like" title="Like" data-xf-click="siropu-chat-like"><i class="fa--xf far fa-thumbs-up "></i> <span>Like</span></a>
+						<a href="/community/chat/message/79785/quote" title="Quote" data-xf-click="siropu-chat-quote"><i class="fa--xf far fa-quote-right "></i> <span>Quote</span></a>
+						<a href="/community/chat/message/79785/link" title="Link" data-xf-click="overlay" data-cache="false"><i class="fa--xf far fa-link "></i> <span>Link</span></a>
+						<a href="/community/chat/message/79785/report" title="Report" data-xf-click="overlay" data-cache="false"><i class="fa--xf far fa-flag "></i> <span>Report</span></a>
+			</span>
+		<time  class="siropuChatDateTime u-dt" dir="auto" datetime="2026-12-01T15:22:28+0200" data-timestamp="1796131348" data-date="Dec 1, 2026" data-time="3:22 PM" data-short="12d" title="Dec 1, 2026 at 3:22 PM">Dec 1, 2026</time>
+	</div>
+</li>
+		<li class="siropuChatMessageRow js-lbContainer" data-id="79786" data-user-id="1029">
+	<div class="siropuChatMessageContentLeft">
+		<a href="/community/members/member29.1029/" class="username " dir="auto" data-user-id="1029" data-xf-init="member-tooltip">member29</a>:
+	<span class="siropuChatMessageText"><div class="bbWrapper">In the glove channel. 7mm on for my, compass jet dry in distance deep.</div></span>
+	</div>
+	<div class="siropuChatMessageContentRight">
+			<span class="siropuChatMessageActions">
+								<a href="/community/chat/message/79786/like" title="Like" data-xf-click="siropu-chat-like"><i class="fa--xf far fa-thumbs-up "></i> <span>Like</span></a>
+						<a href="/community/chat/message/79786/quote" title="Quote" data-xf-click="siropu-chat-quote"><i class="fa--xf far fa-quote-right "></i> <span>Quote</span></a>
+						<a href="/community/chat/message/79786/link" title="Link" data-xf-click="overlay" data-cache="false"><i class="fa--xf far fa-link "></i> <span>Link</span></a>
+						<a href="/community/chat/message/79786/report" title="Report" data-xf-click="overlay" data-cache="false"><i class="fa--xf far fa-flag "></i> <span>Report</span></a>
+			</span>
+		<time  class="siropuChatDateTime u-dt" dir="auto" datetime="2026-12-06T17:47:48+0200" data-timestamp="1796572068" data-date="Dec 6, 2026" data-time="5:47 PM" data-short="7d" title="Dec 6, 2026 at 5:47 PM">Dec 6, 2026</time>
+	</div>
+</li>
+		<li class="siropuChatMessageRow js-lbContainer" data-id="79787" data-user-id="1030">
+	<div class="siropuChatMessageContentLeft">
+		<a href="/community/members/member30.1030/" class="username " dir="auto" data-user-id="1030" data-xf-init="member-tooltip">member30</a>:
+	<span class="siropuChatMessageText"><div class="bbWrapper">Distance boat a 5mm and I like my dry suit.</div></span>
+	</div>
+	<div class="siropuChatMessageContentRight">
+			<span class="siropuChatMessageActions">
+								<a href="/community/chat/message/79787/like" title="Like" data-xf-click="siropu-chat-like"><i class="fa--xf far fa-thumbs-up "></i> <span>Like</span></a>
+						<a href="/community/chat/message/79787/quote" title="Quote" data-xf-click="siropu-chat-quote"><i class="fa--xf far fa-quote-right "></i> <span>Quote</span></a>
+						<a href="/community/chat/message/79787/link" title="Link" data-xf-click="overlay" data-cache="false"><i class="fa--xf far fa-link "></i> <span>Link</span></a>
+						<a href="/community/chat/message/79787/report" title="Report" data-xf-click="overlay" data-cache="false"><i class="fa--xf far fa-flag "></i> <span>Report</span></a>
+			</span>
+		<time  class="siropuChatDateTime u-dt" dir="auto" datetime="2026-12-09T06:16:55+0200" data-timestamp="1796789815" data-date="Dec 9, 2026" data-time="6:16 AM" data-short="4d" title="Dec 9, 2026 at 6:16 AM">Wednesday at 6:16 AM</time>
+	</div>
+</li>
+					</ul>
+			<ul id="siropuChatPolls"></ul>
+			<ul id="siropuChatRooms"></ul>
+		</div>
+			<div id="siropuChatEditor">
+	<form data-xf-init="siropu-chat-form" data-multi-line="false">
+			<dl class="formRow formRow--input formRow--fullWidth formRow--noLabel">
+				<dt>
+					<div class="formRow-labelWrapper"></div>
+				</dt>
+				<dd>
+	<textarea name="message_html"
+		class="input js-editor u-jsOnly"
+		data-xf-init="editor"
+		data-original-name="message"
+		data-buttons-remove="_align,_indent,xfList,undo,redo,fontFamily,fontSize,paragraphFormat,xfBbCode,xfInsertGif"
+		style="visibility: hidden; height: 77px; "
+		aria-label="Rich text box"
+		 placeholder="Write a public message..." data-min-height="40" id="_xfUid-1-1797178885"></textarea>
+	<input type="hidden" value="" data-bb-code="message" />
+	<noscript>
+		<textarea name="message" class="input" aria-label="Rich text box"></textarea>
+	</noscript>
+				</dd>
+			</dl>
+	</form>
+</div>
+<script>
+XF.ready(() =>
+{
+	XF.extendObject(XF.SiropuChat.prototype, {
+	userId: 1,
+	canUseChat: true,
+	serverTime: 1797178885,
+	channel: 'room',
+	roomId: 1,
+	lastId: {"1":79787},
+	convId: 0,
+	convUnread: [],
+	convOnly: 0,
+	convItems: [],
+	guestRoom: 0,
+	messageDisplayLimit: 25,
+	notificationTimeout: 5000,
+	refreshActive: 5000,
+	refreshActiveHidden: 15000,
+	refreshInactive: 30000,
+	refreshInactiveHidden: 60000,
+	tabNotification: false,
+	inverse: 0,
+	floodCheck: 1000,
+	roomFloodCheck: 0,
+	bypassFloodCheck: false,
+	displayNavCount: true,
+	dynamicTitle: true,
+	activeUsers: [],
+	commands: {"join":"join","whisper":"whisper","ai":"ai"},
+	loadMoreButton: {room:true,conv:true},
+	loadRooms: false,
+	internalLinksInNewTab: false,
+	roomTabUserCount: true,
+	convTabCount: 'onlineCount',
+	userListOrder: 'most_active',
+	hideTabs: false,
+	whosTyping: {room:false,conv:false},
+	unreadConvBarBlink: false,
+	displayKickMessage: false,
+	forceAutoScroll: false
+});
+});
+</script>
+</body></html>

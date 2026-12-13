@@ -1,0 +1,81 @@
+{
+  "name": "scubatalk-client",
+  "version": "0.4.0",
+  "description": "Unofficial TypeScript SDK for ScubaBoard: auth, forums, threads, posting, media, search, alerts and direct messages. Typed errors, retries and safe writes. Works in Node, Bun, Deno and React Native.",
+  "keywords": [
+    "scubaboard",
+    "scuba",
+    "diving",
+    "forum",
+    "xenforo",
+    "sdk",
+    "client",
+    "react-native"
+  ],
+  "license": "MIT",
+  "author": "majani-plus",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/majani-plus/scubatalk-client.git"
+  },
+  "homepage": "https://github.com/majani-plus/scubatalk-client#readme",
+  "bugs": "https://github.com/majani-plus/scubatalk-client/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "react-native": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "react-native": "./src/testing.ts",
+      "types": "./dist/testing.d.ts",
+      "default": "./dist/testing.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "npm@11.19.1",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "node --test 'test/**/*.test.ts'",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='src/**' 'test/**/*.test.ts'",
+    "test:live": "node test/live.ts && node test/live-coverage.ts",
+    "check:package": "npm run build && publint && attw --pack . --profile esm-only",
+    "fixtures:refresh": "node scripts/refresh-fixtures.ts",
+    "changeset": "changeset",
+    "release": "npm run build && changeset publish",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "docs": "typedoc"
+  },
+  "dependencies": {
+    "node-html-parser": "9.0.7"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@biomejs/biome": "2.6.7",
+    "@changesets/cli": "2.31.1",
+    "@types/node": "24.10.1",
+    "publint": "0.3.25",
+    "typedoc": "0.28.20",
+    "typescript": "6.0.3"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "private": true
+}

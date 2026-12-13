@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html data-template="page" data-logged-in="true" data-csrf="1700000000,00000000000000000000000000000000"><body>
+<div class="p-body-pageContent">
+
+
+
+
+	
+
+
+
+			<form action="/community/search/search" method="post" class="block"
+				 data-xf-init="ajax-submit"
+			>
+				<input type="hidden" name="_xfToken" value="1700000000,00000000000000000000000000000000" >
+				
+	<div class="block-container">
+		<h2 class="block-tabHeader tabs hScroller" data-xf-init="h-scroller">
+			<span class="hScroller-scroll">
+				<a href="/community/search/" class="tabs-tab">Search everything</a>
+				
+					<a href="/community/search/?type=post" class="tabs-tab is-active">Search threads</a>
+				
+					<a href="/community/search/?type=xfmg_media" class="tabs-tab">Search media</a>
+				
+					<a href="/community/search/?type=xfmg_album" class="tabs-tab">Search albums</a>
+				
+					<a href="/community/search/?type=xfmg_comment" class="tabs-tab">Search media comments</a>
+				
+					<a href="/community/search/?type=resource" class="tabs-tab">Search resources</a>
+				
+					<a href="/community/search/?type=conversation_message" class="tabs-tab">Search direct messages</a>
+				
+				
+					<a href="/community/tags/" class="tabs-tab">Search tags</a>
+				
+			</span>
+		</h2>
+
+		<div class="block-body">
+			
+
+
+	
+	
+			<dl class="formRow formRow--input">
+				<dt>
+					<div class="formRow-labelWrapper">
+					<label class="formRow-label" for="_xfUid-1-1797181892">Keywords</label></div>
+				</dt>
+				<dd>
+					
+
+		<ul class="inputList">
+			<li>
+				<input type="search" class="input" name="keywords" data-acurl="/community/search/auto-complete" autofocus="autofocus" id="_xfUid-1-1797181892" >
+			</li>
+			
+				<li>
+					<label class="iconic"><input type="checkbox"  name="c[title_only]" value="1" ><i aria-hidden="true"></i><span class="iconic-label">Search titles only
+
+								
+									<span tabindex="0" role="button"
+										data-xf-init="tooltip" data-trigger="hover focus click" title="Tags will also be searched in content where tags are supported">
+
+										<i class="fa--xf far fa-question-circle  u-muted u-smaller"><svg xmlns="http://www.w3.org/2000/svg" role="img" ><title>Note</title><use href="/community/data/local/icons/regular.svg?v=1796108217#question-circle"></use></svg></i>
+									</span></span></label>
+
+				</li>
+			
+		</ul>
+	
+				</dd>
+			</dl>
+		
+
+
+	
+			<dl class="formRow formRow--input">
+				<dt>
+					<div class="formRow-labelWrapper">
+					<label class="formRow-label" for="_xfUid-2-1797181892">Posted by</label></div>
+				</dt>
+				<dd>
+					<input type="text" class="input" data-xf-init="auto-complete" name="c[users]" id="_xfUid-2-1797181892" >
+					<div class="formRow-explain">You may enter multiple names here.</div>
+				</dd>
+			</dl>
+		
+
+
+	
+			<dl class="formRow formRow--input">
+				<dt>
+					<div class="formRow-labelWrapper">
+					<label class="formRow-label" for="_xfUid-3-1797181892">Newer than</label></div>
+				</dt>
+				<dd>
+					<input type="date" class="input input--date "   name="c[newer_than]" id="_xfUid-3-1797181892" >
+				</dd>
+			</dl>
+		
+
+	
+			<dl class="formRow formRow--input">
+				<dt>
+					<div class="formRow-labelWrapper">
+					<label class="formRow-label" for="_xfUid-4-1797181892">Older than</label></div>
+				</dt>
+				<dd>
+					<input type="date" class="input input--date "   name="c[older_than]" id="_xfUid-4-1797181892" >
+				</dd>
+			</dl>
+		
+
+
+
+			<dl class="formRow formRow--input">
+				<dt>
+					<div class="formRow-labelWrapper">
+					<label class="formRow-label" for="_xfUid-5-1797181892">Minimum number of replies</label></div>
+				</dt>
+				<dd>
+					<div class="inputGroup inputGroup--numbers inputNumber" data-xf-init="number-box"><input type="number" class="input input--number js-numberBoxTextInput" value="0"  min="0" step="1" required="required" name="c[min_reply_count]" id="_xfUid-5-1797181892" ></div>
+				</dd>
+			</dl>
+		
+
+
+	
+			<dl class="formRow formRow--input">
+				<dt>
+					<div class="formRow-labelWrapper">
+					<label class="formRow-label" for="_xfUid-6-1797181892">Prefixes</label></div>
+				</dt>
+				<dd>
+					
+			<select name="c[prefixes][]" multiple="multiple" class="input" size="7" id="_xfUid-6-1797181892">
+				<option value="">(Any)</option>
+<optgroup label="Accidents &amp; Incidents">
+<option value="47">Unknown</option>
+<option value="48">Error</option>
+<option value="56">Diver Error</option>
+<option value="55">Equipment</option>
+<option value="49">Marine Life</option>
+<option value="50">Medical</option>
+<option value="51">Rebreather</option>
+<option value="52">Training</option>
+<option value="53">Vessel</option>
+</optgroup><optgroup label="Forum Search Prefixes">
+<option value="42">Info</option>
+<option value="40">Question</option>
+<option value="43">Lessons</option>
+<option value="41">Review</option>
+<option value="36">Trip Report</option>
+</optgroup><optgroup label="FAQ Prefixes">
+<option value="28">FAQ</option>
+</optgroup><optgroup label="Marketplace Prefixes">
+<option value="45">Sold!</option>
+<option value="12">Wanted</option>
+<option value="39">Free</option>
+<option value="9">For Trade</option>
+<option value="4">For Sale</option>
+<option value="25">Closed</option>
+</optgroup><optgroup label="Issue Status Prefixes">
+<option value="1">Answered:</option>
+<option value="27">Critical!</option>
+<option value="5">Solved:</option>
+<option value="7">Closed:</option>
+<option value="10">Known Bug:</option>
+<option value="13">In Process:</option>
+</optgroup><optgroup label="Back Room Prefixes">
+<option value="31">Question</option>
+<option value="35">Suggestion</option>
+<option value="37">Docs</option>
+<option value="38">Obsolete</option>
+<option value="54">PLEASE READ</option>
+</optgroup><optgroup label="DIR Prefixes">
+<option value="22">DIR- Generic</option>
+<option value="23">DIR- GUE</option>
+<option value="24">DIR- UTD</option>
+</optgroup><optgroup label="(Ungrouped)">
+<option value="44">Suggestion</option>
+</optgroup>
+			</select>
+		
+				</dd>
+			</dl>
+		
+
+
+
+
+
+
+			<dl class="formRow formRow--input">
+				<dt>
+					<div class="formRow-labelWrapper">
+					<label class="formRow-label" for="_xfUid-7-1797181892">Search in forums</label></div>
+				</dt>
+				<dd>
+					
+
+	<ul class="inputList">
+		<li>
+			<select name="c[nodes][]" multiple="multiple" class="input" size="7" id="_xfUid-7-1797181892">
+				<option value="">All forums</option>
+<option value="1169">Best of ScubaBoard</option>
+<option value="1170">&nbsp;&nbsp; ScubaBoard Articles</option>
+<option value="1054">&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Articles Discussions</option>
+<option value="1102">&nbsp;&nbsp; ScubaBoard Knowledge Base</option>
+<option value="1103">&nbsp;&nbsp; ScubaBoard Download Library</option>
+<option value="1173">&nbsp;&nbsp; Resources Discussions</option>
+<option value="1168">&nbsp;&nbsp; Member&#039;s Picks</option>
+<option value="48">Discover ScubaBoard</option>
+<option value="49">&nbsp;&nbsp; ScubaBoard Site News</option>
+<option value="1157">&nbsp;&nbsp; Frequently Asked Questions</option>
+<option value="19">&nbsp;&nbsp; Introductions &amp; Greets</option>
+<option value="93">&nbsp;&nbsp; Help using ScubaBoard... aka Site Support</option>
+<option value="265">&nbsp;&nbsp;&nbsp;&nbsp; Feedback</option>
+<option value="169">&nbsp;&nbsp;&nbsp;&nbsp; Photo Gallery</option>
+<option value="164">&nbsp;&nbsp;&nbsp;&nbsp; Testing Forum</option>
+<option value="1203">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Test of Opt-In and Permission Forum</option>
+<option value="1183">&nbsp;&nbsp; Suggestions (to improve ScubaBoard)</option>
+<option value="494">&nbsp;&nbsp; Passings</option>
+<option value="1219">&nbsp;&nbsp; 2027 ScubaBoard Invasion Curacao</option>
+<option value="1010">&nbsp;&nbsp; Past ScubaBoard Invasions &amp; Surges</option>
+<option value="1161">&nbsp;&nbsp;&nbsp;&nbsp; Surges &amp; Invasions, 2000-2019</option>
+<option value="871">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Invade Cozumel 2011</option>
+<option value="928">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Invade Cozumel 2012</option>
+<option value="979">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Invade Bonaire, 2013</option>
+<option value="995">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Invasion 2014</option>
+<option value="1032">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Surge 2015 Curacao</option>
+<option value="1011">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Invasion 2015 Cozumel</option>
+<option value="1012">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Invasion 2016 Philippines</option>
+<option value="1062">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Surge 2017 Cayman Brac</option>
+<option value="1070">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Invasion 2017 Roatan</option>
+<option value="1087">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Invasion 2018 Cozumel</option>
+<option value="1095">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Surge 2019 Curacao</option>
+<option value="1092">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Invasion 2019 Fiji</option>
+<option value="1079">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Surge 2018: Bonaire!</option>
+<option value="1136">&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Invasion 2020 Roatan</option>
+<option value="1121">&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Surge 2020 Little Cayman</option>
+<option value="1158">&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Invasion 2021 Belize</option>
+<option value="1182">&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Invasion 2022 Cozumel</option>
+<option value="1192">&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Invasion 2023: Roatan</option>
+<option value="1204">&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Invasion 2024: Bonaire</option>
+<option value="1216">&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Surge 2026: Cozumel</option>
+<option value="1217">&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Invasion 2026: Dominican Republic</option>
+<option value="1202">&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Surge 2024: Philippines</option>
+<option value="1211">&nbsp;&nbsp;&nbsp;&nbsp; ScubaBoard Invasion 2025: Belize</option>
+<option value="37">Explore Diving</option>
+<option value="6">&nbsp;&nbsp; New Divers &amp; Those Considering Diving</option>
+<option value="342">&nbsp;&nbsp; Snorkeling &amp; Freediving</option>
+<option value="1053">&nbsp;&nbsp; Basic Scuba</option>
+<option value="1110">&nbsp;&nbsp;&nbsp;&nbsp; Diving Into New Gear</option>
+<option value="717">&nbsp;&nbsp;&nbsp;&nbsp; Dive Flag Awareness</option>
+<option value="411">&nbsp;&nbsp;&nbsp;&nbsp; Thinking of a Diving Career?</option>
+<option value="94">&nbsp;&nbsp; Diving Physics, Physiology, &amp; Medicine</option>
+<option value="15">&nbsp;&nbsp;&nbsp;&nbsp; Decompression Theory</option>
+<option value="4">&nbsp;&nbsp;&nbsp;&nbsp; Diving Medicine Q&amp;A</option>
+<option value="664">&nbsp;&nbsp; Advanced Scuba</option>
+<option value="799">&nbsp;&nbsp;&nbsp;&nbsp; Sidemount Diving</option>
+<option value="311">&nbsp;&nbsp;&nbsp;&nbsp; Solo Divers</option>
+<option value="46">&nbsp;&nbsp;&nbsp;&nbsp; Wreck Diving</option>
+<option value="205">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Wreck Exploration &amp; Expeditions</option>
+<option value="560">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Artificial Reefs</option>
+<option value="43">&nbsp;&nbsp; Technical Diving</option>
+<option value="612">&nbsp;&nbsp;&nbsp;&nbsp; Advanced Diver Magazine</option>
+<option value="45">&nbsp;&nbsp;&nbsp;&nbsp; Cave Diving</option>
+<option value="675">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Trips &amp; Marketplace... Cave Diving</option>
+<option value="166">&nbsp;&nbsp;&nbsp;&nbsp; DIR</option>
+<option value="417">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Trips &amp; Marketplace... DIR</option>
+<option value="333">&nbsp;&nbsp;&nbsp;&nbsp; Hogarthian Diving</option>
+<option value="47">&nbsp;&nbsp;&nbsp;&nbsp; Tech Trip Reports</option>
+<option value="14">&nbsp;&nbsp; Rebreather Diving</option>
+<option value="346">&nbsp;&nbsp; Divers with Disabilities</option>
+<option value="614">&nbsp;&nbsp;&nbsp;&nbsp; Diveheart</option>
+<option value="304">&nbsp;&nbsp; Vintage Diving &amp; Equipment</option>
+<option value="1084">&nbsp;&nbsp; Diving History: Tales from the Abyss</option>
+<option value="1085">&nbsp;&nbsp;&nbsp;&nbsp; Avenue of the Divers: Scuba Legends &amp; Pioneers</option>
+<option value="1150">&nbsp;&nbsp;&nbsp;&nbsp; History of Diving Gear</option>
+<option value="710">&nbsp;&nbsp;&nbsp;&nbsp; History of Diving Museum</option>
+<option value="5">&nbsp;&nbsp; Women&#039;s Perspectives</option>
+<option value="1090">&nbsp;&nbsp; LGBTQIA Friends &amp; Perspectives</option>
+<option value="286">&nbsp;&nbsp; Accidents, Incidents, &amp; Near Misses</option>
+<option value="546">&nbsp;&nbsp; Scuba Certification Agency Q&amp;A</option>
+<option value="1212">&nbsp;&nbsp;&nbsp;&nbsp; British Sub-Aqua Club &quot;BSAC&quot;</option>
+<option value="1201">&nbsp;&nbsp;&nbsp;&nbsp; IDEA Scuba</option>
+<option value="168">&nbsp;&nbsp;&nbsp;&nbsp; AUSI: Associated Underwater Scuba Instructors</option>
+<option value="663">&nbsp;&nbsp;&nbsp;&nbsp; CMAS AMERICAS</option>
+<option value="867">&nbsp;&nbsp;&nbsp;&nbsp; HSA: Handicapped Scuba Association</option>
+<option value="1088">&nbsp;&nbsp;&nbsp;&nbsp; ISE: InnerSpace Explorers</option>
+<option value="554">&nbsp;&nbsp;&nbsp;&nbsp; NACD: National Association for Cave Diving</option>
+<option value="857">&nbsp;&nbsp;&nbsp;&nbsp; NASE</option>
+<option value="643">&nbsp;&nbsp;&nbsp;&nbsp; NSS-CDS: National Speleological Society - Cave Div</option>
+<option value="432">&nbsp;&nbsp;&nbsp;&nbsp; RAID</option>
+<option value="584">&nbsp;&nbsp;&nbsp;&nbsp; SDI/TDI/ERDI</option>
+<option value="548">&nbsp;&nbsp;&nbsp;&nbsp; SeaSigns</option>
+<option value="688">&nbsp;&nbsp;&nbsp;&nbsp; SEI Diving</option>
+<option value="1117">&nbsp;&nbsp;&nbsp;&nbsp; SNSI: Scuba &amp; Nitrox Safety International</option>
+<option value="631">&nbsp;&nbsp;&nbsp;&nbsp; SSI: Scuba Schools International</option>
+<option value="719">&nbsp;&nbsp;&nbsp;&nbsp; UTD: Unified Team Diving</option>
+<option value="778">Diving Activities &amp; Specialties</option>
+<option value="3">&nbsp;&nbsp; Underwater Photography</option>
+<option value="510">&nbsp;&nbsp;&nbsp;&nbsp; Strobes &amp; Lighting</option>
+<option value="470">&nbsp;&nbsp;&nbsp;&nbsp; Photo Contests Around the World...</option>
+<option value="92">&nbsp;&nbsp;&nbsp;&nbsp; Tips &amp; Techniques</option>
+<option value="210">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Digital Darkroom</option>
+<option value="404">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Darkroom Tutorials</option>
+<option value="354">&nbsp;&nbsp;&nbsp;&nbsp; Members Marine Art</option>
+<option value="309">&nbsp;&nbsp;&nbsp;&nbsp; The Canon Corner</option>
+<option value="429">&nbsp;&nbsp;&nbsp;&nbsp; The Nikon Niche</option>
+<option value="198">&nbsp;&nbsp;&nbsp;&nbsp; The Olympus Outlet</option>
+<option value="813">&nbsp;&nbsp;&nbsp;&nbsp; Panasonic Planet</option>
+<option value="642">&nbsp;&nbsp;&nbsp;&nbsp; The SeaLife Station</option>
+<option value="779">&nbsp;&nbsp;&nbsp;&nbsp; Sea&amp;Sea Society</option>
+<option value="881">&nbsp;&nbsp;&nbsp;&nbsp; Sony Snappers</option>
+<option value="571">&nbsp;&nbsp;&nbsp;&nbsp; Q&amp;A For Photography Equipment Manufacturers</option>
+<option value="343">&nbsp;&nbsp; Underwater Videography</option>
+<option value="1152">&nbsp;&nbsp;&nbsp;&nbsp; U/W Videos</option>
+<option value="956">&nbsp;&nbsp;&nbsp;&nbsp; GoPro &amp; Action Cams</option>
+<option value="443">&nbsp;&nbsp;&nbsp;&nbsp; Production</option>
+<option value="302">&nbsp;&nbsp; Underwater Hunting</option>
+<option value="427">&nbsp;&nbsp; Underwater Treasures</option>
+<option value="1159">&nbsp;&nbsp; Marine Science &amp; Conservation</option>
+<option value="1205">&nbsp;&nbsp;&nbsp;&nbsp; P.U.R.P. Purple Urchin Removal Project</option>
+<option value="63">&nbsp;&nbsp;&nbsp;&nbsp; Marine Life &amp; Ecosystems</option>
+<option value="360">&nbsp;&nbsp;&nbsp;&nbsp; Name that Critter</option>
+<option value="550">&nbsp;&nbsp;&nbsp;&nbsp; Ocean Conservation</option>
+<option value="1124">&nbsp;&nbsp;&nbsp;&nbsp; FIU Center for Coastal Research</option>
+<option value="1017">&nbsp;&nbsp;&nbsp;&nbsp; REEF</option>
+<option value="1018">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; http://www.reef.org/</option>
+<option value="1033">&nbsp;&nbsp;&nbsp;&nbsp; Sea Save Foundation</option>
+<option value="395">&nbsp;&nbsp;&nbsp;&nbsp; Shark Forum!</option>
+<option value="942">&nbsp;&nbsp;&nbsp;&nbsp; We Are Water Project!</option>
+<option value="950">Diving News &amp; Media</option>
+<option value="559">&nbsp;&nbsp; Dive Industry News</option>
+<option value="1135">&nbsp;&nbsp; Dive Barracuda</option>
+<option value="854">&nbsp;&nbsp; Diving Litigation</option>
+<option value="478">&nbsp;&nbsp; Dive Shows &amp; Events</option>
+<option value="897">&nbsp;&nbsp; Diving TV &amp; Movies</option>
+<option value="788">&nbsp;&nbsp; Diving Print &amp; Digital Media</option>
+<option value="800">Scuba Industry Pros</option>
+<option value="1057">&nbsp;&nbsp; Business of Diving Institute</option>
+<option value="247">&nbsp;&nbsp; Business to Business</option>
+<option value="993">&nbsp;&nbsp;&nbsp;&nbsp; Dive News Wire</option>
+<option value="248">&nbsp;&nbsp;&nbsp;&nbsp; B2B Marketplace</option>
+<option value="249">&nbsp;&nbsp;&nbsp;&nbsp; SB Resource for Businesses</option>
+<option value="785">&nbsp;&nbsp;&nbsp;&nbsp; Unified Scuba Industry</option>
+<option value="718">&nbsp;&nbsp; Captain to Captain</option>
+<option value="822">&nbsp;&nbsp; Becoming a Captain</option>
+<option value="823">&nbsp;&nbsp;&nbsp;&nbsp; Trips &amp; Marketplace for Captains</option>
+<option value="814">&nbsp;&nbsp; Commercial Divers</option>
+<option value="82">&nbsp;&nbsp; Instructor to Instructor</option>
+<option value="1035">&nbsp;&nbsp;&nbsp;&nbsp; Cave Instructors</option>
+<option value="895">&nbsp;&nbsp;&nbsp;&nbsp; NASE Instructors</option>
+<option value="1004">&nbsp;&nbsp;&nbsp;&nbsp; PADI Pros</option>
+<option value="873">&nbsp;&nbsp;&nbsp;&nbsp; HSA Instructors</option>
+<option value="864">&nbsp;&nbsp;&nbsp;&nbsp; NAUI Instructors</option>
+<option value="277">&nbsp;&nbsp; Public Safety Divers/Search &amp;  Rescue</option>
+<option value="1126">&nbsp;&nbsp;&nbsp;&nbsp; Search &amp; Rescue</option>
+<option value="1132">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Resource Lists</option>
+<option value="278">&nbsp;&nbsp;&nbsp;&nbsp; Training, Practices &amp; Equipment</option>
+<option value="282">&nbsp;&nbsp;&nbsp;&nbsp; Dive Related Accidents &amp; Problems</option>
+<option value="281">&nbsp;&nbsp;&nbsp;&nbsp; Ideas &amp; Stories</option>
+<option value="1160">&nbsp;&nbsp; Marine Science Pros</option>
+<option value="42">Regional Forums &amp; Dive Clubs</option>
+<option value="21">&nbsp;&nbsp; Africa &amp; the Middle East</option>
+<option value="464">&nbsp;&nbsp;&nbsp;&nbsp; Africa</option>
+<option value="996">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; South African Divers</option>
+<option value="466">&nbsp;&nbsp;&nbsp;&nbsp; The Gulf</option>
+<option value="465">&nbsp;&nbsp;&nbsp;&nbsp; Red Sea</option>
+<option value="692">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Red Sea Shadow</option>
+<option value="422">&nbsp;&nbsp; Asia</option>
+<option value="22">&nbsp;&nbsp;&nbsp;&nbsp; General Asia</option>
+<option value="772">&nbsp;&nbsp;&nbsp;&nbsp; Greater China</option>
+<option value="575">&nbsp;&nbsp;&nbsp;&nbsp; Indonesia</option>
+<option value="665">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Corona Diving Club</option>
+<option value="307">&nbsp;&nbsp;&nbsp;&nbsp; Japan</option>
+<option value="495">&nbsp;&nbsp;&nbsp;&nbsp; Malaysia &amp; Singapore</option>
+<option value="891">&nbsp;&nbsp;&nbsp;&nbsp; Maldives</option>
+<option value="347">&nbsp;&nbsp;&nbsp;&nbsp; Philippine Paradise Divers</option>
+<option value="455">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dive-O-Rama</option>
+<option value="1153">&nbsp;&nbsp;&nbsp;&nbsp; South Korea</option>
+<option value="880">&nbsp;&nbsp;&nbsp;&nbsp; Taiwan</option>
+<option value="526">&nbsp;&nbsp;&nbsp;&nbsp; Thailand</option>
+<option value="27">&nbsp;&nbsp; Australia, New Zealand &amp; the Pacific Islands</option>
+<option value="570">&nbsp;&nbsp;&nbsp;&nbsp; Australia</option>
+<option value="564">&nbsp;&nbsp;&nbsp;&nbsp; New Zealand</option>
+<option value="540">&nbsp;&nbsp;&nbsp;&nbsp; The Pacific Islands</option>
+<option value="170">&nbsp;&nbsp; Canada</option>
+<option value="341">&nbsp;&nbsp;&nbsp;&nbsp; Canadian Wreck Preservation</option>
+<option value="171">&nbsp;&nbsp;&nbsp;&nbsp; Eastern Canada</option>
+<option value="177">&nbsp;&nbsp;&nbsp;&nbsp; Northern Canada</option>
+<option value="54">&nbsp;&nbsp;&nbsp;&nbsp; Ontario</option>
+<option value="289">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Coordinates</option>
+<option value="701">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; SUC</option>
+<option value="176">&nbsp;&nbsp;&nbsp;&nbsp; Western Canada</option>
+<option value="557">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Western Canada Dive Clubs &amp; Groups</option>
+<option value="978">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Alberta Underwater Council</option>
+<option value="437">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Southern BC Spyhoppers</option>
+<option value="902">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; U/W Archaeological Society of British Columbia</option>
+<option value="839">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Victoria Dive Club</option>
+<option value="23">&nbsp;&nbsp; Greater Caribbean &amp; Bermuda</option>
+<option value="563">&nbsp;&nbsp;&nbsp;&nbsp; Bahamas</option>
+<option value="565">&nbsp;&nbsp;&nbsp;&nbsp; Bermuda</option>
+<option value="580">&nbsp;&nbsp;&nbsp;&nbsp; Greater Antilles</option>
+<option value="453">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Cayman Islands</option>
+<option value="581">&nbsp;&nbsp;&nbsp;&nbsp; Lesser Antilles</option>
+<option value="1091">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Curaçao</option>
+<option value="562">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Bonaire</option>
+<option value="424">&nbsp;&nbsp; Central America</option>
+<option value="533">&nbsp;&nbsp;&nbsp;&nbsp; Bay Islands</option>
+<option value="439">&nbsp;&nbsp;&nbsp;&nbsp; Belize</option>
+<option value="423">&nbsp;&nbsp; Europe</option>
+<option value="477">&nbsp;&nbsp;&nbsp;&nbsp; General Europe</option>
+<option value="471">&nbsp;&nbsp;&nbsp;&nbsp; Central &amp; Eastern Europe</option>
+<option value="646">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Дайвинг в России</option>
+<option value="472">&nbsp;&nbsp;&nbsp;&nbsp; Scandinavia</option>
+<option value="57">&nbsp;&nbsp;&nbsp;&nbsp; British Isles</option>
+<option value="25">&nbsp;&nbsp;&nbsp;&nbsp; Western Europe</option>
+<option value="666">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; BeNeLux</option>
+<option value="29">&nbsp;&nbsp; Mexico</option>
+<option value="208">&nbsp;&nbsp;&nbsp;&nbsp; Cozumel</option>
+<option value="529">&nbsp;&nbsp; South America</option>
+<option value="420">&nbsp;&nbsp; United States</option>
+<option value="61">&nbsp;&nbsp;&nbsp;&nbsp; California</option>
+<option value="87">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; NorCal</option>
+<option value="88">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; SoCal</option>
+<option value="1120">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; SoCal Dive Site Reviews</option>
+<option value="441">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; SoCal Dive Clubs &amp; Groups</option>
+<option value="582">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Beach Crabs</option>
+<option value="689">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Laguna Sea Dwellers</option>
+<option value="927">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; LA Dive &amp; Ride (LADR)</option>
+<option value="798">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Power Scuba</option>
+<option value="74">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Roddenberry Dive Team</option>
+<option value="766">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; RDT Dive Trips &amp; Events</option>
+<option value="767">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; RDT Equipment &amp; Merchandise</option>
+<option value="1022">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sharkbait Dive Club</option>
+<option value="721">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Slippery When Wet Divers</option>
+<option value="955">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; SOCDC</option>
+<option value="869">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; California Diving News</option>
+<option value="55">&nbsp;&nbsp;&nbsp;&nbsp; Florida</option>
+<option value="266">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Florida Dive Clubs &amp; Groups</option>
+<option value="492">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Florida Kayak Divers</option>
+<option value="709">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Englewood Dive Club</option>
+<option value="544">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The Greater Tampa Bay Area</option>
+<option value="662">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Lake County Golden Triangle Scuba Group</option>
+<option value="253">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Lake Mary Dive Club</option>
+<option value="588">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Venice Fossil Divers</option>
+<option value="1055">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Vero Beach Scuba Club</option>
+<option value="833">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; South Florida Divers Inc Scuba Club</option>
+<option value="291">&nbsp;&nbsp;&nbsp;&nbsp; Hawai&#039;i</option>
+<option value="299">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Talk Story</option>
+<option value="484">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Local Reference</option>
+<option value="34">&nbsp;&nbsp;&nbsp;&nbsp; Texas</option>
+<option value="966">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; City of Houston Underwater Mariners - CHUM</option>
+<option value="1009">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Bay Area Divers</option>
+<option value="843">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Laredo Scuba Diving Club</option>
+<option value="590">&nbsp;&nbsp;&nbsp;&nbsp; Central United States</option>
+<option value="188">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Great Lakes Wrecking Crew</option>
+<option value="340">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Great Lakes Dive Clubs &amp; Groups</option>
+<option value="618">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Chicago Aquanauts Scuba Association</option>
+<option value="862">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Grand Rapids Scuba Club</option>
+<option value="454">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Michigan Lake Divers</option>
+<option value="787">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Urge to Submerge</option>
+<option value="58">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Kentucky Piranha Patrol</option>
+<option value="312">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Mid-West Region</option>
+<option value="647">&nbsp;&nbsp;&nbsp;&nbsp; North Eastern United States</option>
+<option value="56">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; New England</option>
+<option value="339">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dive Club of Rhode Island</option>
+<option value="84">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Pennsylvania / New York / New Jersey</option>
+<option value="413">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Lake Effect Divers</option>
+<option value="648">&nbsp;&nbsp;&nbsp;&nbsp; South Eastern United States</option>
+<option value="83">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Deep Dixie Divers</option>
+<option value="609">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Deep Dixie Dive Clubs &amp; Groups</option>
+<option value="723">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Blackbeard&#039;s Scuba Club</option>
+<option value="603">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Atlanta Reef Dwellers</option>
+<option value="690">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Gulf Coast Diving Society</option>
+<option value="448">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Lake Lanier Looney Birds</option>
+<option value="703">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; West Florida Dive Club</option>
+<option value="59">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Mid-Atlantic States</option>
+<option value="73">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; North Carolina</option>
+<option value="604">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Bull City Divers</option>
+<option value="652">&nbsp;&nbsp;&nbsp;&nbsp; Western United States</option>
+<option value="522">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Alaska</option>
+<option value="81">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Pacific Northwest</option>
+<option value="400">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rocky Mountain Region</option>
+<option value="632">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rocky Mountain Dive Clubs &amp; Groups</option>
+<option value="997">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dive Addicts Anonymous</option>
+<option value="654">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FROGs</option>
+<option value="256">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Shark Bait Dive Club</option>
+<option value="292">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Southwestern Region</option>
+<option value="421">&nbsp;&nbsp; Non-Geographic Clubs</option>
+<option value="579">&nbsp;&nbsp;&nbsp;&nbsp; Dork Divers</option>
+<option value="616">&nbsp;&nbsp;&nbsp;&nbsp; Grumpy Old Divers</option>
+<option value="412">&nbsp;&nbsp;&nbsp;&nbsp; Military Divers</option>
+<option value="200">&nbsp;&nbsp;&nbsp;&nbsp; Scuba Singles</option>
+<option value="328">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Personal Classifieds</option>
+<option value="988">&nbsp;&nbsp;&nbsp;&nbsp; Worldwide Christian Scuba Diving Organization</option>
+<option value="893">Dive Travel</option>
+<option value="28">&nbsp;&nbsp; General Travel &amp; Vacation Discussions</option>
+<option value="848">&nbsp;&nbsp; Cruises</option>
+<option value="850">&nbsp;&nbsp;&nbsp;&nbsp; Trips &amp; Marketplace:  Cruises</option>
+<option value="207">&nbsp;&nbsp; Liveaboards &amp; Charter Boats</option>
+<option value="851">&nbsp;&nbsp;&nbsp;&nbsp; Trips &amp; Marketplace: Liveaboards</option>
+<option value="948">&nbsp;&nbsp;&nbsp;&nbsp; member156</option>
+<option value="1063">&nbsp;&nbsp;&nbsp;&nbsp; All Star Liveaboards</option>
+<option value="953">&nbsp;&nbsp;&nbsp;&nbsp; Explorer Ventures Liveaboard Fleet</option>
+<option value="958">&nbsp;&nbsp;&nbsp;&nbsp; Nautilus Explorer &amp; Belle Amie</option>
+<option value="990">&nbsp;&nbsp;&nbsp;&nbsp; Undersea Hunter Group</option>
+<option value="214">&nbsp;&nbsp; Trips &amp; Marketplace: Shore based or group trips</option>
+<option value="39">Diving Gear</option>
+<option value="13">&nbsp;&nbsp; General Scuba Equipment Discussions</option>
+<option value="76">&nbsp;&nbsp; Accessories</option>
+<option value="77">&nbsp;&nbsp;&nbsp;&nbsp; Gear Bags &amp; Cases</option>
+<option value="80">&nbsp;&nbsp;&nbsp;&nbsp; Knives &amp; Cutting Tools</option>
+<option value="79">&nbsp;&nbsp;&nbsp;&nbsp; Lift Bags, SMBs &amp; Reels</option>
+<option value="65">&nbsp;&nbsp;&nbsp;&nbsp; Lights</option>
+<option value="957">&nbsp;&nbsp; Apparel</option>
+<option value="734">&nbsp;&nbsp;&nbsp;&nbsp; Chammyz</option>
+<option value="900">&nbsp;&nbsp;&nbsp;&nbsp; Scuba Do Rag</option>
+<option value="18">&nbsp;&nbsp; Buoyancy Compensators (BC&#039;s) &amp; Weight Systems</option>
+<option value="17">&nbsp;&nbsp; Computers, Gauges, Watches &amp; Analyzers</option>
+<option value="1029">&nbsp;&nbsp;&nbsp;&nbsp; Dive Software</option>
+<option value="566">&nbsp;&nbsp; Compressors, Boosters &amp; Blending Systems</option>
+<option value="334">&nbsp;&nbsp; Diver Propulsion Vehicles (DPV)</option>
+<option value="30">&nbsp;&nbsp; Exposure Suits</option>
+<option value="31">&nbsp;&nbsp; Fins, Masks &amp; Snorkels</option>
+<option value="1189">&nbsp;&nbsp; Full Face Masks (FFM)</option>
+<option value="16">&nbsp;&nbsp; Regulators</option>
+<option value="32">&nbsp;&nbsp; Tanks, Valves &amp; Bands</option>
+<option value="75">&nbsp;&nbsp; Do It Yourself - DIY</option>
+<option value="98">&nbsp;&nbsp;&nbsp;&nbsp; Making your own Gear</option>
+<option value="1137">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3D Printing, Laser &amp; CNC</option>
+<option value="99">&nbsp;&nbsp;&nbsp;&nbsp; Repairing your own Gear</option>
+<option value="197">&nbsp;&nbsp; Boats &amp; Boating Equipment</option>
+<option value="819">&nbsp;&nbsp;&nbsp;&nbsp; Dive Modifications</option>
+<option value="815">&nbsp;&nbsp;&nbsp;&nbsp; Equipment &amp; Maintenance</option>
+<option value="820">&nbsp;&nbsp;&nbsp;&nbsp; Inflatables, RIB&#039;s, Dinghy&#039;s &amp; Kayaks</option>
+<option value="836">&nbsp;&nbsp; Lost, Found &amp; Stolen</option>
+<option value="213">ScubaBoard Marketplace</option>
+<option value="351">&nbsp;&nbsp; Hot Deals</option>
+<option value="220">&nbsp;&nbsp; ScubaBoard&#039;s Classified Section</option>
+<option value="747">&nbsp;&nbsp;&nbsp;&nbsp; Classifieds: BCD&#039;s &amp; Weight Systems</option>
+<option value="1147">&nbsp;&nbsp;&nbsp;&nbsp; Classifieds: Masks, Fins &amp; Snorkels</option>
+<option value="1190">&nbsp;&nbsp;&nbsp;&nbsp; Classifieds: Full Face Masks (FFMs)</option>
+<option value="746">&nbsp;&nbsp;&nbsp;&nbsp; Classifieds: Computers, Gauges, Watches, Analyzers</option>
+<option value="745">&nbsp;&nbsp;&nbsp;&nbsp; Classifieds: Exposure Suits</option>
+<option value="750">&nbsp;&nbsp;&nbsp;&nbsp; Classifieds: Lights</option>
+<option value="748">&nbsp;&nbsp;&nbsp;&nbsp; Classifieds: Other Gear &amp; Multiple Items</option>
+<option value="483">&nbsp;&nbsp;&nbsp;&nbsp; Classifieds: Photography</option>
+<option value="744">&nbsp;&nbsp;&nbsp;&nbsp; Classifieds: Regulators</option>
+<option value="749">&nbsp;&nbsp;&nbsp;&nbsp; Classifieds: Tanks, Valves &amp; Bands</option>
+<option value="930">&nbsp;&nbsp;&nbsp;&nbsp; Classifieds - Vintage Equipment</option>
+<option value="1145">&nbsp;&nbsp;&nbsp;&nbsp; Classifieds: Compressors, Boosters &amp; Parts</option>
+<option value="1138">&nbsp;&nbsp;&nbsp;&nbsp; Classifieds: Dive Propulsion Vehicles</option>
+<option value="71">&nbsp;&nbsp;&nbsp;&nbsp; Classifieds: Rebreathers</option>
+<option value="447">&nbsp;&nbsp;&nbsp;&nbsp; Classifieds: Videography</option>
+<option value="288">&nbsp;&nbsp;&nbsp;&nbsp; Classifieds: Miscellaneous Items</option>
+<option value="888">&nbsp;&nbsp; Q&amp;A For ScubaBoard Business Sponsors</option>
+<option value="889">&nbsp;&nbsp;&nbsp;&nbsp; Dive Right in Scuba</option>
+<option value="397">&nbsp;&nbsp; Research &amp; Development</option>
+<option value="545">&nbsp;&nbsp; Employment</option>
+<option value="359">&nbsp;&nbsp;&nbsp;&nbsp; Help Wanted</option>
+<option value="223">&nbsp;&nbsp;&nbsp;&nbsp; Seeking Employment</option>
+<option value="781">Diving Gear Manufacturers</option>
+<option value="780">&nbsp;&nbsp; Manufacturers Recall Notices</option>
+<option value="352">&nbsp;&nbsp; Diving Gear Manufacturers Forums</option>
+<option value="1115">&nbsp;&nbsp;&nbsp;&nbsp; Diving Labels</option>
+<option value="486">&nbsp;&nbsp;&nbsp;&nbsp; AERIS</option>
+<option value="1002">&nbsp;&nbsp;&nbsp;&nbsp; AireTex</option>
+<option value="487">&nbsp;&nbsp;&nbsp;&nbsp; Akona</option>
+<option value="488">&nbsp;&nbsp;&nbsp;&nbsp; Analox Analysers</option>
+<option value="886">&nbsp;&nbsp;&nbsp;&nbsp; Apeks</option>
+<option value="491">&nbsp;&nbsp;&nbsp;&nbsp; Apollo Sports USA</option>
+<option value="884">&nbsp;&nbsp;&nbsp;&nbsp; Aqua Lung</option>
+<option value="622">&nbsp;&nbsp;&nbsp;&nbsp; Armor Bags</option>
+<option value="967">&nbsp;&nbsp;&nbsp;&nbsp; Atomic Aquatics</option>
+<option value="1005">&nbsp;&nbsp;&nbsp;&nbsp; BARE</option>
+<option value="596">&nbsp;&nbsp;&nbsp;&nbsp; Bonica</option>
+<option value="776">&nbsp;&nbsp;&nbsp;&nbsp; Brightstar Technology</option>
+<option value="318">&nbsp;&nbsp;&nbsp;&nbsp; Christolube</option>
+<option value="982">&nbsp;&nbsp;&nbsp;&nbsp; Cochran Undersea Technology</option>
+<option value="952">&nbsp;&nbsp;&nbsp;&nbsp; Coltri</option>
+<option value="227">&nbsp;&nbsp;&nbsp;&nbsp; Critical Aspect</option>
+<option value="774">&nbsp;&nbsp;&nbsp;&nbsp; DARKFIN Gloves</option>
+<option value="1041">&nbsp;&nbsp;&nbsp;&nbsp; Deep 6 Gear</option>
+<option value="573">&nbsp;&nbsp;&nbsp;&nbsp; Deep Sea Supply</option>
+<option value="624">&nbsp;&nbsp;&nbsp;&nbsp; Desert Star Systems</option>
+<option value="254">&nbsp;&nbsp;&nbsp;&nbsp; Dive Assure</option>
+<option value="946">&nbsp;&nbsp;&nbsp;&nbsp; Dive Caddy</option>
+<option value="508">&nbsp;&nbsp;&nbsp;&nbsp; Dive Rite</option>
+<option value="1209">&nbsp;&nbsp;&nbsp;&nbsp; Divesoft</option>
+<option value="444">&nbsp;&nbsp;&nbsp;&nbsp; Dive Xtras</option>
+<option value="263">&nbsp;&nbsp;&nbsp;&nbsp; DiveNav</option>
+<option value="1191">&nbsp;&nbsp;&nbsp;&nbsp; Dryfob</option>
+<option value="655">&nbsp;&nbsp;&nbsp;&nbsp; DUI</option>
+<option value="592">&nbsp;&nbsp;&nbsp;&nbsp; Dyron</option>
+<option value="636">&nbsp;&nbsp;&nbsp;&nbsp; Edge Gear</option>
+<option value="794">&nbsp;&nbsp;&nbsp;&nbsp; Equinox Video Housings</option>
+<option value="876">&nbsp;&nbsp;&nbsp;&nbsp; Fantasea Line</option>
+<option value="1199">&nbsp;&nbsp;&nbsp;&nbsp; FATHOM Dive Systems</option>
+<option value="762">&nbsp;&nbsp;&nbsp;&nbsp; Fisheye USA</option>
+<option value="460">&nbsp;&nbsp;&nbsp;&nbsp; Force Fin</option>
+<option value="986">&nbsp;&nbsp;&nbsp;&nbsp; G-Dive</option>
+<option value="541">&nbsp;&nbsp;&nbsp;&nbsp; Genesis</option>
+<option value="740">&nbsp;&nbsp;&nbsp;&nbsp; Golem Gear</option>
+<option value="577">&nbsp;&nbsp;&nbsp;&nbsp; H2odyssey</option>
+<option value="852">&nbsp;&nbsp;&nbsp;&nbsp; Halcyon</option>
+<option value="912">&nbsp;&nbsp;&nbsp;&nbsp; Henderson Wetsuits</option>
+<option value="218">&nbsp;&nbsp;&nbsp;&nbsp; HOLLIS</option>
+<option value="658">&nbsp;&nbsp;&nbsp;&nbsp; Ikelite</option>
+<option value="998">&nbsp;&nbsp;&nbsp;&nbsp; Innovative Scuba Concepts</option>
+<option value="730">&nbsp;&nbsp;&nbsp;&nbsp; Intova</option>
+<option value="705">&nbsp;&nbsp;&nbsp;&nbsp; JBL International</option>
+<option value="1174">&nbsp;&nbsp;&nbsp;&nbsp; JMJ Wetsuits</option>
+<option value="451">&nbsp;&nbsp;&nbsp;&nbsp; KISS Rebreathers</option>
+<option value="944">&nbsp;&nbsp;&nbsp;&nbsp; Lavacore</option>
+<option value="828">&nbsp;&nbsp;&nbsp;&nbsp; Lawrence Factor Inc</option>
+<option value="1093">&nbsp;&nbsp;&nbsp;&nbsp; Leonard Maggiore Opticians</option>
+<option value="921">&nbsp;&nbsp;&nbsp;&nbsp; Light &amp; Motion</option>
+<option value="1048">&nbsp;&nbsp;&nbsp;&nbsp; Light Dude</option>
+<option value="855">&nbsp;&nbsp;&nbsp;&nbsp; Liquivision</option>
+<option value="1065">&nbsp;&nbsp;&nbsp;&nbsp; Logic Dive Gear</option>
+<option value="782">&nbsp;&nbsp;&nbsp;&nbsp; I-Torch</option>
+<option value="936">&nbsp;&nbsp;&nbsp;&nbsp; MAKO Spearguns</option>
+<option value="865">&nbsp;&nbsp;&nbsp;&nbsp; Manta Industries &amp; Highseas Millwork</option>
+<option value="493">&nbsp;&nbsp;&nbsp;&nbsp; Mares... Just add Water!</option>
+<option value="732">&nbsp;&nbsp;&nbsp;&nbsp; MB-SUB</option>
+<option value="760">&nbsp;&nbsp;&nbsp;&nbsp; Men-Of-Diving</option>
+<option value="874">&nbsp;&nbsp;&nbsp;&nbsp; Nautilus Lifeline</option>
+<option value="965">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Lifeline Tech Support Forum</option>
+<option value="520">&nbsp;&nbsp;&nbsp;&nbsp; Nocturnal Lights</option>
+<option value="951">&nbsp;&nbsp;&nbsp;&nbsp; Nuvair</option>
+<option value="1119">&nbsp;&nbsp;&nbsp;&nbsp; OrcaTorch</option>
+<option value="1144">&nbsp;&nbsp;&nbsp;&nbsp; Ocean Concepts</option>
+<option value="553">&nbsp;&nbsp;&nbsp;&nbsp; Ocean REEF</option>
+<option value="485">&nbsp;&nbsp;&nbsp;&nbsp; Oceanic</option>
+<option value="620">&nbsp;&nbsp;&nbsp;&nbsp; Omega Aquatics</option>
+<option value="567">&nbsp;&nbsp;&nbsp;&nbsp; OTS - Ocean Technology Systems</option>
+<option value="633">&nbsp;&nbsp;&nbsp;&nbsp; Oxycheq</option>
+<option value="1113">&nbsp;&nbsp;&nbsp;&nbsp; Paralenz</option>
+<option value="684">&nbsp;&nbsp;&nbsp;&nbsp; Poseidon</option>
+<option value="695">&nbsp;&nbsp;&nbsp;&nbsp; Princeton Tec</option>
+<option value="736">&nbsp;&nbsp;&nbsp;&nbsp; Rapid Diver</option>
+<option value="1096">&nbsp;&nbsp;&nbsp;&nbsp; Reef Safe</option>
+<option value="918">&nbsp;&nbsp;&nbsp;&nbsp; rEvo Rebreathers</option>
+<option value="449">&nbsp;&nbsp;&nbsp;&nbsp; Riffe International</option>
+<option value="916">&nbsp;&nbsp;&nbsp;&nbsp; SANTI Diving Equipment</option>
+<option value="629">&nbsp;&nbsp;&nbsp;&nbsp; Sartek Industries</option>
+<option value="1072">&nbsp;&nbsp;&nbsp;&nbsp; Scuba Force</option>
+<option value="1015">&nbsp;&nbsp;&nbsp;&nbsp; SCUBALAMP</option>
+<option value="937">&nbsp;&nbsp;&nbsp;&nbsp; SCUBAPRO</option>
+<option value="742">&nbsp;&nbsp;&nbsp;&nbsp; Sea Assassins</option>
+<option value="640">&nbsp;&nbsp;&nbsp;&nbsp; SeaLife</option>
+<option value="667">&nbsp;&nbsp;&nbsp;&nbsp; Sea Vision USA</option>
+<option value="605">&nbsp;&nbsp;&nbsp;&nbsp; Sea&amp;Sea</option>
+<option value="1122">&nbsp;&nbsp;&nbsp;&nbsp; See the Sea RX</option>
+<option value="980">&nbsp;&nbsp;&nbsp;&nbsp; Seac</option>
+<option value="768">&nbsp;&nbsp;&nbsp;&nbsp; SeaCure</option>
+<option value="738">&nbsp;&nbsp;&nbsp;&nbsp; Seadoo Seascooters</option>
+<option value="547">&nbsp;&nbsp;&nbsp;&nbsp; Seasoft Scuba</option>
+<option value="764">&nbsp;&nbsp;&nbsp;&nbsp; Seatool USA</option>
+<option value="970">&nbsp;&nbsp;&nbsp;&nbsp; SF Tech Drysuits</option>
+<option value="1007">&nbsp;&nbsp;&nbsp;&nbsp; Sharkskin</option>
+<option value="697">&nbsp;&nbsp;&nbsp;&nbsp; Shearwater Research</option>
+<option value="1071">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Shearwater Cloud</option>
+<option value="513">&nbsp;&nbsp;&nbsp;&nbsp; Sherwood SCUBA</option>
+<option value="258">&nbsp;&nbsp;&nbsp;&nbsp; Spectrum Diving Equipment</option>
+<option value="1008">&nbsp;&nbsp;&nbsp;&nbsp; Stahlsac</option>
+<option value="1043">&nbsp;&nbsp;&nbsp;&nbsp; Stream2Sea</option>
+<option value="542">&nbsp;&nbsp;&nbsp;&nbsp; Surface Marker Ltd.</option>
+<option value="860">&nbsp;&nbsp;&nbsp;&nbsp; Suunto</option>
+<option value="971">&nbsp;&nbsp;&nbsp;&nbsp; TECLINE by Scubatech</option>
+<option value="1074">&nbsp;&nbsp;&nbsp;&nbsp; Thermalution</option>
+<option value="680">&nbsp;&nbsp;&nbsp;&nbsp; Thermo Valves</option>
+<option value="770">&nbsp;&nbsp;&nbsp;&nbsp; TillyTec</option>
+<option value="984">&nbsp;&nbsp;&nbsp;&nbsp; Tilos</option>
+<option value="931">&nbsp;&nbsp;&nbsp;&nbsp; Titan Dive Gear</option>
+<option value="1025">&nbsp;&nbsp;&nbsp;&nbsp; Tovatec</option>
+<option value="591">&nbsp;&nbsp;&nbsp;&nbsp; Tribolube</option>
+<option value="991">&nbsp;&nbsp;&nbsp;&nbsp; Tryton Gear</option>
+<option value="607">&nbsp;&nbsp;&nbsp;&nbsp; TUSA</option>
+<option value="830">&nbsp;&nbsp;&nbsp;&nbsp; UEMIS</option>
+<option value="497">&nbsp;&nbsp;&nbsp;&nbsp; USIA</option>
+<option value="1082">&nbsp;&nbsp;&nbsp;&nbsp; Vintage Double Hose</option>
+<option value="976">&nbsp;&nbsp;&nbsp;&nbsp; Vision Rebreathers</option>
+<option value="1000">&nbsp;&nbsp;&nbsp;&nbsp; Vivid Pix</option>
+<option value="682">&nbsp;&nbsp;&nbsp;&nbsp; Waterproof</option>
+<option value="1080">&nbsp;&nbsp;&nbsp;&nbsp; Wetsuit Wearhouse Inc.</option>
+<option value="644">&nbsp;&nbsp;&nbsp;&nbsp; Wetwear</option>
+<option value="555">&nbsp;&nbsp;&nbsp;&nbsp; Whites Manufacturing</option>
+<option value="613">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Whites Team Diver &amp; Research Corner</option>
+<option value="490">&nbsp;&nbsp;&nbsp;&nbsp; XS Scuba</option>
+<option value="1069">&nbsp;&nbsp;&nbsp;&nbsp; Xtar</option>
+<option value="1076">&nbsp;&nbsp;&nbsp;&nbsp; Your Bag Tag</option>
+<option value="1040">&nbsp;&nbsp;&nbsp;&nbsp; Z Gear</option>
+<option value="496">&nbsp;&nbsp;&nbsp;&nbsp; Zeagle</option>
+<option value="414">Community Forums</option>
+<option value="51">&nbsp;&nbsp; Non-Diving Related Stuff</option>
+<option value="1162">&nbsp;&nbsp;&nbsp;&nbsp; Covid and pandemic discussions</option>
+<option value="450">&nbsp;&nbsp;&nbsp;&nbsp; The Pub</option>
+<option value="461">&nbsp;&nbsp;&nbsp;&nbsp; Surface Interval</option>
+<option value="436">&nbsp;&nbsp;&nbsp;&nbsp; Storm Watch</option>
+<option value="393">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Tsunami</option>
+<option value="271">&nbsp;&nbsp; Dive into Fitness</option>
+<option value="272">&nbsp;&nbsp;&nbsp;&nbsp; Diet strategies</option>
+<option value="273">&nbsp;&nbsp;&nbsp;&nbsp; Strength Conditioning &amp; Exercise</option>
+<option value="274">&nbsp;&nbsp;&nbsp;&nbsp; Special Needs</option>
+<option value="276">&nbsp;&nbsp;&nbsp;&nbsp; SB Fitness Challenge</option>
+<option value="283">&nbsp;&nbsp;&nbsp;&nbsp; Food &amp; Recipes</option>
+<option value="433">&nbsp;&nbsp; Good Causes, Petitions &amp; Solicitations</option>
+<option value="507">&nbsp;&nbsp;&nbsp;&nbsp; Kimber Watch</option>
+<option value="518">&nbsp;&nbsp;&nbsp;&nbsp; Matt the Aquaman</option>
+<option value="598">&nbsp;&nbsp;&nbsp;&nbsp; SUDS - Soldiers Undertaking Disabled Scuba</option>
+<option value="442">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; OBT - Planning &amp; Scheming</option>
+<option value="619">&nbsp;&nbsp;&nbsp;&nbsp; Project AWARE</option>
+<option value="64">&nbsp;&nbsp; Humor, Games, Clips, Yarns &amp; Tales</option>
+<option value="428">&nbsp;&nbsp;&nbsp;&nbsp; Scuba Poetry</option>
+<option value="301">&nbsp;&nbsp; Kudos</option>
+<option value="204">&nbsp;&nbsp; Scuba Teens</option>
+<option value="300">&nbsp;&nbsp; Thumbs Down</option>
+<option value="90">&nbsp;&nbsp; Women&#039;s Community Forums</option>
+
+			</select>
+		</li>
+		<li><label class="iconic"><input type="checkbox"  name="c[child_nodes]" value="1" checked="checked" ><i aria-hidden="true"></i><span class="iconic-label">Search sub-forums as well</span></label>
+</li>
+	</ul>
+
+				</dd>
+			</dl>
+		
+
+
+	
+		
+			<dl class="formRow">
+				<dt>
+					<div class="formRow-labelWrapper">
+					<label class="formRow-label">Order by</label></div>
+				</dt>
+				<dd>
+					
+			<ul class="inputChoices" role="radiogroup" aria-labelledby="_xfUid-8-1797181892">
+				<li class="inputChoices-choice"><label class="iconic  iconic--radio"><input type="radio" name="order" value="relevance" checked="checked" ><i aria-hidden="true"></i><span class="iconic-label">Relevance</span></label></li>
+<li class="inputChoices-choice"><label class="iconic  iconic--radio"><input type="radio" name="order" value="date" ><i aria-hidden="true"></i><span class="iconic-label">Date</span></label></li>
+<li class="inputChoices-choice"><label class="iconic  iconic--radio"><input type="radio" name="order" value="replies" ><i aria-hidden="true"></i><span class="iconic-label">Most replies</span></label></li>
+
+			</ul>
+		
+				</dd>
+			</dl>
+		
+	
+
+
+
+	
+			<dl class="formRow">
+				<dt>
+					<div class="formRow-labelWrapper"></div>
+				</dt>
+				<dd>
+					
+			<ul class="inputChoices">
+				<li class="inputChoices-choice"><label class="iconic"><input type="checkbox"  name="grouped" value="1" ><i aria-hidden="true"></i><span class="iconic-label">Display results as threads</span></label></li>
+
+			</ul>
+		
+				</dd>
+			</dl>
+		
+
+		</div>
+
+		
+			<dl class="formRow formSubmitRow formSubmitRow--sticky" data-xf-init="form-submit-row">
+				<dt></dt>
+				<dd>
+					<div class="formSubmitRow-main">
+						<div class="formSubmitRow-bar"></div>
+						<div class="formSubmitRow-controls"><button type="submit" class="button button--icon button--icon--search button--primary"><i class="fa--xf far fa-search "><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" ><use href="/community/data/local/icons/regular.svg?v=1796108217#search"></use></svg></i><span class="button-text">Search</span></button></div>
+					</div>
+				</dd>
+			</dl>
+		
+	</div>
+
+	<input type="hidden" name="search_type" value="post" >
+
+				
+			</form>
+		</div>
+</body></html>
