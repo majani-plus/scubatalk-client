@@ -257,7 +257,7 @@ Built from the site's forms and tested on the mock site only (they're public or 
 
 | Repo                                                                        | What it is                                                                                                        |
 | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| [scubatalk-app](https://github.com/majani-plus/scubatalk-app)               | The ScubaTalk iOS and Android app (Expo). Its first user; it includes this SDK as a git submodule.                |
+| [scubatalk-app](https://github.com/majani-plus/scubatalk-app)               | The ScubaTalk iOS and Android app (Expo). Its first user; it installs this SDK from npm.                          |
 | [scubatalk-push-relay](https://github.com/majani-plus/scubatalk-push-relay) | A Cloudflare Worker that forwards ScubaBoard's encrypted Web Push to APNs and FCM ([docs/push.md](docs/push.md)). |
 | [scubatalk-web](https://github.com/majani-plus/scubatalk-web)               | The website, [scubatalk.app](https://scubatalk.app), where these guides will also be published.                   |
 
