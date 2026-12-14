@@ -4,6 +4,12 @@ Versions before 0.5.0 were development milestones and weren't published.
 
 ## Unreleased
 
+## 0.6.2
+
+### Patch Changes
+
+- 8659b11: `feeds.newPosts()` works for guests. The site doesn't redirect guests to a saved "what's new" result, so the SDK threw `Couldn't use "/whats-new/posts/" as a "what's new" URL`; it now pages `/whats-new/posts/` itself. Page 1 also no longer loads twice for members.
+
 ## 0.6.1
 
 ### Patch Changes
