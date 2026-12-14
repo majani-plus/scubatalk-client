@@ -6,6 +6,12 @@ Versions before 0.5.0 were development milestones and weren't published.
 
 ## Unreleased
 
+## 0.8.1 (2026-12-14)
+
+### Patch Changes
+
+- 185c855: README: the ScubaTalk app now installs the SDK from npm. First release published from GitHub Actions under the new name.
+
 ## 0.8.0 (2026-12-14)
 
 ### Minor Changes
