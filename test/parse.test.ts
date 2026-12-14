@@ -119,8 +119,10 @@ test('search results', () => {
   assert.equal(thread.title, 'Nitrox and Air tank island');
   assert.equal(thread.threadId, 671624);
   assert.match(thread.snippet, /nitrox/i);
+  assert.equal(thread.replies, 5);
   const post = s.items.find((x) => x.kind.startsWith('Post'))!;
   assert.ok(post.postId && post.threadId);
+  assert.equal(post.replies, undefined);
 });
 
 test('alerts page and popup', () => {

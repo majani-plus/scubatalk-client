@@ -514,6 +514,8 @@ export function parseSearchResults(html: string, url = ''): SearchPage {
       ...(href.includes('/threads/') && { threadId: routeId(href.replace(/post-\d+$/, '')) }),
       ...(postId && { postId: Number(postId[1] ?? postId[2]) }),
       snippet: text(li.querySelector('.contentRow-snippet')),
+      // Threads only: "Replies: 5".
+      replies: num(parts.find((p) => p.startsWith('Replies:'))?.slice(8)),
       author: userIn(minor),
       date: time(minor),
       ...(forumA && { forum: { id: routeId(forumA.getAttribute('href')), title: text(forumA), url: absUrl(forumA.getAttribute('href')) } }),

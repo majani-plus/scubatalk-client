@@ -191,7 +191,7 @@ Targets: `thread` (`id`, `postId?`, `page?`), `post`, `forum`, `member`, `media`
 ```ts
 const results = await db.search.query('nitrox', { order: 'date' });
 
-results.items; // [{ title, url, kind, threadId?, postId?, snippet, author?, date?, forum? }]
+results.items; // [{ title, url, kind, threadId?, postId?, snippet, author?, date?, forum?, replies? }] (replies: threads only)
 results.totalPages;
 
 const page2 = await db.search.page(results.url, 2);

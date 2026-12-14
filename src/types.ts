@@ -201,6 +201,8 @@ export interface SearchResult {
   author?: UserRef;
   date?: Timestamp;
   forum?: { id: number; title: string; url: string };
+  /** Thread results only. */
+  replies?: number;
 }
 
 export interface SearchPage extends Paged<SearchResult> {
