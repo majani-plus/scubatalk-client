@@ -4,6 +4,12 @@ Versions before 0.5.0 were development milestones and weren't published.
 
 ## Unreleased
 
+## 0.7.0 (2026-12-14)
+
+### Minor Changes
+
+- e5c2f6c: Search results for threads report their reply count (`SearchResult.replies`), as the site shows it ("Replies: 5"). Post results leave it out.
+
 ## 0.6.2 (2026-12-14)
 
 ### Patch Changes

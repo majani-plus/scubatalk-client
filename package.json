@@ -1,6 +1,6 @@
 {
   "name": "scubatalk-client",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "description": "Unofficial TypeScript SDK for ScubaBoard: auth, forums, threads, posting, media, search, alerts and direct messages. Typed errors, retries and safe writes. Works in Node, Bun, Deno and React Native.",
   "keywords": [
     "scubaboard",

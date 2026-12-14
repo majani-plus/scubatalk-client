@@ -1,11 +1,16 @@
 {
   "name": "@majani-plus/scubatalk-client",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "exports": {
     ".": "./src/index.ts",
     "./testing": "./src/testing.ts"
   },
   "publish": {
-    "include": ["src", "README.md", "LICENSE", "DISCLAIMER.md"]
+    "include": [
+      "src",
+      "README.md",
+      "LICENSE",
+      "DISCLAIMER.md"
+    ]
   }
 }
