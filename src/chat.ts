@@ -7,20 +7,25 @@ import { absUrl, dom } from './parse.ts';
 import { call, int, normalizeMessageHtml, plain } from './resources.ts';
 import type { Timestamp, UserRef } from './types.ts';
 
+/** A line in the chat room. */
 export interface ChatMessage {
+  /** Message id. Ids grow over time, so they order messages. */
   id: number;
   /** Who wrote it. Absent on system lines (`bot`), e.g. "X has left the room". */
   user?: UserRef;
   /** Message body HTML (`.bbWrapper` contents), like `Post.html`. Feed it to `parseContent`. */
   html: string;
+  /** When it was posted (Unix seconds). */
   date: Timestamp;
-  /** A line the chat itself wrote (joins, leaves, notices). */
+  /** A line the chat itself wrote, e.g. "X has left the room." No `user` on these. */
   bot: boolean;
+  /** You may like it (the like link is shown). */
   canLike: boolean;
   /** You liked it (the like link reads "Unlike"). */
   liked: boolean;
   /** Members who liked it, when the site lists them. */
   likes: UserRef[];
+  /** You may report it (the report link is shown). */
   canReport: boolean;
 }
 
@@ -30,15 +35,19 @@ export interface ChatMessage {
  * gone from the list between 25.6 and 30.4 minutes (likely 30), without a line in the room.
  */
 export interface ChatUser extends UserRef {
+  /** Activity the site shows next to the name. Absent when the row doesn't say. `inactive` members leave the list. */
   activity?: 'active' | 'idle' | 'inactive';
-  /** Last activity (posting, joining) as the site recorded it. */
+  /** Last activity (posting, joining) as the site recorded it, in Unix seconds. */
   lastActive?: Timestamp;
   /** The member's chat status line (`chat.setStatus`). */
   status?: string;
 }
 
+/** The chat page's room, from `chat.room()`. */
 export interface ChatRoom {
+  /** Room id (1, "General chit-chat", on ScubaBoard). */
   id: number;
+  /** Room name as the tab or header shows it. */
   name: string;
   /** Oldest first. The site shows the latest ones only (`messageDisplayLimit`, 25 on ScubaBoard). */
   messages: ChatMessage[];
@@ -52,6 +61,7 @@ export interface ChatRoom {
   lastId: number;
 }
 
+/** What changed in the room since a message id, from `chat.since()` and `chat.send()`. */
 export interface ChatUpdate {
   /** New messages, oldest first. */
   messages: ChatMessage[];
@@ -61,14 +71,25 @@ export interface ChatUpdate {
   userCount: number;
   /** The site's "someone is chatting" flag; when false it polls slowly itself. */
   active: boolean;
-  /** Messages edited since, with their new HTML, and messages removed. Apply to what you show. */
-  edited: { id: number; html: string }[];
+  /** Messages edited since, with their new HTML. Replace their bodies in what you show. */
+  edited: {
+    /** Message id. */
+    id: number;
+    /** The new body HTML (`.bbWrapper` contents). */
+    html: string;
+  }[];
+  /** Ids of messages removed since. Remove them from what you show. */
   deleted: number[];
   /**
    * Messages whose likes changed since, with everyone who likes them now (empty: no likes left). Doesn't say
    * whether you like it: keep `liked` from your own toggles.
    */
-  likes?: { id: number; users: UserRef[] }[];
+  likes?: {
+    /** Message id. */
+    id: number;
+    /** Everyone who likes it now. */
+    users: UserRef[];
+  }[];
   /** The room's user list, when the site sent it (it changed, or on the first poll). Omits inactive members. */
   users?: ChatUser[];
   /** Rooms you are a member of. */
@@ -285,7 +306,34 @@ export function createChat(db: ScubaTalk) {
   };
 
   return {
-    /** The room with its latest messages. Guests get `AUTH_REQUIRED`: the chat is for members. */
+    /**
+     * The room with its latest messages. Guests get `AUTH_REQUIRED`: the chat is for members. Call it first: the
+     * other methods use the room id and user list it loads.
+     *
+     * @example
+     * ```ts
+     * const ctl = new AbortController();
+     * const room = await db.chat.room({ signal: ctl.signal });
+     * let lastId = room.lastId;
+     * show(room.messages);
+     *
+     * while (!ctl.signal.aborted) {
+     *   try {
+     *     const u = await db.chat.since(lastId, { priority: 'low', signal: ctl.signal });
+     *     lastId = u.lastId;
+     *     append(u.messages);
+     *     for (const e of u.edited) replaceBody(e.id, e.html);
+     *     for (const id of u.deleted) remove(id);
+     *     if (u.users) setUsers(u.users);
+     *     await sleep(u.active ? 5_000 : 30_000);
+     *   } catch (e) {
+     *     if (isScubaTalkError(e, 'ABORTED')) break;
+     *     await sleep(30_000); // retryable failures were already retried
+     *   }
+     * }
+     * // when the chat screen closes: ctl.abort();
+     * ```
+     */
     async room(o?: CallOptions): Promise<ChatRoom> {
       const r = await db.request({ operation: 'chat.room', action: 'load the chat', path: '/chat/', ...call(o) });
       const room = parseChatRoom(r.text);
@@ -297,8 +345,9 @@ export function createChat(db: ScubaTalk) {
     },
 
     /**
-     * Join a room (default: the current one). No request when you are known to be in it already. Whether the
-     * site announces joins in the room isn't known (no "has joined" line was seen); `leave` is announced.
+     * Join a room (default: the current one). No request when you are known to be in it already. No "has joined"
+     * line has been seen in the room, unlike `leave`, which posts one.
+     * Verified: after an uncertain failure the poll's `joinedRooms` is checked before resending.
      */
     async join(id = roomId, opts: WriteOptions & { password?: string } = {}) {
       if (joined?.includes(id)) return;
@@ -308,12 +357,16 @@ export function createChat(db: ScubaTalk) {
     /**
      * Leave a room (default: the current one). **Public:** the site posts "<name> has left the room." in it.
      * Not a way to go "offline" when the chat screen closes: use it only when the member asks to leave.
+     * Verified like `join`.
      */
     async leave(id = roomId, o?: WriteOptions) {
       await membership('leave', id, {}, o);
     },
 
-    /** Set your chat status line (shown under your name in the user list; up to 80 characters). Empty clears it. */
+    /**
+     * Set your chat status line (shown under your name in the user list; up to 80 characters). Empty clears it.
+     * Safe to repeat, so it's retried like a read.
+     */
     async setStatus(status: string, o?: WriteOptions) {
       await db.request({
         operation: 'chat.setStatus',
@@ -328,13 +381,18 @@ export function createChat(db: ScubaTalk) {
 
     /**
      * Messages newer than `lastId`, plus edits and removals. The poll: the site's own page calls it every
-     * 5 to 60 seconds. Call it only while the chat is on screen, and slow down while nothing happens.
+     * 5 to 60 seconds. Call it only while the chat is on screen, and slow down while nothing happens. Pass the
+     * previous update's `lastId`. Safe to repeat, so it's retried like a read. See `room()` for a poll loop.
      */
     since,
 
     /**
      * Post a public message (HTML, e.g. from `markdownToHtml`). Returns the reply's update: your message and
-     * anything else new since `lastId` (default: the latest seen). Slash commands (/join, /whisper…) are refused.
+     * anything else new since `lastId` (default: the latest seen). Slash commands (/join, /whisper…) and empty
+     * messages are refused with `VALIDATION` before anything is sent.
+     *
+     * Not idempotent, but verified: after an uncertain failure the room is polled. Your message there: success.
+     * Nothing of yours since `lastId`: sent once more. Otherwise it throws with `outcome: 'unknown'`.
      */
     async send(html: string, opts: WriteOptions & { lastId?: number } = {}): Promise<ChatUpdate> {
       const text = plain(html);
@@ -368,7 +426,10 @@ export function createChat(db: ScubaTalk) {
       });
     },
 
-    /** Like or unlike (the site toggles). Returns the message as it now reads. */
+    /**
+     * Like or unlike (the site toggles). Returns the message as it now reads, or undefined if the reply had none.
+     * No check: an uncertain failure throws with `outcome: 'unknown'`; reload before trying again.
+     */
     async like(id: number, o?: WriteOptions): Promise<ChatMessage | undefined> {
       const r = await db.request({
         operation: 'chat.like',
@@ -381,7 +442,10 @@ export function createChat(db: ScubaTalk) {
       return parseChatMessages(r.html?.content ?? '')[0];
     },
 
-    /** Report a message to the moderators. */
+    /**
+     * Report a message to the moderators, with `reason` as the report text. No check: an uncertain failure throws
+     * with `outcome: 'unknown'`.
+     */
     async report(id: number, reason: string, o?: WriteOptions) {
       await db.request({
         operation: 'chat.report',
@@ -394,7 +458,15 @@ export function createChat(db: ScubaTalk) {
     },
 
     /** Up to a page of messages older than `beforeId`, oldest first (the page's "load more"). */
-    async older(beforeId: number, o?: CallOptions): Promise<{ messages: ChatMessage[]; hasMore: boolean }> {
+    async older(
+      beforeId: number,
+      o?: CallOptions,
+    ): Promise<{
+      /** Messages before `beforeId`, oldest first. */
+      messages: ChatMessage[];
+      /** There are older messages still: call again with the first id. */
+      hasMore: boolean;
+    }> {
       const r = await db.request({
         operation: 'chat.older',
         action: 'load older chat messages',

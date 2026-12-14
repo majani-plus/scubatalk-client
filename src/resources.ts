@@ -30,12 +30,19 @@ export type Id = number | string;
 /** Accepted message input. A string is editor HTML, e.g. "<p>Hello</p>". */
 export type MessageInput = string;
 
+/** A file uploaded into a form with `attachments.upload`, not yet posted. */
 export interface UploadedAttachment {
+  /** Attachment id. */
   id: number;
+  /** File name as the site stored it. */
   filename: string;
+  /** Absolute thumbnail URL. Absent when the site's reply has none. */
   thumbnailUrl?: string;
+  /** Absolute URL of the full file. Absent when the site's reply has no link. */
   url?: string;
+  /** Image width in pixels. Absent when the site's reply has none. */
   width?: number;
+  /** Image height in pixels. Absent when the site's reply has none. */
   height?: number;
 }
 
@@ -55,10 +62,6 @@ export const formError = (r: XfJson) =>
 export const plain = (html: string) => dom(`<div>${html}</div>`).text.replace(/\s+/g, ' ').trim();
 
 /**
- * Route for an id given as a number, "123", or a site URL/path like "/threads/some-title.123/".
- * Only the numeric id is kept, so a crafted string can never point a request somewhere else on the site.
- */
-/**
  * Name an upload. An expo-file-system `File` (React Native: has a `uri` and its own `bytes()`) passes
  * through unchanged, because re-wrapping it in React Native's `File` polyfill loses the native bytes
  * that expo/fetch's FormData reads; it is sent under its own file name, so name the file on disk.
@@ -69,6 +72,10 @@ export const asFile = (file: Blob, filename: string): Blob => {
   return typeof File !== 'undefined' ? new File([file], filename, { type: file.type }) : Object.assign(file, { name: filename });
 };
 
+/**
+ * Route for an id given as a number, "123", or a site URL/path like "/threads/some-title.123/".
+ * Only the numeric id is kept, so a crafted string can never point a request somewhere else on the site.
+ */
 export const route = (_db: ScubaTalk, kind: string, id: Id, suffix = '') => {
   const n = typeof id === 'number' ? id : /^\d+$/.test(id) ? Number(id) : routeId(new URL(id, 'https://x/').pathname);
   if (!Number.isSafeInteger(n) || n <= 0) {
@@ -80,12 +87,17 @@ export const route = (_db: ScubaTalk, kind: string, id: Id, suffix = '') => {
   }
   return `/${kind}/${n}/${suffix}`;
 };
+/** Filters and sort for `forums.get`, as in the site's "Filters" menu. Unset ones use the forum's defaults. */
 export interface ForumFilters {
+  /** Only threads with this prefix (ids from `threads.newThreadForm().prefixes` or `search.form()`). */
   prefixId?: number;
+  /** Only threads of this type. */
   threadType?: 'discussion' | 'question' | 'poll' | 'article' | 'suggestion';
   /** Only threads with activity in the last N days. */
   lastDays?: 7 | 14 | 30 | 60 | 90 | 182 | 365;
+  /** Sort field. */
   order?: 'last_post_date' | 'post_date' | 'title' | 'reply_count' | 'view_count' | 'first_post_reaction_score';
+  /** Sort direction. */
   direction?: 'asc' | 'desc';
 }
 const forumQuery = (f: ForumFilters) => {
@@ -155,7 +167,13 @@ export function createResources(db: ScubaTalk) {
       [thread.items.length > 0, 'items', 'no article.message--post'],
     ]);
     const focus = r.url.match(/post-(\d+)/)?.[1];
-    return { ...thread, ...(focus && { focusPostId: Number(focus) }) } as Thread & { focusPostId?: number };
+    return { ...thread, ...(focus && { focusPostId: Number(focus) }) } as Thread & {
+      /**
+       * The post the page was opened at, from the final URL's `#post-…`. Absent when the URL has none (a plain
+       * page, or platform mode when the runtime drops the fragment): fall back to the first or last post.
+       */
+      focusPostId?: number;
+    };
   };
 
   /** Did a post with this text by the current user appear on the thread's last page after `startedAt`? */
@@ -169,7 +187,30 @@ export function createResources(db: ScubaTalk) {
   };
 
   const auth = {
-    /** Log in. Returns `{ status: 'two-step', providers }` for 2FA accounts; finish with `loginTwoStep()`. */
+    /**
+     * Log in. Returns `{ status: 'two-step', providers }` for 2FA accounts; finish with `loginTwoStep()`.
+     * Posts the login form (safe to retry: nothing is created). A wrong username or password throws
+     * `INVALID_CREDENTIALS` with the site's wording in `e.details`; if the site accepts the login but no session
+     * appears it throws `UNEXPECTED_RESPONSE`. Emits `session` `login` on success. Repeated failed logins can get
+     * the account locked, so don't retry in a loop. Other failures: see {@link ErrorCode}.
+     *
+     * @example
+     * ```ts
+     * try {
+     *   const result = await db.auth.login(username, password);
+     *   if (result.status === 'two-step') {
+     *     // `current` is the method the two-step screen opened with; for 'email' the code is already sent.
+     *     const provider = result.current ?? result.providers[0];
+     *     const code = await askUserForCode(provider);
+     *     await db.auth.loginTwoStep(code, provider);
+     *   }
+     *   console.log('logged in as', db.user?.name);
+     * } catch (e) {
+     *   if (isScubaTalkError(e, 'INVALID_CREDENTIALS')) showError(e.details[0] ?? e.message);
+     *   else throw e;
+     * }
+     * ```
+     */
     async login(login: string, password: string, o?: CallOptions): Promise<LoginResult> {
       const r = await db.request({
         operation: 'auth.login',
@@ -204,7 +245,7 @@ export function createResources(db: ScubaTalk) {
 
     /**
      * Switch the two-step screen to another method. For "email" this makes the site send a (new) code.
-     * Call after `login()` returned `status: 'two-step'`.
+     * Call after `login()` returned `status: 'two-step'`; otherwise it throws `CONFIG`.
      */
     async requestTwoStepCode(provider: string, o?: CallOptions) {
       if (!pendingTwoStep)
@@ -218,7 +259,11 @@ export function createResources(db: ScubaTalk) {
       await db.page(u.href, { operation: 'auth.requestTwoStepCode', ...call(o) });
     },
 
-    /** Second login step. `provider` is one `login()` returned, e.g. "totp" or "email". */
+    /**
+     * Second login step. `provider` is one `login()` returned, e.g. "totp", "email" or "backup". `trustDevice`
+     * (default true) asks the site to skip two-step on this device next time. A wrong or expired code, or no
+     * session afterwards, throws `TWO_STEP_FAILED`. Emits `session` `login` on success.
+     */
     async loginTwoStep(code: string, provider: string, opts: CallOptions & { trustDevice?: boolean } = {}) {
       const redirect = new URL(pendingTwoStep ?? '/login/two-step', `${db.baseUrl}/`);
       const r = await db.request({
@@ -256,6 +301,10 @@ export function createResources(db: ScubaTalk) {
       db.emit('session', { type: 'login' });
     },
 
+    /**
+     * Log out on the site, clear the session cookies and call the session store's `clear()`. Emits `session`
+     * `logout`. Unsubscribe from push first if you registered for it.
+     */
     async logout(o?: CallOptions) {
       const token = (await db.page('/', { operation: 'auth.logout', ...call(o) })).text.match(/data-csrf="([^"]+)"/)?.[1] ?? '';
       await db.page(`/logout/?t=${encodeURIComponent(token)}`, { operation: 'auth.logout', ...call(o) });
@@ -276,6 +325,7 @@ export function createResources(db: ScubaTalk) {
     get registerUrl() {
       return `${db.baseUrl}/register/`;
     },
+    /** The site's "forgot password" page, to open in a web view (captcha-protected, like `registerUrl`). */
     get lostPasswordUrl() {
       return `${db.baseUrl}/lost-password/`;
     },
@@ -316,6 +366,7 @@ export function createResources(db: ScubaTalk) {
   let pendingTwoStep: string | undefined;
 
   const forums = {
+    /** The forum index: categories with their forums, sub-forums, counts and unread flags. No login needed. */
     async list(o?: CallOptions): Promise<Category[]> {
       const cats = p().forumList(
         html(await db.request({ operation: 'forums.list', action: 'load the forum list', path: '/forums/', ...call(o) })),
@@ -323,10 +374,9 @@ export function createResources(db: ScubaTalk) {
       db._check('forums.list', 'forumList', [[cats.length > 0, 'categories', 'no .block--category']]);
       return cats;
     },
-    /** Forum by id (or URL/path) with one page of its threads. */
     /**
-     * Forum by id (or URL) with one page of threads. Optional filters and sort match the site's
-     * "Filters" menu: prefix, thread type, last N days, order and direction.
+     * Forum by id (or URL/path) with one page of its threads (`page`, default 1). Optional filters and sort match
+     * the site's "Filters" menu: prefix, thread type, last N days, order and direction.
      */
     async get(id: Id, opts: CallOptions & { page?: number } & ForumFilters = {}): Promise<ForumPage> {
       const f = p().forum(
@@ -345,6 +395,7 @@ export function createResources(db: ScubaTalk) {
       ]);
       return f;
     },
+    /** Mark a forum and its threads read. Safe to repeat, so it's retried like a read. */
     async markRead(id: Id, o?: WriteOptions) {
       await db.request({
         operation: 'forums.markRead',
@@ -357,7 +408,8 @@ export function createResources(db: ScubaTalk) {
     },
     /**
      * Watch a forum. `notify`: alerts/emails for new threads (default), new messages (where the site offers it;
-     * ScubaBoard only offers threads), or `'none'` to just list it on the watched page.
+     * ScubaBoard only offers threads), or `'none'` to just list it on the watched page. `alerts` defaults to true,
+     * `email` to false. Safe to repeat: it sets the watch, it doesn't toggle.
      */
     async watch(id: Id, opts: WriteOptions & { alerts?: boolean; email?: boolean; notify?: 'thread' | 'message' | 'none' } = {}) {
       await db.request({
@@ -374,6 +426,7 @@ export function createResources(db: ScubaTalk) {
         ...call(opts),
       });
     },
+    /** Stop watching a forum. Safe to repeat. */
     async unwatch(id: Id, o?: WriteOptions) {
       await db.request({
         operation: 'forums.unwatch',
@@ -388,8 +441,19 @@ export function createResources(db: ScubaTalk) {
   };
 
   const threads = {
-    /** Thread page. ScubaBoard repeats the first post (position 1) at the top of every page. */
-    /** `order: 'vote_score'` sorts question threads by votes. */
+    /**
+     * Thread page (`page`, default 1). ScubaBoard repeats the first post (position 1) at the top of every page.
+     * `order: 'vote_score'` sorts question threads by votes; the default is by date. No login needed for public forums.
+     *
+     * @example
+     * ```ts
+     * const thread = await db.threads.get(672070, { page: 3 });
+     * thread.title;
+     * thread.items; // Post[]
+     * thread.totalPages;
+     * if (thread.canReply) showReplyBox();
+     * ```
+     */
     get: (id: Id, opts: CallOptions & { page?: number; order?: 'date' | 'vote_score' } = {}) =>
       getThreadPage(
         paged(route(db, 'threads', id), opts.page) + (opts.order === 'vote_score' ? '?order=vote_score' : ''),
@@ -402,6 +466,7 @@ export function createResources(db: ScubaTalk) {
     /** Open at the last post. */
     latest: (id: Id, o?: CallOptions) => getThreadPage(route(db, 'threads', id, 'latest'), 'threads.latest', `load thread ${id}`, o),
 
+    /** The thread's reply form: editor contents (`messageHtml`) and the `attachmentHash` for `attachments.upload`. */
     async replyForm(id: Id, o?: CallOptions): Promise<ReplyForm> {
       return p().replyForm(
         html(
@@ -414,6 +479,7 @@ export function createResources(db: ScubaTalk) {
         ),
       );
     },
+    /** The forum's new-thread form: prefixes, thread types (e.g. "poll"), and the `attachmentHash` for uploads. */
     async newThreadForm(forumId: Id, o?: CallOptions): Promise<ReplyForm> {
       return p().replyForm(
         html(
@@ -427,12 +493,31 @@ export function createResources(db: ScubaTalk) {
       );
     },
 
-    /** Reply. `attachmentHash` comes from `replyForm()` after uploading files. */
+    /**
+     * Reply. `attachmentHash` comes from `replyForm()` after uploading files. Posts `message` (editor HTML) to the
+     * thread's add-reply route. Not idempotent, but verified: after an uncertain failure it looks for your post on
+     * the thread's last page and resends once only if it isn't there (see `verify` in {@link WriteOptions}). A
+     * locked thread or a member who can't post gets `FORBIDDEN`, an empty or invalid message `VALIDATION`, with
+     * the site's wording in `e.details`. Other failures: see {@link ErrorCode}.
+     *
+     * @example
+     * ```ts
+     * const { postId, posts } = await db.threads.reply(672070, '<p>Great answer, thanks!</p>');
+     *
+     * const quote = await db.posts.quote(8124709);
+     * await db.threads.reply(672070, `${quote}<p>Agreed.</p>`, { verify: { resend: false } });
+     * ```
+     */
     async reply(
       id: Id,
       message: MessageInput,
       opts: WriteOptions & { attachmentHash?: string } = {},
-    ): Promise<{ postId?: number; posts: Post[] }> {
+    ): Promise<{
+      /** The new post's id. Absent when the site's reply has neither post HTML nor a post link. */
+      postId?: number;
+      /** The new post(s) parsed from the reply. Empty when the reply has no post HTML. */
+      posts: Post[];
+    }> {
       return db.request({
         operation: 'threads.reply',
         action: `post reply to thread ${id}`,
@@ -474,7 +559,7 @@ export function createResources(db: ScubaTalk) {
       );
     },
 
-    /** Save a reply draft on the site (shows up in the reply box on any device). */
+    /** Save a reply draft on the site (shows up in the reply box on any device). Safe to repeat. */
     async saveDraft(id: Id, message: MessageInput, o?: CallOptions) {
       await db.request({
         operation: 'threads.saveDraft',
@@ -486,6 +571,7 @@ export function createResources(db: ScubaTalk) {
         ...call(o),
       });
     },
+    /** Delete the thread's saved reply draft (saves an empty one). Safe to repeat. */
     async clearDraft(id: Id, o?: CallOptions) {
       await db.request({
         operation: 'threads.clearDraft',
@@ -498,6 +584,13 @@ export function createResources(db: ScubaTalk) {
       });
     },
 
+    /**
+     * Start a thread in a forum. Takes a title, a message (editor HTML) and optional prefix (ids from
+     * `newThreadForm().prefixes`), tags, attachments and poll; `watch` defaults to true. Not idempotent, but
+     * verified: after an uncertain failure it looks for your thread with that title in the forum and resends once
+     * only if it isn't there. Check `forum.canPostThread` first: otherwise the site refuses (typically `FORBIDDEN`).
+     * Input the site rejects throws `VALIDATION`, with `e.fields` when the site names the field.
+     */
     async create(
       forumId: Id,
       input: {
@@ -511,7 +604,12 @@ export function createResources(db: ScubaTalk) {
         poll?: NewPoll;
       },
       opts: WriteOptions = {},
-    ): Promise<{ threadId: number; url: string }> {
+    ): Promise<{
+      /** The new thread's id. */
+      threadId: number;
+      /** Absolute URL of the new thread. */
+      url: string;
+    }> {
       return db.request<{ threadId: number; url: string }>({
         operation: 'threads.create',
         action: `create a thread in forum ${forumId}`,
@@ -542,6 +640,7 @@ export function createResources(db: ScubaTalk) {
       });
     },
 
+    /** Watch a thread (alerts for new replies). `email: true` also emails them (default false). Safe to repeat. */
     async watch(id: Id, opts: WriteOptions & { email?: boolean } = {}) {
       await db.request({
         operation: 'threads.watch',
@@ -553,6 +652,7 @@ export function createResources(db: ScubaTalk) {
         ...call(opts),
       });
     },
+    /** Stop watching a thread. Safe to repeat. */
     async unwatch(id: Id, o?: WriteOptions) {
       await db.request({
         operation: 'threads.unwatch',
@@ -564,6 +664,7 @@ export function createResources(db: ScubaTalk) {
         ...call(o),
       });
     },
+    /** The logged-in member's watched threads, one page at a time (`page`, default 1). */
     async watched(opts: CallOptions & { page?: number } = {}): Promise<Paged<ThreadSummary>> {
       return p().threadList(
         html(
@@ -582,7 +683,11 @@ export function createResources(db: ScubaTalk) {
     /** Resolve a post to its thread page; `focusPostId` is the post. */
     async get(postId: number, o?: CallOptions) {
       const t = await getThreadPage(route(db, 'posts', postId, ''), 'posts.get', `load post ${postId}`, o);
-      return { ...t, focusPostId: postId };
+      return {
+        ...t,
+        /** The requested post: find it in `items` and scroll to it. */
+        focusPostId: postId,
+      };
     },
     /** Quote HTML for a reply (attributed, links back to the post). */
     async quote(postId: number, o?: CallOptions): Promise<string> {
@@ -624,6 +729,10 @@ export function createResources(db: ScubaTalk) {
       });
       return r.html?.content ? p().posts(r.html.content)[0] : undefined;
     },
+    /**
+     * Soft-delete a post, with an optional reason. Safe to repeat. Regular ScubaBoard members can't delete posts,
+     * so the site refuses it for them.
+     */
     async delete(postId: number, reason = '', o?: WriteOptions) {
       await db.request({
         operation: 'posts.delete',
@@ -635,8 +744,18 @@ export function createResources(db: ScubaTalk) {
         ...call(o),
       });
     },
-    /** Toggle a reaction (1 = Like). Calling again with the same id removes it. */
-    async react(postId: number, reactionId = 1, o?: WriteOptions): Promise<{ reactionId: number | null }> {
+    /**
+     * Toggle a reaction (1 = Like). Calling again with the same id removes it. A toggle with no check: an uncertain
+     * failure throws with `outcome: 'unknown'`; reload the post before trying again (a repeat could undo it).
+     */
+    async react(
+      postId: number,
+      reactionId = 1,
+      o?: WriteOptions,
+    ): Promise<{
+      /** Your reaction now, or null when it was removed. */
+      reactionId: number | null;
+    }> {
       const r = await db.request({
         operation: 'posts.react',
         action: `react to post ${postId}`,
@@ -647,7 +766,7 @@ export function createResources(db: ScubaTalk) {
       });
       return { reactionId: (r.reactionId as number | undefined) ?? null };
     },
-    /** Add or update a bookmark, with an optional private note and labels. */
+    /** Add or update a bookmark, with an optional private note and labels. Safe to repeat. */
     async bookmark(postId: number, opts: WriteOptions & { note?: string; labels?: string[] } = {}) {
       await db.request({
         operation: 'posts.bookmark',
@@ -659,6 +778,7 @@ export function createResources(db: ScubaTalk) {
         ...call(opts),
       });
     },
+    /** Remove your bookmark on a post. Safe to repeat. */
     async unbookmark(postId: number, o?: WriteOptions) {
       await db.request({
         operation: 'posts.unbookmark',
@@ -673,18 +793,39 @@ export function createResources(db: ScubaTalk) {
   };
 
   const search = {
+    /**
+     * Search the site and return the first page of results. Thread filters (`threadId`, `forumIds`, `minReplies`,
+     * `prefixIds`, `order: 'replies'`) search posts only. Page on with `search.page(result.url, n)`. Posts the
+     * search form (safe to repeat). Throws `UNEXPECTED_RESPONSE` when the site returns no results page. Accounts
+     * awaiting approval can't search; the site refuses. Other failures: see {@link ErrorCode}.
+     *
+     * @example
+     * ```ts
+     * const results = await db.search.query('nitrox', { order: 'date' });
+     * results.items; // [{ title, url, kind, threadId?, postId?, snippet, author?, date?, forum? }]
+     * const page2 = await db.search.page(results.url, 2);
+     *
+     * const inForum = await db.search.query('drysuit', { forumIds: [265], newerThan: '2025-01-01', titleOnly: true });
+     * ```
+     */
     async query(
       keywords: string,
       opts: CallOptions & {
+        /** Only content by these members (usernames). */
         users?: string[];
+        /** Search titles only. */
         titleOnly?: boolean;
+        /** Sort order. 'replies' searches threads only. */
         order?: 'relevance' | 'date' | 'replies';
+        /** Only posts in this thread. */
         threadId?: number;
+        /** Only posts in these forums. */
         forumIds?: number[];
         /** Also search sub-forums of `forumIds` (default true, like the site). */
         childForums?: boolean;
         /** Only content newer / older than this day (`Date` or "YYYY-MM-DD"). */
         newerThan?: Date | string;
+        /** Only content older than this day (`Date` or "YYYY-MM-DD"). */
         olderThan?: Date | string;
         /** Threads only: at least this many replies. */
         minReplies?: number;
@@ -755,7 +896,12 @@ export function createResources(db: ScubaTalk) {
 
   const feeds = {
     /** "What's new" posts. Pass the returned `url` back to page through the same snapshot. */
-    async newPosts(opts: CallOptions & { page?: number; url?: string } = {}): Promise<Paged<ThreadSummary> & { url: string }> {
+    async newPosts(opts: CallOptions & { page?: number; url?: string } = {}): Promise<
+      Paged<ThreadSummary> & {
+        /** The snapshot's path: pass it back as `url` to load other pages of the same results. */
+        url: string;
+      }
+    > {
       const load = (path: string) => db.request({ operation: 'feeds.newPosts', action: "load what's new", path, ...call(opts) });
       // Members are redirected to a saved result; guests stay on /whats-new/posts/. Either way it's page 1.
       const first = opts.url ? undefined : await load('/whats-new/posts/');
@@ -775,29 +921,48 @@ export function createResources(db: ScubaTalk) {
       parse: (x) => x.json!,
     });
 
+  // switchKey names the *next* action ("unfollow" = now following). Reading the state first keeps a repeat call
+  // from unfollowing and re-following (which alerts the member again). Only if it changed between the read and the
+  // toggle is the toggle sent once more, to land on the state asked for.
+  const setFollow = async (id: Id, follow: boolean, o?: WriteOptions) => {
+    if ((await members.get(id, o)).following === follow) return;
+    if (((await toggleFollow(id, o)).switchKey === 'unfollow') !== follow) await toggleFollow(id, o);
+  };
+
   const members = {
+    /** A member's profile by id or profile URL. */
     async get(id: Id, o?: CallOptions): Promise<Member> {
       return p().member(
         html(await db.request({ operation: 'members.get', action: `load member ${id}`, path: route(db, 'members', id), ...call(o) })),
       );
     },
     /** Profile fields from the About tab (dive classification, years certified, …). Needs login. */
-    async about(id: Id, o?: CallOptions): Promise<{ fields: Record<string, string> }> {
+    async about(
+      id: Id,
+      o?: CallOptions,
+    ): Promise<{
+      /** Field label → value, as the About tab shows them (e.g. "Dive Classification", "Years Certified"). */
+      fields: Record<string, string>;
+    }> {
       const r = await db.ajax(route(db, 'members', id, 'about'), { operation: 'members.about', ...call(o) });
       return p().memberAbout(String(r.html?.content ?? ''));
     },
-    /** Follow (no-op if already following). */
+    /**
+     * Follow a member. The site's follow route toggles, so this loads their profile first and sends nothing if you
+     * already follow them. Not verified: an uncertain failure throws with `outcome: 'unknown'`; reload the profile
+     * (`following`) before trying again.
+     */
     async follow(id: Id, o?: WriteOptions) {
-      // The site's follow route toggles; switchKey names the *next* action ("unfollow" = now following).
-      if ((await toggleFollow(id, o)).switchKey === 'follow') await toggleFollow(id, o);
+      await setFollow(id, true, o);
     },
-    /** Unfollow (no-op if not following). */
+    /** Unfollow a member. Like `follow`: sends nothing if you don't follow them. */
     async unfollow(id: Id, o?: WriteOptions) {
-      if ((await toggleFollow(id, o)).switchKey === 'unfollow') await toggleFollow(id, o);
+      await setFollow(id, false, o);
     },
   };
 
   const alerts = {
+    /** The logged-in member's alerts, one page at a time (`page`, default 1). */
     async list(opts: CallOptions & { page?: number } = {}) {
       return p().alerts(
         html(
@@ -814,6 +979,7 @@ export function createResources(db: ScubaTalk) {
     async popup(o?: CallOptions) {
       return p().alerts((await db.ajax('/account/alerts-popup', { operation: 'alerts.popup', ...call(o) })).html?.content ?? '');
     },
+    /** Mark every alert read. Safe to repeat. */
     async markAllRead(o?: WriteOptions) {
       await db.request({
         operation: 'alerts.markAllRead',
@@ -839,7 +1005,7 @@ export function createResources(db: ScubaTalk) {
         ...call(o),
       });
     },
-    /** Flip one alert between read and unread. */
+    /** Flip one alert between read and unread. No check: an uncertain failure throws with `outcome: 'unknown'`. */
     async toggleRead(alertId: number, o?: WriteOptions) {
       await db.request({
         operation: 'alerts.toggleRead',
@@ -852,6 +1018,7 @@ export function createResources(db: ScubaTalk) {
   };
 
   const messages = {
+    /** The direct message inbox, one page at a time (`page`, default 1). `starred` or `unread` filter it (`starred` wins). */
     async list(opts: CallOptions & { page?: number; starred?: boolean; unread?: boolean } = {}): Promise<Paged<ConversationSummary>> {
       const filter = opts.starred ? '?starred=1' : opts.unread ? '?unread=1' : '';
       return p().conversationList(
@@ -865,6 +1032,7 @@ export function createResources(db: ScubaTalk) {
         ),
       );
     },
+    /** One conversation with a page of its messages (`page`, default 1), by id or URL. */
     async get(id: Id, opts: CallOptions & { page?: number } = {}): Promise<Conversation> {
       const c = p().conversation(
         html(
@@ -882,6 +1050,11 @@ export function createResources(db: ScubaTalk) {
       ]);
       return c;
     },
+    /**
+     * Reply in a conversation (editor HTML; `attachmentHash` from `messages.replyForm()` after uploading). Not
+     * idempotent, but verified: after an uncertain failure it looks for your message in the conversation and
+     * resends once only if it isn't there. Other failures: see {@link ErrorCode}.
+     */
     async reply(id: Id, message: MessageInput, opts: WriteOptions & { attachmentHash?: string } = {}): Promise<void> {
       await db.request({
         operation: 'messages.reply',
@@ -905,13 +1078,23 @@ export function createResources(db: ScubaTalk) {
         },
       });
     },
-    /** Start a conversation. `recipients` are usernames. */
+    /**
+     * Start a conversation. `recipients` are usernames. `openInvite` lets them invite others, `locked` stops
+     * replies. Not idempotent, but verified: after an uncertain failure it looks for your conversation with that
+     * title in the inbox and resends once only if it isn't there. An unknown recipient throws `VALIDATION`. Other
+     * failures: see {@link ErrorCode}.
+     */
     async start(
       recipients: string[],
       title: string,
       message: MessageInput,
       opts: WriteOptions & { openInvite?: boolean; locked?: boolean; attachmentHash?: string } = {},
-    ): Promise<{ conversationId: number; url: string }> {
+    ): Promise<{
+      /** The new conversation's id. */
+      conversationId: number;
+      /** Absolute URL of the new conversation. */
+      url: string;
+    }> {
       return db.request<{ conversationId: number; url: string }>({
         operation: 'messages.start',
         action: `start a conversation with ${recipients.join(', ')}`,
@@ -959,7 +1142,11 @@ export function createResources(db: ScubaTalk) {
   };
 
   const attachments = {
-    /** Upload a file into a form (from replyForm/newThreadForm/editForm), then send `form.attachmentHash` with the message. */
+    /**
+     * Upload a file into a form (from replyForm/newThreadForm/editForm), then send `form.attachmentHash` with the message.
+     * A form without an attachment hash throws `VALIDATION` before sending. No check: an uncertain failure throws
+     * with `outcome: 'unknown'`.
+     */
     async upload(form: ReplyForm, file: Blob, filename: string, o?: WriteOptions): Promise<UploadedAttachment> {
       const r = await db.request({
         operation: 'attachments.upload',

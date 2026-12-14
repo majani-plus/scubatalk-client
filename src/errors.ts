@@ -1,22 +1,42 @@
-/** Every failure the SDK reports. See docs/errors.md for causes and recommended UI per code. */
+/**
+ * Every failure the SDK reports, as {@link ScubaTalkError.code}. The errors guide has the suggested UI per code.
+ */
 export type ErrorCode =
+  /** No response: offline, DNS, TLS or connection reset. Retried for reads and idempotent writes. */
   | 'NETWORK'
+  /** No response before `attemptTimeout` or `timeout`. Retried like `NETWORK`. */
   | 'TIMEOUT'
+  /** Your `AbortSignal` fired. Not retried. */
   | 'ABORTED'
+  /** Flood control ("must wait at least N seconds") or HTTP 429. Retried after `retryAfter` when it's at most `retry.maxRetryAfter`. */
   | 'RATE_LIMITED'
+  /** A Cloudflare or captcha page came back instead of content. Open the site in a web view once, then retry. */
   | 'CHALLENGE'
+  /** HTTP 5xx. Retried like `NETWORK`. */
   | 'SERVER'
+  /** The board is closed for maintenance. Retried. */
   | 'MAINTENANCE'
+  /** The page needs a login and you're a guest. */
   | 'AUTH_REQUIRED'
+  /** You were logged in, but the site no longer thinks so. Replayed once if `onSessionExpired` returns true. */
   | 'SESSION_EXPIRED'
+  /** Wrong username or password; the site's wording is in `details`. */
   | 'INVALID_CREDENTIALS'
+  /** The two-step code was rejected. */
   | 'TWO_STEP_FAILED'
+  /** The security token was rejected twice (one refresh is automatic). */
   | 'CSRF'
+  /** No permission: edit window over, locked thread, banned, and similar. The site's wording is in `details`. */
   | 'FORBIDDEN'
+  /** The thread, post, member or page doesn't exist or was deleted. */
   | 'NOT_FOUND'
+  /** The site rejected the input (empty message, bad title, unknown recipient). Per-field messages are in `fields`. */
   | 'VALIDATION'
+  /** The reply didn't match what the endpoint returns. On a non-idempotent write this is uncertain, like `NETWORK`. */
   | 'UNEXPECTED_RESPONSE'
+  /** Strict mode only: a page is missing required parts. */
   | 'PARSE'
+  /** Invalid client options or arguments (e.g. an id that isn't a number or a site URL), or an extension namespace clash. */
   | 'CONFIG';
 
 const RETRYABLE: ReadonlySet<ErrorCode> = new Set(['NETWORK', 'TIMEOUT', 'RATE_LIMITED', 'SERVER', 'MAINTENANCE']);
@@ -24,22 +44,45 @@ const RETRYABLE: ReadonlySet<ErrorCode> = new Set(['NETWORK', 'TIMEOUT', 'RATE_L
 /** For writes: did the action possibly happen? `not-sent` = the site refused it or it never left; `unknown` = it may have. */
 export type WriteOutcome = 'not-sent' | 'unknown';
 
+/** What a {@link ScubaTalkError} is built from (the constructor and `with()`). Each field sets the error property of the same name. */
 export interface ErrorInit {
+  /** What went wrong. */
   code: ErrorCode;
+  /** The full message. The SDK writes "Couldn't <action>: <reason>. <remedy>". */
   message: string;
+  /** HTTP status, when there was a response. */
   status?: number;
+  /** Seconds to wait before retrying. */
   retryAfter?: number;
+  /** The site's own messages, verbatim. Defaults to `[]`. */
   details?: string[];
+  /** Validation errors per form field. */
   fields?: Record<string, string>;
+  /** SDK operation that failed, e.g. "threads.reply". Defaults to `'unknown'`. */
   operation?: string;
-  request?: { method: string; url: string };
+  /** The request, already redacted. Never pass tokens or cookies here. */
+  request?: {
+    /** HTTP method. */
+    method: string;
+    /** Request URL with secrets masked. */
+    url: string;
+  };
+  /** Attempts made, including the first. Defaults to 1. */
   attempts?: number;
+  /** Writes only: whether the action may have happened. */
   outcome?: WriteOutcome;
+  /** The underlying error, kept as the standard `Error.cause`. */
   cause?: unknown;
 }
 
+/**
+ * Every failure the SDK reports: a stable `code`, a readable message and the site's own wording.
+ * Check for it with {@link isScubaTalkError}, not `instanceof`. Causes and suggested UI per code: `docs/errors.md`.
+ */
 export class ScubaTalkError extends Error {
+  /** Always `'ScubaTalkError'`. {@link isScubaTalkError} checks this rather than the class. */
   override readonly name = 'ScubaTalkError';
+  /** What went wrong. Stable across releases; switch on this, not on the message. */
   readonly code: ErrorCode;
   /** HTTP status, when there was a response. */
   readonly status?: number;
@@ -51,13 +94,19 @@ export class ScubaTalkError extends Error {
   readonly fields?: Record<string, string>;
   /** SDK operation that failed, e.g. "threads.reply". */
   readonly operation: string;
-  /** Redacted request (no tokens). */
-  readonly request?: { method: string; url: string };
+  /** Redacted request (no tokens). Absent when the error didn't come from a request (e.g. `CONFIG`). */
+  readonly request?: {
+    /** HTTP method, e.g. `GET` or `POST`. */
+    method: string;
+    /** Request URL with tokens, passwords and codes masked (`***`). */
+    url: string;
+  };
   /** Attempts made, including the first. */
   readonly attempts: number;
   /** Writes only. */
   readonly outcome?: WriteOutcome;
 
+  /** Build an error. Missing `details` become `[]`, `operation` `'unknown'` and `attempts` 1. */
   constructor(init: ErrorInit) {
     super(init.message, init.cause === undefined ? undefined : { cause: init.cause });
     this.code = init.code;
@@ -79,17 +128,29 @@ export class ScubaTalkError extends Error {
   /** Safe to log or send to crash reporting: no cookies, tokens or form bodies. */
   toJSON() {
     return {
+      /** Always `'ScubaTalkError'`. */
       name: this.name,
+      /** What went wrong. */
       code: this.code,
+      /** The "Couldn't …" sentence. */
       message: this.message,
+      /** HTTP status, when there was a response. */
       status: this.status,
+      /** True when retrying the same call can succeed. */
       retryable: this.retryable,
+      /** Seconds to wait before retrying. */
       retryAfter: this.retryAfter,
+      /** The site's own messages, verbatim. */
       details: this.details,
+      /** Validation errors per form field. */
       fields: this.fields,
+      /** SDK operation that failed. */
       operation: this.operation,
+      /** Redacted request. */
       request: this.request,
+      /** Attempts made, including the first. */
       attempts: this.attempts,
+      /** Writes only: whether the action may have happened. */
       outcome: this.outcome,
     };
   }
@@ -107,15 +168,18 @@ export function isScubaTalkError(e: unknown, code?: ErrorCode | ErrorCode[]): e 
   return (Array.isArray(code) ? code : [code]).includes((e as ScubaTalkError).code);
 }
 
-/**
- * Maps the site's English wording to codes. Exported so apps can extend or replace it
- * (`errorPhrases` option) if ScubaBoard changes its wording. First match wins.
- */
+/** One rule mapping the site's English wording to an error code. Add your own with the `errorPhrases` client option. */
 export interface ErrorPhrase {
+  /** Tested against the site's message. For `RATE_LIMITED`, a first capture group holding a number is read as `retryAfter` (seconds). */
   pattern: RegExp;
+  /** Code to report when `pattern` matches. */
   code: ErrorCode;
 }
 
+/**
+ * Maps the site's English wording to codes. Exported so apps can extend it if ScubaBoard changes its wording:
+ * phrases passed as the `errorPhrases` option are checked before these. First match wins.
+ */
 export const defaultErrorPhrases: ErrorPhrase[] = [
   { pattern: /security error occurred/i, code: 'CSRF' },
   { pattern: /must wait at least (\d+) seconds?/i, code: 'RATE_LIMITED' },
@@ -129,11 +193,12 @@ export const defaultErrorPhrases: ErrorPhrase[] = [
   { pattern: /board is (?:currently )?closed|currently (?:undergoing )?maintenance/i, code: 'MAINTENANCE' },
   { pattern: /have been banned/i, code: 'FORBIDDEN' },
   { pattern: /do not have permission|not allowed to|time limit to edit|considered cheating/i, code: 'FORBIDDEN' },
-  { pattern: /could not be found/i, code: 'NOT_FOUND' },
+  // Before the generic "could not be found": an unknown DM recipient is bad input.
   {
     pattern: /please enter a valid|must enter|is too (?:long|short)|following recipients could not be found|please enter a message/i,
     code: 'VALIDATION',
   },
+  { pattern: /could not be found/i, code: 'NOT_FOUND' },
 ];
 
 /** Codes where the site refused before acting, so a write definitely did not happen. */

@@ -139,7 +139,14 @@ export function parseBookmarkLabels(html: string): string[] {
 }
 
 /** The bookmark form for a post (`GET /posts/{id}/bookmark`): your note and labels on it. */
-export function parseBookmarkForm(html: string): { note: string; labels: string[]; allLabels: string[] } {
+export function parseBookmarkForm(html: string): {
+  /** Your note on the bookmark; `''` when there is none. */
+  note: string;
+  /** Labels on this bookmark. */
+  labels: string[];
+  /** Every label you have used, to offer as choices. */
+  allLabels: string[];
+} {
   const root = dom(html);
   return {
     note: root.querySelector('textarea[name="message"]')?.text ?? '',
@@ -325,8 +332,15 @@ export function parseResource(html: string): Resource {
   const icon = root.querySelector('.p-body-header .avatar img');
   const tabs = root.querySelectorAll('.tabs-tab').map(text).filter(Boolean);
   const reviewTab = tabs.map((t) => t.match(/^Reviews \((\d+)\)$/)?.[1]).find(Boolean);
+  const id = routeId(canonical);
+  // Only this resource's own routes: links in the description (e.g. a document ending in /edit) don't count.
+  const ownLink = (action: string) =>
+    id > 0 &&
+    root
+      .querySelectorAll('a[href]')
+      .some((a) => new RegExp(`/resources/(?:[^/?#]*\\.)?${id}/${action}$`).test((a.getAttribute('href') ?? '').split(/[?#]/)[0]));
   return {
-    id: routeId(canonical),
+    id,
     title: clean((h1?.text ?? '').replace(version, '')),
     url: absUrl(canonical.replace(/(updates|reviews|history|field)\/?$/, '')),
     ...(version && { version }),
@@ -347,8 +361,8 @@ export function parseResource(html: string): Resource {
     ...(reviewTab && { reviewCount: Number(reviewTab) }),
     reviews: parseResourceReviews(root),
     tabs,
-    canEdit: !!root.querySelector('a[href$="/edit"]'),
-    ...(root.querySelector('a[href$="/post-update"]') && { canPostUpdate: true }),
+    canEdit: ownLink('edit'),
+    ...(ownLink('post-update') && { canPostUpdate: true }),
   };
 }
 

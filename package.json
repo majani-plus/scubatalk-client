@@ -65,6 +65,7 @@
     "release": "npm run build && changeset publish",
     "prepublishOnly": "npm run typecheck && npm test && npm run build",
     "docs": "typedoc",
+    "docs:check": "typedoc --emit none --treatValidationWarningsAsErrors",
     "version": "changeset version && node scripts/version.ts"
   },
   "dependencies": {

@@ -28,8 +28,10 @@ import type {
   UserRef,
 } from './types.ts';
 
+/** The site's origin. Relative links in parsed pages resolve against `${ORIGIN}/community/`. */
 export const ORIGIN = 'https://scubaboard.com';
 
+/** Parse HTML into a `node-html-parser` element tree, dropping comments. Every parser here reads pages through it. */
 export const dom = (html: string) => parseHtml(html, { comment: false });
 
 const clean = (s: string | undefined) => (s ?? '').replace(/\s+/g, ' ').trim();
@@ -117,7 +119,13 @@ const titleAndPrefix = (a: HTMLElement | null | undefined) => {
   return prefix ? { title, prefix } : { title };
 };
 
-export function parsePagination(root: HTMLElement) {
+/** Current page and page count from the page's `.pageNav`; `{ page: 1, totalPages: 1 }` when there is none. */
+export function parsePagination(root: HTMLElement): {
+  /** Current page, 1-based. */
+  page: number;
+  /** Number of pages; at least `page`. */
+  totalPages: number;
+} {
   const nav = root.querySelector('.pageNav');
   if (!nav) return { page: 1, totalPages: 1 };
   const page = num(nav.querySelector('.pageNav-page--current')?.text) ?? 1;
@@ -125,6 +133,7 @@ export function parsePagination(root: HTMLElement) {
   return { page, totalPages: Math.max(page, ...nums) };
 }
 
+/** The page's security (CSRF) token from `data-csrf`, or `undefined` when the page has none. */
 export function parseCsrf(html: string) {
   return html.match(/data-csrf="([^"]+)"/)?.[1];
 }
@@ -148,6 +157,7 @@ export function parseAccountStatus(html: string): AccountStatus {
   return { state, notices };
 }
 
+/** Whether the page was rendered for a logged-in member (`data-logged-in="true"`). */
 export function parseLoggedIn(html: string) {
   return /data-logged-in="true"/.test(html);
 }
@@ -266,7 +276,11 @@ export function parseThreadList(html: string) {
     .querySelectorAll('.structItem--thread')
     .map(parseThreadItem)
     .filter((t) => !seen.has(t.id) && seen.add(t.id));
-  return { items, ...parsePagination(root) };
+  return {
+    /** Threads on this page, in page order, each listed once. */
+    items,
+    ...parsePagination(root),
+  };
 }
 
 /** /forums/{slug}.{id}/ */
@@ -474,7 +488,8 @@ function pollOf(root: HTMLElement): { poll?: Poll } {
 /** Quick reply / edit / new-thread form fields needed to submit and attach files. Works on pages and JSON `html.content`. */
 export function parseReplyForm(html: string): ReplyForm {
   const root = dom(html);
-  const val = (name: string) => root.querySelector(`input[name="${name}"]`)?.getAttribute('value') ?? undefined;
+  // An empty value is no hash: callers check `attachmentHash` before uploading.
+  const val = (name: string) => root.querySelector(`input[name="${name}"]`)?.getAttribute('value') || undefined;
   const editor = root.querySelector('textarea[name="message_html"]') ?? root.querySelector('textarea[name="message"]');
   const types = root.querySelectorAll('input[name="discussion_type"]').map((i) => i.getAttribute('value') ?? '');
   const adder = root.querySelector('input[name="poll[new_responses][]"]')?.closest('li[data-remaining]');
@@ -548,7 +563,11 @@ export function parseAlerts(html: string) {
       date: time(minor),
     };
   });
-  return { items, ...parsePagination(root) };
+  return {
+    /** Alerts on this page, in page order. */
+    items,
+    ...parsePagination(root),
+  };
 }
 
 // ---------- direct messages ----------
@@ -580,7 +599,11 @@ export function parseConversationList(html: string) {
       locked: !!el.querySelector('.structItem-status--locked'),
     };
   });
-  return { items, ...parsePagination(root) };
+  return {
+    /** Conversations on this page, in page order. */
+    items,
+    ...parsePagination(root),
+  };
 }
 
 /** /direct-messages/{slug}.{id}/ */
@@ -610,18 +633,21 @@ export function parseConversation(html: string): Conversation {
 
 // ---------- members ----------
 
-/** /members/{slug}.{id}/ */
 /**
  * A member's About tab: profile fields as shown ("Dive Classification", "Years Certified", "Location", …),
  * in page order. Contact links (direct message, social profiles) are left out.
  */
-export function parseMemberAbout(html: string): { fields: Record<string, string> } {
+export function parseMemberAbout(html: string): {
+  /** Field label → value, as shown on the tab, in page order. Fields with an empty value are left out. */
+  fields: Record<string, string>;
+} {
   const contact = new Set(['Direct message', 'Facebook', 'LinkedIn', 'Twitter', 'X', 'Instagram', 'Website', 'Skype']);
   const fields: Record<string, string> = {};
   for (const [k, v] of Object.entries(pairs(dom(html)))) if (!contact.has(k) && v) fields[k] = v;
   return { fields };
 }
 
+/** /members/{slug}.{id}/ */
 export function parseMember(html: string): Member {
   const root = dom(html);
   const head = root.querySelector('.memberHeader');
@@ -636,7 +662,7 @@ export function parseMember(html: string): Member {
   return {
     id,
     name: text(name),
-    url: absUrl(canonical ?? `/community/members/${id}/`),
+    url: absUrl(canonical || (id ? `/community/members/${id}/` : '')),
     ...(img && { avatarUrl: absUrl(img.getAttribute('src')) }),
     ...(blurb?.querySelector('.userTitle') && { title: text(blurb.querySelector('.userTitle')) }),
     ...(loc && { location: text(loc) }),
@@ -645,8 +671,20 @@ export function parseMember(html: string): Member {
     messages: num(stats.Messages ?? info.Messages),
     reactionScore: num(stats['Reaction score'] ?? info['Reaction score']),
     canMessage: !!head?.querySelector('a[href*="/direct-messages/add"]'),
+    ...switchState(root, 'follow', 'following'),
+    ...switchState(root, 'ignore', 'ignoring'),
     ...bannerOf(root.querySelector('.memberProfileBanner')),
   };
+}
+
+/**
+ * A Follow/Ignore switch button shows the *next* action: "Unfollow" means you follow them now.
+ * Absent when the page has no such button (your own profile, guests).
+ */
+function switchState<K extends string>(root: HTMLElement, action: 'follow' | 'ignore', key: K): { [P in K]?: boolean } {
+  const button = root.querySelector(`a[data-sk-${action}][href$="/${action}"]`);
+  if (!button) return {};
+  return { [key]: text(button) === button.getAttribute(`data-sk-un${action}`) } as { [P in K]?: boolean };
 }
 
 /** `style="background-image: url(…); background-position-y: 40%"` on the profile banner. */

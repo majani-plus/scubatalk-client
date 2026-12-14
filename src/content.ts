@@ -7,51 +7,291 @@ import { absUrl, dom } from './parse.ts';
 
 /** Where a link points, so apps can open it in-app. */
 export type LinkTarget =
-  | { type: 'thread'; id: number; postId?: number; page?: number }
-  | { type: 'post'; id: number }
-  | { type: 'forum'; id: number }
-  | { type: 'member'; id: number }
-  | { type: 'media'; id: number }
-  | { type: 'album'; id: number }
+  | {
+      /** A thread (`/threads/{slug}.{id}/`). */
+      type: 'thread';
+      /** Thread id. */
+      id: number;
+      /** Post to scroll to, from `post-{id}` in the path or the `#post-{id}` hash. Absent when the link names no post. */
+      postId?: number;
+      /** Page number, from `page-{n}` in the path. Absent when the link names no page. */
+      page?: number;
+    }
+  | {
+      /** A single post (`/posts/{id}/` or `/goto/post?id={id}`). */
+      type: 'post';
+      /** Post id. */
+      id: number;
+    }
+  | {
+      /** A forum (`/forums/{slug}.{id}/`). */
+      type: 'forum';
+      /** Forum (node) id. */
+      id: number;
+    }
+  | {
+      /** A member profile (`/members/{slug}.{id}/`). */
+      type: 'member';
+      /** Member (user) id. */
+      id: number;
+    }
+  | {
+      /** A media gallery item (`/media/{slug}.{id}/`). */
+      type: 'media';
+      /** Media item id. */
+      id: number;
+    }
+  | {
+      /** A media album (`/media/albums/{slug}.{id}/`). */
+      type: 'album';
+      /** Album id. */
+      id: number;
+    }
   /** `reviewId`: a link to one review (`/resources/{slug}.{id}/review/{reviewId}/`). */
-  | { type: 'resource'; id: number; reviewId?: number }
-  | { type: 'attachment'; id: number }
-  | { type: 'conversation'; id: number }
-  | { type: 'site'; url: string }
-  | { type: 'external'; url: string }
+  | {
+      /** A resource (`/resources/{slug}.{id}/`), or one of its reviews. */
+      type: 'resource';
+      /** Resource id. */
+      id: number;
+      /** Review id, when the link points at one review. */
+      reviewId?: number;
+    }
+  | {
+      /** An attachment (`/attachments/{slug}.{id}/`). */
+      type: 'attachment';
+      /** Attachment id. */
+      id: number;
+    }
+  | {
+      /** A direct-message conversation (`/direct-messages/…` or the older `/conversations/…`). */
+      type: 'conversation';
+      /** Conversation id. */
+      id: number;
+    }
+  | {
+      /** Any other ScubaBoard page. */
+      type: 'site';
+      /** Absolute URL of the page. */
+      url: string;
+    }
+  | {
+      /** A link off ScubaBoard. */
+      type: 'external';
+      /** Absolute http(s) URL. */
+      url: string;
+    }
   /** Not http(s), or malformed. Don't open it. */
-  | { type: 'unsupported'; url: string };
+  | {
+      /** Not http(s), or malformed. */
+      type: 'unsupported';
+      /** The link exactly as given (not resolved or checked). */
+      url: string;
+    };
 
+/** Text styling on a `text` {@link Inline}. A run can carry several marks. */
 export type Mark =
-  | { type: 'bold' }
-  | { type: 'italic' }
-  | { type: 'underline' }
-  | { type: 'strike' }
-  | { type: 'code' }
-  | { type: 'color'; value: string }
-  | { type: 'link'; href: string; target: LinkTarget };
+  | {
+      /** Bold (`<b>`, `<strong>`). */
+      type: 'bold';
+    }
+  | {
+      /** Italic (`<i>`, `<em>`). */
+      type: 'italic';
+    }
+  | {
+      /** Underlined (`<u>`). */
+      type: 'underline';
+    }
+  | {
+      /** Struck through (`<s>`, `<strike>`, `<del>`). */
+      type: 'strike';
+    }
+  | {
+      /** Inline code (`<code>`). */
+      type: 'code';
+    }
+  | {
+      /** Text colour from an inline `color:` style. */
+      type: 'color';
+      /** The CSS colour as written, e.g. `#ff0000` or `rgb(255, 0, 0)`. Not validated. */
+      value: string;
+    }
+  | {
+      /** A link. */
+      type: 'link';
+      /** Absolute http(s) URL. Links that aren't http(s) lose the mark and keep only their text. */
+      href: string;
+      /** Where `href` points, from {@link resolveLink}. */
+      target: LinkTarget;
+    };
 
+/** A piece of a line inside a {@link Block}: text, a line break, a mention, an emoji or a small image. */
 export type Inline =
-  | { type: 'text'; text: string; marks?: Mark[] }
-  | { type: 'break' }
-  | { type: 'mention'; userId: number; username: string }
-  | { type: 'emoji'; alt: string; src?: string; shortname?: string }
-  | { type: 'image'; src: string; alt?: string; attachmentId?: number; width?: number; height?: number; inline: true };
+  | {
+      /** A run of text. */
+      type: 'text';
+      /** The text, with runs of whitespace collapsed to one space. */
+      text: string;
+      /** Styling, outermost first. Absent for plain text. */
+      marks?: Mark[];
+    }
+  | {
+      /** A line break (`<br>`). */
+      type: 'break';
+    }
+  | {
+      /** An `@mention` of a member. */
+      type: 'mention';
+      /** Member (user) id. */
+      userId: number;
+      /** Member name, without the `@`. */
+      username: string;
+    }
+  | {
+      /** A smiley or emoji image. */
+      type: 'emoji';
+      /** Text to show in its place: the emoji itself or a code such as `:)`. Empty when the image has no `alt`. */
+      alt: string;
+      /** Absolute http(s) URL of the image. Absent when it has none or it isn't http(s). */
+      src?: string;
+      /** The site's shortcode (`data-shortname`), when it has one. */
+      shortname?: string;
+    }
+  | {
+      /** A small image inside a line of text. */
+      type: 'image';
+      /** Absolute http(s) URL (`data-src`, else `src`, else `data-url`). */
+      src: string;
+      /** Alt text (or the `title`), when there is one. */
+      alt?: string;
+      /** Attachment id, when the image is a forum attachment. */
+      attachmentId?: number;
+      /** Width in pixels, when the markup gives one. */
+      width?: number;
+      /** Height in pixels, when the markup gives one. */
+      height?: number;
+      /** Always `true`: tells it apart from the `image` {@link Block}. */
+      inline: true;
+    };
 
+/** One block of a content tree from {@link parseContent}. Blocks stack vertically. See `docs/rendering.md`. */
 export type Block =
-  | { type: 'paragraph'; children: Inline[]; align?: 'left' | 'center' | 'right' | 'justify'; indent?: number }
-  | { type: 'heading'; level: 2 | 3 | 4; children: Inline[] }
-  | { type: 'quote'; author?: string; userId?: number; postId?: number; children: Block[] }
-  | { type: 'spoiler'; title?: string; children: Block[] }
-  | { type: 'code'; language?: string; code: string }
-  | { type: 'list'; ordered: boolean; items: Block[][] }
-  | { type: 'image'; src: string; alt?: string; attachmentId?: number; width?: number; height?: number }
-  | { type: 'embed'; provider: string; url: string; id?: string; thumbnailUrl?: string }
-  | { type: 'unfurl'; url: string; title?: string; description?: string; imageUrl?: string; site?: string }
-  | { type: 'table'; rows: { header: boolean; cells: Inline[][] }[] }
-  | { type: 'rule' }
+  | {
+      /** A paragraph of inline content. */
+      type: 'paragraph';
+      /** The paragraph's content. */
+      children: Inline[];
+      /** Text alignment from an inline `text-align` style. Absent when not set. */
+      align?: 'left' | 'center' | 'right' | 'justify';
+      /** Indent level: the inline `margin-left` in pixels divided by 20. Absent when there is none. */
+      indent?: number;
+    }
+  | {
+      /** A heading. */
+      type: 'heading';
+      /** Heading level. `<h1>` becomes 2 and `<h5>`/`<h6>` become 4. */
+      level: 2 | 3 | 4;
+      /** The heading's text. */
+      children: Inline[];
+    }
+  | {
+      /** A quote of another post or text. */
+      type: 'quote';
+      /** Name of the member quoted, when the quote names one. */
+      author?: string;
+      /** Id of the member quoted, when the site gives it. */
+      userId?: number;
+      /** Id of the quoted post, when the quote links to one (to jump to the original). */
+      postId?: number;
+      /** The quoted content. */
+      children: Block[];
+    }
+  | {
+      /** Hidden content, shown on tap. Render it collapsed. */
+      type: 'spoiler';
+      /** The spoiler's title, when it has one. */
+      title?: string;
+      /** The hidden content. */
+      children: Block[];
+    }
+  | {
+      /** A code block. */
+      type: 'code';
+      /** Highlighting language (e.g. `javascript`, `php`), when the block names one. */
+      language?: string;
+      /** The code as plain text, entities decoded. */
+      code: string;
+    }
+  | {
+      /** A bulleted or numbered list. */
+      type: 'list';
+      /** `true` for a numbered list (`<ol>`). */
+      ordered: boolean;
+      /** One array of blocks per list item. Items can contain nested lists. */
+      items: Block[][];
+    }
+  | {
+      /** An image on its own line. */
+      type: 'image';
+      /** Absolute http(s) URL of the image. */
+      src: string;
+      /** Alt text (or the `title`), when there is one. */
+      alt?: string;
+      /** Attachment id, when the image is a forum attachment. */
+      attachmentId?: number;
+      /** Width in pixels, when the markup gives one. */
+      width?: number;
+      /** Height in pixels, when the markup gives one. */
+      height?: number;
+    }
+  | {
+      /** Embedded media, such as a YouTube video. */
+      type: 'embed';
+      /** Media site, e.g. `youtube`. `embed` when the markup doesn't name one. */
+      provider: string;
+      /** Absolute URL to open: `https://www.youtube.com/watch?v={id}` for YouTube, else the embed's own URL. */
+      url: string;
+      /** The video id. YouTube only. */
+      id?: string;
+      /** Absolute URL of a preview image, when the embed shows one. */
+      thumbnailUrl?: string;
+    }
+  | {
+      /** A link preview card. */
+      type: 'unfurl';
+      /** Absolute http(s) URL of the linked page. */
+      url: string;
+      /** The linked page's title, when the card shows one. */
+      title?: string;
+      /** A snippet of the linked page, when the card shows one. */
+      description?: string;
+      /** Absolute URL of the preview picture, when there is one. */
+      imageUrl?: string;
+      /** The linked site's name as the card shows it (e.g. `indepthmag.com`), when there is one. */
+      site?: string;
+    }
+  | {
+      /** A table with more than one column. One-column tables become ordinary blocks. */
+      type: 'table';
+      /** Rows, top to bottom. */
+      rows: {
+        /** `true` when every cell in the row is a header cell (`<th>`). */
+        header: boolean;
+        /** One array of inlines per cell, left to right. */
+        cells: Inline[][];
+      }[];
+    }
+  | {
+      /** A horizontal line (`<hr>`). */
+      type: 'rule';
+    }
   /** Anything not recognized, kept as sanitized HTML so nothing is silently lost. */
-  | { type: 'html'; html: string };
+  | {
+      /** Markup the parser doesn't recognize. */
+      type: 'html';
+      /** The markup, cleaned by {@link sanitizeHtml}. */
+      html: string;
+    };
 
 // ---------------------------------------------------------------- links
 
@@ -366,6 +606,13 @@ function blockOf(el: HTMLElement): Block[] {
 /**
  * Turn rendered post HTML (`post.html`, message bodies, signatures, comments) into a content tree.
  * Unknown markup becomes `{ type: 'html' }` (sanitized), so nothing is silently dropped.
+ *
+ * @example
+ * ```ts
+ * import { parseContent } from 'scubatalk-client';
+ *
+ * const blocks = parseContent(post.html);
+ * ```
  */
 export function parseContent(html: string): Block[] {
   const root = dom(`<div>${html.replace(/<script[\s\S]*?<\/script>/gi, '')}</div>`).firstChild as HTMLElement;
@@ -381,7 +628,15 @@ const inlineText = (inl: Inline[]) =>
     )
     .join('');
 
-/** Plain text of a content tree: for notifications, previews, search and accessibility labels. */
+/**
+ * Plain text of a content tree: for notifications, previews, search and accessibility labels.
+ * Quotes are prefixed with `> `; pass `{ quotes: false }` to drop them.
+ *
+ * @example
+ * ```ts
+ * const preview = toPlainText(parseContent(post.html), { quotes: false });
+ * ```
+ */
 export function toPlainText(blocks: Block[], opts: { quotes?: boolean } = {}): string {
   const parts: string[] = [];
   for (const b of blocks) {

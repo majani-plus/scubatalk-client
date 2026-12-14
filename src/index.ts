@@ -2,7 +2,7 @@
  * ScubaTalk client: a TypeScript SDK for ScubaBoard.
  * @module scubatalk-client
  */
-export type { PreferenceSettings, PrivacySettings, ProfileSettings, PushSubscription, TwoStepMethod } from './api.ts';
+export type { PreferenceSettings, PrivacySettings, ProfileSettings, PushSubscription, ResourcePatch, TwoStepMethod } from './api.ts';
 export {
   type ChatMessage,
   type ChatRoom,
@@ -14,20 +14,37 @@ export {
   parseChatUsers,
 } from './chat.ts';
 export {
+  type AccountApi,
+  type AlertsApi,
+  type AttachmentsApi,
+  type AuthApi,
   type CallOptions,
+  type ChatApi,
   type ClientOptions,
   defineExtension,
   type Events,
+  type FeedsApi,
   type Fields,
+  type FormsApi,
+  type ForumsApi,
   type Logger,
+  type MediaApi,
+  type MembersApi,
+  type MessagesApi,
   memorySession,
   type ParseIssue,
   type Parsers,
+  type PostsApi,
+  type PushApi,
   type RawResponse,
+  type ReactionsApi,
   type RequestSpec,
+  type ResourcesApi,
   type RetryOptions,
   ScubaTalk,
+  type SearchApi,
   type SessionStore,
+  type ThreadsApi,
   type VerifyOption,
   type VerifyResult,
   type WriteOptions,
@@ -47,6 +64,7 @@ export {
 export {
   defaultErrorPhrases,
   type ErrorCode,
+  type ErrorInit,
   type ErrorPhrase,
   isScubaTalkError,
   ScubaTalkError,

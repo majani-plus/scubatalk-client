@@ -80,6 +80,11 @@ function avatarUrls(avatars: unknown): Record<string, string> {
 // ---------------------------------------------------------------- generic forms
 
 export function createForms(db: ScubaTalk) {
+  /**
+   * Load the page at `path` (a site path such as `/account/preferences`) and read its form: every field's name, type,
+   * label, current value and options. `opts.action` picks the form whose `action` ends with it (e.g. `/preferences`);
+   * without it, the first form with an `action` other than the search box. Throws `UNEXPECTED_RESPONSE` when no form matches.
+   */
   const load = async (
     path: string,
     opts: CallOptions & { action?: string; operation?: string; what?: string } = {},
@@ -150,49 +155,112 @@ export function createForms(db: ScubaTalk) {
 
 // ---------------------------------------------------------------- account
 
+/** Your profile settings from /account/account-details, as `account.profile.get()` returns them. */
 export interface ProfileSettings {
+  /** Location shown on your profile (`''` when unset). */
   location: string;
+  /** Website URL shown on your profile (`''` when unset). */
   website: string;
   /** "About you" rich text (HTML). */
   aboutHtml: string;
   /** Site-specific profile fields (dive history, certification level, number of dives…), with labels and options. */
-  customFields: { id: string; label?: string; type: string; value: string | string[]; options?: { value: string; label: string }[] }[];
+  customFields: {
+    /** Field id, the key in the form's `custom_fields[…]` and in `profile.update({ customFields })`. */
+    id: string;
+    /** The field's label on the form; absent when the form row has none. */
+    label?: string;
+    /** Input type (`text`, `checkbox`, `radio`…), or `select` / `textarea`. */
+    type: string;
+    /** Current value; an array for multi-choice fields (checkbox groups). */
+    value: string | string[];
+    /** Choices for selects, radios and checkbox groups; absent for free-text fields. */
+    options?: {
+      /** Value to send. */
+      value: string;
+      /** Text shown to the user. */
+      label: string;
+    }[];
+  }[];
 }
 
+/** Your preferences from /account/preferences, as `account.preferences.get()` returns them. */
 export interface PreferenceSettings {
+  /** Style (theme) id; one of `choices.styles`. */
   styleId: string;
+  /** Language id; one of `choices.languages`. */
   languageId: string;
+  /** Time zone, e.g. `Europe/London`; one of `choices.timezones`. */
   timezone: string;
   /** What the site offers for `styleId`, `languageId` and `timezone` (value and label, in the site's order). */
   choices: {
-    styles: { value: string; label: string }[];
-    languages: { value: string; label: string }[];
-    timezones: { value: string; label: string }[];
+    /** Styles: `value` is the style id, `label` its name. */
+    styles: {
+      /** Style id, for `styleId`. */
+      value: string;
+      /** Style name. */
+      label: string;
+    }[];
+    /** Languages: `value` is the language id, `label` its name. */
+    languages: {
+      /** Language id, for `languageId`. */
+      value: string;
+      /** Language name. */
+      label: string;
+    }[];
+    /** Time zones: `value` is the zone name, `label` how the site shows it. */
+    timezones: {
+      /** Zone name, for `timezone`. */
+      value: string;
+      /** The site's label for the zone. */
+      label: string;
+    }[];
   };
   /** Checkbox preferences by key, e.g. { email_on_conversation: true, content_show_signature: true, visible: true }. */
   options: Record<string, boolean>;
   /** Per alert type: show as alert, send as push. Keys like "post_quote", "post_reaction", "user_following". */
-  alerts: Record<string, { alert: boolean; push: boolean }>;
+  alerts: Record<
+    string,
+    {
+      /** Show this type in your alerts list. */
+      alert: boolean;
+      /** Send this type as a push notification (see `push.subscribe`). */
+      push: boolean;
+    }
+  >;
 }
 
+/** A two-step verification method on /account/two-step, as `account.twoStep.status()` lists them. */
 export interface TwoStepMethod {
   /** "totp" (authenticator app), "email", "backup" (backup codes). */
   id: string;
+  /** The method's name as the site shows it. */
   title: string;
+  /** The site's one-line explanation of the method. */
   description: string;
+  /** Whether the method is on for your account. */
   enabled: boolean;
 }
 
+/**
+ * Your privacy settings from /account/privacy, as `account.privacy.get()` returns them. The `allow…` settings are
+ * who may do it: `everyone`, `members`, `followed` (people you follow) or `none`; not every setting offers all four.
+ */
 export interface PrivacySettings {
+  /** Show your online status. */
   visible: boolean;
+  /** Show your current activity (what you're viewing). */
   activityVisible: boolean;
   /** Show the day and month of your birthday on your profile. */
   showDobDate: boolean;
   /** Show your birth year (your age); only applies with `showDobDate`. */
   showDobYear: boolean;
+  /** Who can view your profile page. */
   allowViewProfile: string;
+  /** Who can see your activity in their news feed. */
   allowReceiveNewsFeed: string;
+  /** Who can start direct messages with you. */
   allowSendConversation: string;
+  /** Who can see your identities (contact details) on your profile. */
   allowViewIdentities: string;
 }
 
@@ -213,6 +281,7 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
     db.request({ operation, action: `upload ${what}`, path, method: 'POST', idempotent: true, fields, ...call(o), parse: (x) => x.json! });
 
   const profile = {
+    /** Read your profile settings from /account/account-details. */
     async get(o?: CallOptions): Promise<ProfileSettings> {
       const m = await forms.load('/account/account-details', {
         ...o,
@@ -229,6 +298,11 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
           .map((f) => ({ id: inner(f.name), label: f.label, type: f.type, value: f.value, ...(f.options && { options: f.options }) })),
       };
     },
+    /**
+     * Change some profile settings and return them as saved. Only the fields you pass change; `customFields` is keyed by
+     * field id (`ProfileSettings.customFields[].id`), with an array for multi-choice fields. Saves the whole form like the
+     * site does (idempotent, so retried like a read), then reloads it and throws `UNEXPECTED_RESPONSE` if a change didn't stick.
+     */
     async update(
       patch: { location?: string; website?: string; aboutHtml?: string; customFields?: Record<string, string | string[]> },
       o?: WriteOptions,
@@ -253,6 +327,7 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
 
   const prefsPath = '/account/preferences';
   const preferences = {
+    /** Read your preferences (style, language, time zone, options, per-type alert and push settings) from /account/preferences. */
     async get(o?: CallOptions): Promise<PreferenceSettings> {
       const m = await forms.load(prefsPath, { ...o, action: '/preferences', operation: 'account.preferences.get', what: 'preferences' });
       const options: Record<string, boolean> = {};
@@ -278,6 +353,11 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
         alerts,
       };
     },
+    /**
+     * Change some preferences and return them as saved. Only what you pass changes. `options` keys are those of
+     * `PreferenceSettings.options` (an unknown key throws `VALIDATION`); `alerts` sets `alert` and/or `push` per alert type.
+     * Saves the whole form (idempotent), then reloads it and throws `UNEXPECTED_RESPONSE` if a change didn't stick.
+     */
     async update(
       patch: {
         styleId?: string;
@@ -323,6 +403,7 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
     allowViewIdentities: 'privacy[allow_view_identities]',
   };
   const privacy = {
+    /** Read your privacy settings from /account/privacy. */
     async get(o?: CallOptions): Promise<PrivacySettings> {
       const m = await forms.load('/account/privacy', {
         ...o,
@@ -341,6 +422,10 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
         allowViewIdentities: str(m, privacyNames.allowViewIdentities),
       };
     },
+    /**
+     * Change some privacy settings and return them as saved. Only the fields you pass change. Saves the whole form
+     * (idempotent), then reloads it and throws `UNEXPECTED_RESPONSE` if a change didn't stick.
+     */
     async update(patch: Partial<PrivacySettings>, o?: WriteOptions) {
       const changes: FormChanges = {};
       for (const [k, v] of Object.entries(patch)) changes[privacyNames[k as keyof PrivacySettings]] = v as string | boolean;
@@ -415,7 +500,15 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
         .filter((p) => p.id);
     },
     /** Start authenticator-app setup. Show `secret` (and `otpauthUrl` as a QR code) to the user, then call `enableTotp(code)`. */
-    async setupTotp(password?: string, o?: CallOptions): Promise<{ secret: string; otpauthUrl: string }> {
+    async setupTotp(
+      password?: string,
+      o?: CallOptions,
+    ): Promise<{
+      /** The shared secret (base32), for typing into the app by hand. */
+      secret: string;
+      /** `otpauth://totp/…` URL with the secret, issuer ScubaBoard and your username, to show as a QR code. */
+      otpauthUrl: string;
+    }> {
       await twoStepPage(password, o);
       const r = await twoStepForm('/account/two-step/totp/enable', 'account.twoStep.setupTotp', 'start authenticator setup', {}, o);
       const root = dom(r.html?.content ?? '');
@@ -430,8 +523,17 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
       const label = encodeURIComponent(`ScubaBoard:${db.user?.name ?? 'account'}`);
       return { secret, otpauthUrl: `otpauth://totp/${label}?secret=${secret}&issuer=ScubaBoard` };
     },
-    /** Finish authenticator setup with a code from the app. Returns backup codes if the site issued them. */
-    async enableTotp(code: string, o?: WriteOptions): Promise<{ backupCodes: string[] }> {
+    /**
+     * Finish authenticator setup with a code from the app. A rejected code throws `TWO_STEP_FAILED`.
+     * Returns backup codes if the site issued them.
+     */
+    async enableTotp(
+      code: string,
+      o?: WriteOptions,
+    ): Promise<{
+      /** Backup codes, as `backupCodes()` returns them; empty when they couldn't be loaded. */
+      backupCodes: string[];
+    }> {
       const r = await twoStepForm(
         '/account/two-step/totp/enable',
         'account.twoStep.enableTotp',
@@ -459,7 +561,17 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
           .querySelector('input[name="step"]')
           ?.getAttribute('value') ?? 'confirm';
     },
-    async enableEmail(code: string, o?: WriteOptions): Promise<{ backupCodes: string[] }> {
+    /**
+     * Finish email two-step with the code from the email `setupEmail()` sent. A rejected code throws `TWO_STEP_FAILED`.
+     * Returns backup codes if the site issued them.
+     */
+    async enableEmail(
+      code: string,
+      o?: WriteOptions,
+    ): Promise<{
+      /** Backup codes, as `backupCodes()` returns them; empty when they couldn't be loaded. */
+      backupCodes: string[];
+    }> {
       const r = await twoStepForm(
         '/account/two-step/email/enable',
         'account.twoStep.enableEmail',
@@ -506,11 +618,20 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
   };
 
   const account = {
+    /**
+     * Two-step verification (/account/two-step). The site asks you to confirm your password before these settings:
+     * calls that open the page take an optional `password` and throw `AUTH_REQUIRED` when it's needed and missing.
+     */
     twoStep,
+    /** Profile settings: location, website, "About you" and the site's custom profile fields. */
     profile,
+    /** Preferences: style, language, time zone, checkbox options, and per-type alert and push settings. */
     preferences,
+    /** Privacy: online status, activity, birthday, and who may view your profile, message you and so on. */
     privacy,
+    /** Your signature, shown under your posts. */
     signature: {
+      /** Your signature as editor HTML. */
       async get(o?: CallOptions): Promise<string> {
         const m = await forms.load('/account/signature', {
           ...o,
@@ -520,6 +641,10 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
         });
         return normalizeMessageHtml(str(m, 'signature_html'));
       },
+      /**
+       * Replace your signature with `html` (editor HTML, e.g. `<p>Safe diving</p>`). Saves the form
+       * (idempotent), then reloads it and throws `UNEXPECTED_RESPONSE` if the change didn't stick.
+       */
       async set(html: string, o?: WriteOptions) {
         await forms.save(
           '/account/signature',
@@ -528,7 +653,10 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
         );
       },
     },
-    /** Replace the avatar. Crop offsets default to 0,0. */
+    /**
+     * Replace the avatar with an uploaded image (`filename` is sent as the file name). Crop offsets default to 0,0
+     * (see `setAvatarCrop`). Idempotent, so retried like a read. Returns the new avatar URLs and crop.
+     */
     async uploadAvatar(file: Blob, filename: string, opts: WriteOptions & { cropX?: number; cropY?: number } = {}) {
       // This endpoint replies without `status`: { userId, avatars: { o, h, l, m, s }, cropX, cropY }
       const r = await upload(
@@ -539,8 +667,11 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
         opts,
       );
       return {
+        /** The new avatar's image URL by size key (`o`, `h`, `l`, `m`, `s`). */
         urls: avatarUrls(r.avatars),
+        /** Horizontal crop offset the site saved, in pixels of the 96-px cropper. */
         cropX: r.cropX as number,
+        /** Vertical crop offset the site saved, in pixels of the 96-px cropper. */
         cropY: r.cropY as number,
       };
     },
@@ -558,13 +689,24 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
      * The current avatar and its crop, from /account/avatar: the uncropped original (`originalUrl`, absent for the
      * default letter avatar), the crop offsets in pixels of the `size`-px cropper (96), as `setAvatarCrop` takes them.
      */
-    async avatar(o?: CallOptions): Promise<{ custom: boolean; originalUrl?: string; cropX: number; cropY: number; size: number }> {
+    async avatar(o?: CallOptions): Promise<{
+      /** Whether you have a custom (uploaded) avatar rather than the default letter avatar. */
+      custom: boolean;
+      /** The uncropped image; absent for the default letter avatar. */
+      originalUrl?: string;
+      /** Horizontal crop offset, in pixels of the `size`-px cropper (0 when unset). */
+      cropX: number;
+      /** Vertical crop offset, in pixels of the `size`-px cropper (0 when unset). */
+      cropY: number;
+      /** The cropper's size in pixels (96 unless the page says otherwise). */
+      size: number;
+    }> {
       const r = await db.request({ operation: 'account.avatar', action: 'load the avatar settings', path: '/account/avatar', ...call(o) });
       return parseAvatarForm(r.text);
     },
     /**
      * Re-crop your current custom avatar without uploading: the site's crop offsets (`avatar_crop_x/y`, what its
-     * drag-to-crop sends). Returns the new avatar URLs.
+     * drag-to-crop sends), in pixels of the 96-px cropper (see `avatar()`). Idempotent. Returns the new avatar URLs and crop.
      */
     async setAvatarCrop(cropX: number, cropY: number, o?: WriteOptions) {
       const r = await db.request({
@@ -578,8 +720,11 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
         parse: (x) => x.json!,
       });
       return {
+        /** The new avatar's image URL by size key (`o`, `h`, `l`, `m`, `s`). */
         urls: avatarUrls(r.avatars),
+        /** Horizontal crop offset the site saved, in pixels of the 96-px cropper. */
         cropX: r.cropX as number,
+        /** Vertical crop offset the site saved, in pixels of the 96-px cropper. */
         cropY: r.cropY as number,
       };
     },
@@ -599,13 +744,19 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
     async removeBanner(o?: WriteOptions) {
       await upload('/account/banner', 'account.removeBanner', 'the banner', { delete_banner: 1 }, o);
     },
+    /**
+     * Change your password (/account/security): `current` is the password now, `next` the new one (sent as both new and
+     * confirmation). Never resent: once the change lands, `current` is wrong, so a resend after a lost reply would
+     * fail. An uncertain failure throws with `outcome: 'unknown'`; try logging in with `next` to find out. The site's
+     * refusal (e.g. a wrong current password) throws a {@link ScubaTalkError} with its message.
+     */
     async changePassword(current: string, next: string, o?: WriteOptions) {
       await db.request({
         operation: 'account.changePassword',
         action: 'change the password',
         path: '/account/security',
         method: 'POST',
-        idempotent: true,
+        idempotent: false,
         fields: { old_password: current, password: next, password_confirm: next },
         ...call(o),
       });
@@ -615,7 +766,14 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
      * to the new address; check `confirmationStatus()` and offer `resendConfirmation()`.
      * Note: logging in by email uses the new address straight away; usernames keep working.
      */
-    async changeEmail(email: string, password: string, o?: WriteOptions): Promise<{ confirmationRequired: boolean }> {
+    async changeEmail(
+      email: string,
+      password: string,
+      o?: WriteOptions,
+    ): Promise<{
+      /** The account is now awaiting email confirmation (from `confirmationStatus().pending`). */
+      confirmationRequired: boolean;
+    }> {
       await db.request({
         operation: 'account.changeEmail',
         action: 'change the email address',
@@ -628,7 +786,12 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
       return { confirmationRequired: (await account.confirmationStatus(o)).pending };
     },
     /** Whether the account is waiting for an email confirmation (after sign-up or an email change). */
-    async confirmationStatus(o?: CallOptions): Promise<{ pending: boolean; sentTo?: string }> {
+    async confirmationStatus(o?: CallOptions): Promise<{
+      /** The account page shows the "awaiting confirmation" notice. */
+      pending: boolean;
+      /** The address the confirmation email went to; absent when not pending or the notice doesn't name it. */
+      sentTo?: string;
+    }> {
       const r = await db.request({
         operation: 'account.confirmationStatus',
         action: 'check the account status',
@@ -653,6 +816,7 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
         ...call(o),
       });
     },
+    /** Members you follow, from /account/following (one page). */
     async following(o?: CallOptions): Promise<Paged<MemberListItem>> {
       return parseMemberList(
         (await db.request({ operation: 'account.following', action: 'load followed members', path: '/account/following', ...call(o) }))
@@ -672,6 +836,7 @@ export function createAccount(db: ScubaTalk, forms: ReturnType<typeof createForm
         ).text,
       );
     },
+    /** Your bookmarks. `label` shows only bookmarks with that label (see `bookmarkLabels()`); `page` from 1. */
     async bookmarks(opts: CallOptions & { page?: number; label?: string } = {}): Promise<Paged<Bookmark>> {
       const path = queryPaged(`/account/bookmarks${opts.label ? `?label=${encodeURIComponent(opts.label)}` : ''}`, opts.page);
       return parseBookmarks((await db.request({ operation: 'account.bookmarks', action: 'load bookmarks', path, ...call(opts) })).text);
@@ -696,12 +861,17 @@ export function createMedia(db: ScubaTalk, forms: ReturnType<typeof createForms>
   return {
     /** Latest media across the gallery. */
     list: (o?: CallOptions & { page?: number }): Promise<Paged<MediaSummary>> => list('/media/', 'media.list', 'the media gallery', o),
+    /** Media in a gallery category. `id` is the category id or URL; `page` from 1. */
     category: (id: Id, o?: CallOptions & { page?: number }) =>
       list(route(db, 'media/categories', id), 'media.category', `media category ${id}`, o),
+    /** Albums across the gallery, as media summaries (each item is an album). `page` from 1. */
     albums: (o?: CallOptions & { page?: number }) => list('/media/albums/', 'media.albums', 'albums', o),
+    /** Media in an album. `id` is the album id or URL; `page` from 1. */
     album: (id: Id, o?: CallOptions & { page?: number }) => list(route(db, 'media/albums', id), 'media.album', `album ${id}`, o),
+    /** Media a member uploaded. `userId` is the member id (a bad id throws `CONFIG`); `page` from 1. */
     byMember: (userId: number, o?: CallOptions & { page?: number }) =>
       list(`/media/users/${int(userId, 'member')}/`, 'media.byMember', `media by member ${userId}`, o),
+    /** One media item with its comments. `id` is the media id or URL. In strict mode, a page without id or title throws `PARSE`. */
     async get(id: Id, o?: CallOptions): Promise<MediaItem> {
       const m = parseMediaItem(
         (await db.request({ operation: 'media.get', action: `load media ${id}`, path: route(db, 'media', id), ...call(o) })).text,
@@ -712,6 +882,10 @@ export function createMedia(db: ScubaTalk, forms: ReturnType<typeof createForms>
       ]);
       return m;
     },
+    /**
+     * Comment on a media item. Not idempotent, but verified: after an uncertain failure the SDK checks the item for your
+     * comment and resends at most once (see `verify` in {@link WriteOptions}). The SDK has no method to delete a comment.
+     */
     async comment(id: Id, message: MessageInput, o?: WriteOptions) {
       await db.request({
         operation: 'media.comment',
@@ -753,8 +927,18 @@ export function createMedia(db: ScubaTalk, forms: ReturnType<typeof createForms>
         ...call(o),
       });
     },
-    /** Toggle a reaction on a media item (1 = Like). */
-    async react(id: Id, reactionId = 1, o?: WriteOptions): Promise<{ reactionId: number | null }> {
+    /**
+     * Toggle a reaction on a media item (1 = Like; ids from `reactions.list()`). Reacting the same way again removes it.
+     * Not idempotent and not verified: an uncertain failure throws with `outcome: 'unknown'`.
+     */
+    async react(
+      id: Id,
+      reactionId = 1,
+      o?: WriteOptions,
+    ): Promise<{
+      /** The reaction now on the item from you, or `null` when this call removed it. */
+      reactionId: number | null;
+    }> {
       const r = await db.request({
         operation: 'media.react',
         action: `react to media ${id}`,
@@ -766,15 +950,21 @@ export function createMedia(db: ScubaTalk, forms: ReturnType<typeof createForms>
       return { reactionId: (r.reactionId as number | undefined) ?? null };
     },
     /**
-     * Upload a file to a category (e.g. member galleries) or one of your albums.
-     * Returns the new media item's id and URL.
+     * Upload a file to a category (e.g. member galleries) or one of your albums. `title` defaults to `filename`.
+     * Returns the new media item's id and URL. Throws `FORBIDDEN` when you can't add media there. Not idempotent and not
+     * verified: an uncertain failure throws with `outcome: 'unknown'`.
      */
     async upload(
       target: { categoryId: number } | { albumId: number },
       file: Blob,
       filename: string,
       opts: WriteOptions & { title?: string; description?: string } = {},
-    ): Promise<{ mediaId: number; url: string }> {
+    ): Promise<{
+      /** The new media item's id. */
+      mediaId: number;
+      /** The new media item's page. */
+      url: string;
+    }> {
       const addPath =
         'categoryId' in target
           ? `/media/categories/${int(target.categoryId, 'category')}/add`
@@ -840,22 +1030,41 @@ export function createMedia(db: ScubaTalk, forms: ReturnType<typeof createForms>
 
 // ---------------------------------------------------------------- resources
 
+/** Fields of your resource that `resources.edit()` and `resources.preview()` change. Fields you leave out keep their current value. */
+export interface ResourcePatch {
+  /** Resource title. */
+  title?: string;
+  /** The one-line summary under the title. */
+  tagLine?: string;
+  /** Description as editor HTML, e.g. "<p>Hello</p>". */
+  descriptionHtml?: string;
+  /** Link to more information (the form's `external_url`). */
+  externalUrl?: string;
+  /** Download link for a resource hosted elsewhere (`external_download_url`). */
+  downloadUrl?: string;
+  /** Link to support outside the site (`alt_support_url`). */
+  supportUrl?: string;
+}
+
 export function createResourceLibrary(db: ScubaTalk, forms: ReturnType<typeof createForms>) {
   const list = async (path: string, operation: string, what: string, o?: CallOptions & { page?: number }) =>
     parseResourceList((await db.request({ operation, action: `load ${what}`, path: paged(path, o?.page), ...call(o) })).text);
-  const fieldMap = {
+  const fieldMap: Record<keyof ResourcePatch, string> = {
     title: 'title',
     tagLine: 'tag_line',
     descriptionHtml: 'description_html',
     externalUrl: 'external_url',
     downloadUrl: 'external_download_url',
     supportUrl: 'alt_support_url',
-  } as const;
+  };
 
   return {
+    /** Latest resources across the library. `page` from 1. */
     list: (o?: CallOptions & { page?: number }): Promise<Paged<ResourceSummary>> => list('/resources/', 'resources.list', 'resources', o),
+    /** Resources in a category. `id` is the category id or URL; `page` from 1. */
     category: (id: Id, o?: CallOptions & { page?: number }) =>
       list(route(db, 'resources/categories', id), 'resources.category', `resource category ${id}`, o),
+    /** Resources by a member. `userId` is the member id (a bad id throws `CONFIG`); `page` from 1. */
     byAuthor: (userId: number, o?: CallOptions & { page?: number }) =>
       list(`/resources/authors/${int(userId, 'member')}/`, 'resources.byAuthor', `resources by member ${userId}`, o),
     /** Resource overview. Resource pages need a login on ScubaBoard. */
@@ -871,13 +1080,9 @@ export function createResourceLibrary(db: ScubaTalk, forms: ReturnType<typeof cr
       return r;
     },
     /** Edit your resource. Only the fields you pass change; the rest are re-sent as they are. */
-    async edit(
-      id: Id,
-      patch: Partial<Record<keyof typeof fieldMap, string>>,
-      opts: WriteOptions & { icon?: { file: Blob; filename: string } } = {},
-    ) {
+    async edit(id: Id, patch: ResourcePatch, opts: WriteOptions & { icon?: { file: Blob; filename: string } } = {}) {
       const changes: FormChanges = {};
-      for (const [k, v] of Object.entries(patch)) changes[fieldMap[k as keyof typeof fieldMap]] = v;
+      for (const [k, v] of Object.entries(patch)) changes[fieldMap[k as keyof ResourcePatch]] = v;
       if (opts.icon) changes.icon_action = 'custom';
       await forms.save(route(db, 'resources', id, 'edit'), changes, {
         ...opts,
@@ -891,7 +1096,7 @@ export function createResourceLibrary(db: ScubaTalk, forms: ReturnType<typeof cr
      * Render your resource description as it would look after `edit(id, patch)`, without saving.
      * Returns the description HTML (the site's preview, minus scripts).
      */
-    async preview(id: Id, patch: Partial<Record<keyof typeof fieldMap, string>> = {}, o?: CallOptions): Promise<string> {
+    async preview(id: Id, patch: ResourcePatch = {}, o?: CallOptions): Promise<string> {
       const model = await forms.load(route(db, 'resources', id, 'edit'), {
         ...o,
         action: '/edit',
@@ -899,7 +1104,7 @@ export function createResourceLibrary(db: ScubaTalk, forms: ReturnType<typeof cr
         what: `resource ${id}`,
       });
       const changes: FormChanges = {};
-      for (const [k, v] of Object.entries(patch)) changes[fieldMap[k as keyof typeof fieldMap]] = v;
+      for (const [k, v] of Object.entries(patch)) changes[fieldMap[k as keyof ResourcePatch]] = v;
       const body = formBody(model, changes);
       if (typeof body.description_html === 'string') body.description_html = normalizeMessageHtml(body.description_html);
       const r = await db.request({
@@ -919,7 +1124,15 @@ export function createResourceLibrary(db: ScubaTalk, forms: ReturnType<typeof cr
      * (`external: true`, open it in a browser); hosted files return the file URL. The site only lets members
      * review a resource version they have downloaded.
      */
-    async download(id: Id, o?: CallOptions): Promise<{ url: string; external: boolean }> {
+    async download(
+      id: Id,
+      o?: CallOptions,
+    ): Promise<{
+      /** Where the download points: the file on the site, or the external website. */
+      url: string;
+      /** `true` when `url` is off-site (open it in a browser); the SDK never fetches it. */
+      external: boolean;
+    }> {
       const r = await db.request({
         operation: 'resources.download',
         action: `download resource ${id}`,
@@ -954,7 +1167,15 @@ export function createResourceLibrary(db: ScubaTalk, forms: ReturnType<typeof cr
      * The post-update form, for attachments: upload images for the update into `update`, and a new version's file
      * into `version` (when the resource hosts its files), with `attachments.upload`.
      */
-    async updateForm(id: Id, o?: CallOptions): Promise<{ update: ReplyForm; version?: ReplyForm }> {
+    async updateForm(
+      id: Id,
+      o?: CallOptions,
+    ): Promise<{
+      /** The update part: `attachmentHash` for images in the update message. */
+      update: ReplyForm;
+      /** The new-version part: `attachmentHash` for the version's file; absent when the resource doesn't host its files. */
+      version?: ReplyForm;
+    }> {
       const html = (
         await db.request({
           operation: 'resources.updateForm',
@@ -963,7 +1184,7 @@ export function createResourceLibrary(db: ScubaTalk, forms: ReturnType<typeof cr
           ...call(o),
         })
       ).text;
-      const val = (name: string) => dom(html).querySelector(`input[name="${name}"]`)?.getAttribute('value') ?? undefined;
+      const val = (name: string) => dom(html).querySelector(`input[name="${name}"]`)?.getAttribute('value') || undefined;
       const combined = val('version_attachment_hash_combined');
       return {
         update: parseReplyForm(html),
@@ -972,7 +1193,9 @@ export function createResourceLibrary(db: ScubaTalk, forms: ReturnType<typeof cr
     },
     /**
      * Post an update (title + message) and/or release a new version (`version`, with a file uploaded via
-     * `updateForm().version` or an external `downloadUrl`). Notifies everyone watching the resource.
+     * `updateForm().version` or an external `downloadUrl`). Notifies everyone watching the resource. Not idempotent,
+     * but verified: after an uncertain failure it checks the resource for the update (or the new version) and resends
+     * once only if it isn't there.
      */
     async postUpdate(
       id: Id,
@@ -1036,6 +1259,10 @@ export function createResourceLibrary(db: ScubaTalk, forms: ReturnType<typeof cr
         ...call(o),
       });
     },
+    /**
+     * Watch a resource for updates (alerts; `email: true` also emails them). Idempotent: watching again just re-saves
+     * the setting.
+     */
     async watch(id: Id, opts: WriteOptions & { email?: boolean } = {}) {
       await db.request({
         operation: 'resources.watch',
@@ -1047,6 +1274,7 @@ export function createResourceLibrary(db: ScubaTalk, forms: ReturnType<typeof cr
         ...call(opts),
       });
     },
+    /** Stop watching a resource. Idempotent. */
     async unwatch(id: Id, o?: WriteOptions) {
       await db.request({
         operation: 'resources.unwatch',
@@ -1063,6 +1291,7 @@ export function createResourceLibrary(db: ScubaTalk, forms: ReturnType<typeof cr
 
 // ---------------------------------------------------------------- push
 
+/** A Web Push subscription to register with `push.subscribe()`: where to send notifications and the keys to encrypt them for. */
 export interface PushSubscription {
   /** Where the site will POST encrypted Web Push messages (a browser push service or your own relay). */
   endpoint: string;
@@ -1091,7 +1320,27 @@ export function createPush(db: ScubaTalk) {
       ...call(o),
     });
   return {
+    /**
+     * Register a Web Push subscription for the logged-in account, so ScubaBoard sends its notifications to
+     * `s.endpoint`. Posts to `misc/update-push-subscription`, the route the site's own script uses. Idempotent (safe to
+     * repeat, retried like a read). Returns nothing. Which alert types are pushed is set per type in
+     * `account.preferences` (`alerts[type].push`).
+     *
+     * @example
+     * ```ts
+     * import type { PushSubscription } from 'scubatalk-client'; // not the DOM's PushSubscription
+     *
+     * const sub: PushSubscription = {
+     *   endpoint: 'https://push.example.app/device/abc123', // your relay
+     *   p256dh: devicePublicKeyBase64, // P-256 public key, uncompressed point, base64
+     *   auth: deviceAuthSecretBase64, // 16 random bytes, base64
+     * };
+     * await db.push.subscribe(sub); // after login
+     * await db.push.unsubscribe(sub); // on logout
+     * ```
+     */
     subscribe: async (s: PushSubscription, o?: WriteOptions) => void (await send(s, 0, 'push.subscribe', o)),
+    /** Remove a subscription registered with `subscribe()` (pass the same endpoint and keys). Idempotent. Returns nothing. */
     unsubscribe: async (s: PushSubscription, o?: WriteOptions) => void (await send(s, 1, 'push.unsubscribe', o)),
   };
 }
@@ -1101,6 +1350,12 @@ export function createPush(db: ScubaTalk) {
 export function createAdditions(db: ScubaTalk, forms: ReturnType<typeof createForms>) {
   const toggle = (path: string, operation: string, what: string, o?: WriteOptions) =>
     db.request({ operation, action: what, path, method: 'POST', ...call(o), parse: (x) => x.json! });
+  // Same as following (resources.ts): read the state, toggle only when it differs, re-toggle only if it changed in between.
+  const setIgnore = async (id: Id, ignore: boolean, operation: string, o?: WriteOptions) => {
+    if ((await db.members.get(id, o)).ignoring === ignore) return;
+    const send = () => toggle(route(db, 'members', id, 'ignore'), operation, `${ignore ? 'ignore' : 'unignore'} member ${id}`, o);
+    if (((await send()).switchKey === 'unignore') !== ignore) await send();
+  };
   const feed = async (start: string, kind: string, operation: string, opts: CallOptions & { page?: number; url?: string } = {}) => {
     const re = new RegExp(`/whats-new/${kind}/(\\d+)/?$`);
     let base = opts.url;
@@ -1130,6 +1385,7 @@ export function createAdditions(db: ScubaTalk, forms: ReturnType<typeof createFo
         });
         return parseMemberFind(r as never);
       },
+      /** Members who follow a member. `id` is the member id or URL; `page` from 1. */
       followers: async (id: Id, o?: CallOptions & { page?: number }) =>
         parseMemberList(
           (
@@ -1141,6 +1397,7 @@ export function createAdditions(db: ScubaTalk, forms: ReturnType<typeof createFo
             })
           ).text,
         ),
+      /** Members a member follows. `id` is the member id or URL; `page` from 1. */
       following: async (id: Id, o?: CallOptions & { page?: number }) =>
         parseMemberList(
           (
@@ -1152,15 +1409,22 @@ export function createAdditions(db: ScubaTalk, forms: ReturnType<typeof createFo
             })
           ).text,
         ),
-      /** Hide a member's content (no-op if already ignored). */
+      /**
+       * Hide a member's content. The site's ignore route toggles, so this loads their profile first and sends nothing
+       * if you already ignore them. Not verified: an uncertain failure throws with `outcome: 'unknown'`; reload the
+       * profile (`ignoring`) before trying again.
+       */
       async ignore(id: Id, o?: WriteOptions) {
-        if ((await toggle(route(db, 'members', id, 'ignore'), 'members.ignore', `ignore member ${id}`, o)).switchKey === 'ignore')
-          await toggle(route(db, 'members', id, 'ignore'), 'members.ignore', `ignore member ${id}`, o);
+        await setIgnore(id, true, 'members.ignore', o);
       },
+      /** Stop ignoring a member. Like `ignore`: sends nothing if you don't ignore them. */
       async unignore(id: Id, o?: WriteOptions) {
-        if ((await toggle(route(db, 'members', id, 'ignore'), 'members.unignore', `unignore member ${id}`, o)).switchKey === 'unignore')
-          await toggle(route(db, 'members', id, 'ignore'), 'members.unignore', `unignore member ${id}`, o);
+        await setIgnore(id, false, 'members.unignore', o);
       },
+      /**
+       * Report a member to the moderators, with `message` as the reason. Not idempotent and not verified: an uncertain
+       * failure throws with `outcome: 'unknown'`. Other failures: see {@link ErrorCode}.
+       */
       async report(id: Id, message: string, o?: WriteOptions) {
         await db.request({
           operation: 'members.report',
@@ -1174,7 +1438,15 @@ export function createAdditions(db: ScubaTalk, forms: ReturnType<typeof createFo
     },
     posts: {
       /** Who reacted to a post, and how; `counts` has the total per reaction type (from the same page). */
-      async reactions(postId: number, o?: CallOptions & { page?: number }): Promise<Paged<ReactionEntry> & { counts: ReactionCount[] }> {
+      async reactions(
+        postId: number,
+        o?: CallOptions & { page?: number },
+      ): Promise<
+        Paged<ReactionEntry> & {
+          /** Total per reaction type, from the same page's tabs. */
+          counts: ReactionCount[];
+        }
+      > {
         const html = (
           await db.request({
             operation: 'posts.reactions',
@@ -1190,6 +1462,11 @@ export function createAdditions(db: ScubaTalk, forms: ReturnType<typeof createFo
         const r = await db.ajax(route(db, 'posts', postId, 'bookmark'), { operation: 'posts.bookmarkForm', ...call(o) });
         return parseBookmarkForm(r.html?.content ?? '');
       },
+      /**
+       * Report a post to the moderators, with `message` as the reason. `postId` is the post id (a bad id throws `CONFIG`).
+       * Not idempotent and not verified: an uncertain failure throws with `outcome: 'unknown'`. Other failures: see
+       * {@link ErrorCode}.
+       */
       async report(postId: number, message: string, o?: WriteOptions) {
         await db.request({
           operation: 'posts.report',
@@ -1200,8 +1477,20 @@ export function createAdditions(db: ScubaTalk, forms: ReturnType<typeof createFo
           ...call(o),
         });
       },
-      /** Question threads: vote a post up or down. Voting the same way again removes the vote. */
-      async vote(postId: number, direction: 'up' | 'down', o?: WriteOptions): Promise<{ vote: 'up' | 'down' | null; score: number }> {
+      /**
+       * Question threads: vote a post up or down. Voting the same way again removes the vote. Not idempotent and not
+       * verified: an uncertain failure throws with `outcome: 'unknown'`.
+       */
+      async vote(
+        postId: number,
+        direction: 'up' | 'down',
+        o?: WriteOptions,
+      ): Promise<{
+        /** Your vote after this call; `null` when it removed your vote. */
+        vote: 'up' | 'down' | null;
+        /** The post's score (up votes minus down votes) after this call. */
+        score: number;
+      }> {
         const r = await toggle(
           `${route(db, 'posts', postId, 'vote')}?type=${direction === 'down' ? 'down' : 'up'}`,
           'posts.vote',
@@ -1281,9 +1570,13 @@ export function createAdditions(db: ScubaTalk, forms: ReturnType<typeof createFo
             const how = el.querySelectorAll('.node-bonus li').map((li) => li.text.trim());
             return {
               ...parseNode(el),
+              /** How you watch the forum, from the list's labels. */
               watch: {
+                /** `thread`: notify about new threads; `message`: about new messages too; `none`: neither. */
                 notify: how.includes('New threads') ? 'thread' : how.includes('New messages') ? 'message' : 'none',
+                /** Notifications come as alerts. */
                 alerts: how.includes('Alerts'),
+                /** Notifications come by email. */
                 email: how.includes('Emails'),
               } as const,
             };
@@ -1292,7 +1585,12 @@ export function createAdditions(db: ScubaTalk, forms: ReturnType<typeof createFo
     },
     feeds: {
       /** Posts in threads with unread content. */
-      async unreadPosts(opts: CallOptions & { page?: number; url?: string } = {}): Promise<Paged<ThreadSummary> & { url: string }> {
+      async unreadPosts(opts: CallOptions & { page?: number; url?: string } = {}): Promise<
+        Paged<ThreadSummary> & {
+          /** The snapshot's path (`/whats-new/posts/{id}/`); pass it back as `url` to page through the same results. */
+          url: string;
+        }
+      > {
         let start = '/whats-new/posts/';
         if (!opts.url) {
           const r = await db.ajax('/whats-new/posts/', {
@@ -1307,6 +1605,7 @@ export function createAdditions(db: ScubaTalk, forms: ReturnType<typeof createFo
         const f = await feed(start, 'posts', 'feeds.unreadPosts', { ...opts, url: opts.url ?? start });
         return { ...parseThreadList(f.text), url: f.url };
       },
+      /** The site-wide latest activity feed (/whats-new/latest-activity): posts, reactions, new threads and so on. `page` from 1. */
       async latestActivity(opts: CallOptions & { page?: number } = {}): Promise<Paged<ActivityItem>> {
         return parseActivity(
           (
@@ -1319,11 +1618,23 @@ export function createAdditions(db: ScubaTalk, forms: ReturnType<typeof createFo
           ).text,
         );
       },
-      async newMedia(opts: CallOptions & { page?: number; url?: string } = {}): Promise<Paged<MediaSummary> & { url: string }> {
+      /** "What's new" media. Pass the returned `url` back to page through the same snapshot; a `url` that isn't one throws `CONFIG`. */
+      async newMedia(opts: CallOptions & { page?: number; url?: string } = {}): Promise<
+        Paged<MediaSummary> & {
+          /** The snapshot's path (`/whats-new/media/{id}/`); pass it back as `url` to page through the same results. */
+          url: string;
+        }
+      > {
         const f = await feed('/whats-new/media/', 'media', 'feeds.newMedia', opts);
         return { ...parseMediaList(f.text), url: f.url };
       },
-      async newResources(opts: CallOptions & { page?: number; url?: string } = {}): Promise<Paged<ResourceSummary> & { url: string }> {
+      /** "What's new" resources. Pass the returned `url` back to page through the same snapshot; a `url` that isn't one throws `CONFIG`. */
+      async newResources(opts: CallOptions & { page?: number; url?: string } = {}): Promise<
+        Paged<ResourceSummary> & {
+          /** The snapshot's path (`/whats-new/resources/{id}/`); pass it back as `url` to page through the same results. */
+          url: string;
+        }
+      > {
         const f = await feed('/whats-new/resources/', 'resources', 'feeds.newResources', opts);
         return { ...parseResourceList(f.text), url: f.url };
       },
@@ -1375,7 +1686,17 @@ export function createAdditions(db: ScubaTalk, forms: ReturnType<typeof createFo
         });
       },
       /** A conversation's current title, open-invite and locked settings, from its edit form (`canEdit`). */
-      async editForm(id: Id, o?: CallOptions): Promise<{ title: string; openInvite: boolean; locked: boolean }> {
+      async editForm(
+        id: Id,
+        o?: CallOptions,
+      ): Promise<{
+        /** The conversation title. */
+        title: string;
+        /** Members may invite others. */
+        openInvite: boolean;
+        /** No new replies allowed. */
+        locked: boolean;
+      }> {
         const m = await forms.load(route(db, 'direct-messages', id, 'edit'), {
           ...o,
           action: '/edit',

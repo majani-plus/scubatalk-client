@@ -46,6 +46,8 @@ test('classifier: one case per code', () => {
   assert.equal(err('The time limit to edit this message (1440 minutes) has expired.', 403), 'FORBIDDEN');
   assert.equal(err('Reacting to your own content is considered cheating.', 403), 'FORBIDDEN');
   assert.equal(err('The requested thread could not be found.', 404), 'NOT_FOUND');
+  // An unknown DM recipient is bad input, not a missing page.
+  assert.equal(err('The following recipients could not be found: nobody.'), 'VALIDATION');
   assert.equal(json({ status: 'error', errors: { title: 'Please enter a valid title.' } })?.code, 'VALIDATION');
   assert.deepEqual(json({ status: 'error', errors: { title: 'Please enter a valid title.' } })?.fields, {
     title: 'Please enter a valid title.',

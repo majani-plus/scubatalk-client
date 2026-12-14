@@ -25,6 +25,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run check:package
+      - run: npm run docs:check
 
   test:
     runs-on: ubuntu-latest

@@ -20,10 +20,16 @@ import type { AccountStatus, SessionCookies, UserRef, Visitor } from './types.ts
 
 // ---------------------------------------------------------------- public types
 
-/** Where a login lives between app launches. Sync or async. */
+/**
+ * Where a login lives between app launches. Sync or async. Back it with secure storage: the `xf_user` cookie
+ * is a long-lived login token. Only used in jar mode; in platform mode the runtime keeps the cookies.
+ */
 export interface SessionStore {
+  /** Saved cookies, or undefined for none. Called once, before the first request; cookies found emit `session` `restored`. */
   load(): SessionCookies | undefined | Promise<SessionCookies | undefined>;
+  /** Called whenever the cookies change (login, session refresh). */
   save(cookies: SessionCookies): void | Promise<void>;
+  /** Called on logout, or when no cookies are left. */
   clear(): void | Promise<void>;
 }
 
@@ -41,8 +47,19 @@ export function memorySession(initial?: SessionCookies): SessionStore {
   };
 }
 
-export type VerifyOption = boolean | { resend?: boolean };
+/**
+ * Write verification for the writes that have a check (`threads.reply`, `threads.create`, `messages.reply`,
+ * `messages.start`, `chat.send`…). `true` (default): after an uncertain failure, look for the write on the site
+ * and resend once if it didn't land. `false`: don't check; an uncertain failure throws with `outcome: 'unknown'`.
+ */
+export type VerifyOption =
+  | boolean
+  | {
+      /** Resend once when the check finds the write didn't land. Default true. `false`: check, but never resend. */
+      resend?: boolean;
+    };
 
+/** Retry policy for reads, repeatable writes and writes the site refused before acting (see `ClientOptions.retry`). */
 export interface RetryOptions {
   /** Total attempts including the first. Default 3. */
   attempts?: number;
@@ -54,29 +71,52 @@ export interface RetryOptions {
   maxRetryAfter?: number;
 }
 
+/**
+ * The page parsers the core namespaces use, in `db.parsers`. Replace one with the `parsers` client option to
+ * hotfix a site change before an SDK release. Each defaults to the exported `parse…` function of the same name.
+ */
 export type Parsers = {
+  /** Forum index (`/forums/`) → categories. Used by `forums.list`. */
   forumList: typeof parsers.parseForumList;
+  /** Forum page with its threads. Used by `forums.get` and the `threads.create` check. */
   forum: typeof parsers.parseForum;
+  /** Thread page. Used by `threads.get`, `threads.unread`, `threads.latest`, `posts.get` and the `threads.reply` check. */
   thread: typeof parsers.parseThread;
+  /** Thread lists. Used by `threads.watched` and `feeds.newPosts`. */
   threadList: typeof parsers.parseThreadList;
+  /** Post fragments in JSON replies. Used by `threads.reply` and `posts.edit`. */
   posts: typeof parsers.parsePosts;
+  /** Reply / new-thread / edit forms. Used by `threads.replyForm`, `threads.newThreadForm` and `posts.editForm`. */
   replyForm: typeof parsers.parseReplyForm;
+  /** Search results. Used by `search.query`, `search.page` and `search.byMember`. */
   searchResults: typeof parsers.parseSearchResults;
+  /** Alert lists. Used by `alerts.list` and `alerts.popup`. */
   alerts: typeof parsers.parseAlerts;
+  /** Direct message inbox. Used by `messages.list` and the `messages.start` check. */
   conversationList: typeof parsers.parseConversationList;
+  /** One conversation. Used by `messages.get` and the `messages.reply` check. */
   conversation: typeof parsers.parseConversation;
+  /** Member profile. Used by `members.get`. */
   member: typeof parsers.parseMember;
+  /** A profile's About tab. Used by `members.about`. */
   memberAbout: typeof parsers.parseMemberAbout;
+  /** The logged-in user from the navigation bar, read from every logged-in page into `db.user`. */
   currentUser: typeof parsers.parseCurrentUser;
 };
 
+/** Receives the client's debug output (`logger` option). Everything passed is redacted. */
 export interface Logger {
+  /** Every `request`, `response`, `retry`, `session`, `verify` and `parse-issue` event, with its payload. */
   debug(...args: unknown[]): void;
+  /** Not called by the SDK; optional so `console` and most loggers fit. */
   info?(...args: unknown[]): void;
+  /** Every `error` event, as `error.toJSON()`. */
   warn(...args: unknown[]): void;
+  /** Not called by the SDK; optional so `console` and most loggers fit. */
   error?(...args: unknown[]): void;
 }
 
+/** Options for `new ScubaTalk(options)`. All optional. */
 export interface ClientOptions {
   /** Default https://scubaboard.com/community */
   baseUrl?: string;
@@ -102,6 +142,7 @@ export interface ClientOptions {
   timeout?: number;
   /** Per-attempt deadline, ms. Default 15000. */
   attemptTimeout?: number;
+  /** Retry policy for reads and refused writes. Defaults: 3 attempts, 500 ms first step, 8000 ms ceiling, 30 s longest wait. */
   retry?: RetryOptions;
   /** Check whether an uncertain write landed before resending. Default true. Overridable per call. */
   verifyWrites?: VerifyOption;
@@ -121,13 +162,19 @@ export interface ClientOptions {
   timing?: Partial<Timing>;
 }
 
+/**
+ * Form fields for {@link RequestSpec}: the query string for GET, a multipart body for POST. `undefined` and `null`
+ * are skipped, booleans are sent as 1 / 0, arrays repeat the key, and a `Blob` is sent as a file.
+ */
 export type Fields = Record<string, string | number | boolean | Blob | undefined | null | (string | number)[]>;
 
 /** What a request returned, before parsing. */
 export interface RawResponse {
+  /** HTTP status. A 3xx code only for a redirect returned by `reportRedirects`. */
   status: number;
   /** Final URL after redirects (jar mode keeps #fragments). */
   url: string;
+  /** Response body. Empty with `skipBody` and for reported redirects. */
   text: string;
   /** Parsed body for JSON endpoints. */
   json?: XfJson;
@@ -135,17 +182,54 @@ export interface RawResponse {
 
 /** XenForo JSON-mode reply. */
 export interface XfJson {
+  /** "ok" or "error". Some replies (e.g. avatar uploads) have none. A failed login is "ok" with the form re-rendered. */
   status?: 'ok' | 'error';
-  html?: { content: string; title?: string };
+  /** Rendered template, for replies that show something (forms, previews, new posts). */
+  html?: {
+    /** The rendered HTML. */
+    content: string;
+    /** Page title, when the template sets one. */
+    title?: string;
+  };
+  /** Where the browser would go next, e.g. the new post or thread after a successful submit. */
   redirect?: string;
+  /** The site's message, when it sends one. */
   message?: string;
+  /** Error messages: a list, or keyed by form field name (these become `ScubaTalkError.fields`). */
   errors?: string[] | Record<string, string>;
-  visitor?: { conversations_unread: string; alerts_unviewed: string; total_unread: string };
+  /** Unread counts as the site sends them (numeric strings). The client copies them into `db.visitor`. */
+  visitor?: {
+    /** Unread direct messages. */
+    conversations_unread: string;
+    /** Alerts not yet viewed. */
+    alerts_unviewed: string;
+    /** Both together. */
+    total_unread: string;
+  };
   [key: string]: unknown;
 }
 
-export type VerifyResult<T> = { result: 'landed'; value: T } | { result: 'not-landed' } | { result: 'unknown' };
+/** What a `RequestSpec.verify` check found: the write landed (with the value to return), didn't land, or can't tell. */
+export type VerifyResult<T> =
+  | {
+      /** The write is on the site: the call succeeds with `value`. */
+      result: 'landed';
+      /** What the call returns, as if the original reply had arrived. */
+      value: T;
+    }
+  | {
+      /** The write isn't on the site: it may be resent once (unless `resend: false`). */
+      result: 'not-landed';
+    }
+  | {
+      /** Can't tell: the call throws with `outcome: 'unknown'` and isn't resent. */
+      result: 'unknown';
+    };
 
+/**
+ * One request for {@link ScubaTalk.request}. `T` is what `parse` returns (default: the {@link RawResponse}).
+ * Endpoints the SDK doesn't wrap yet can be called with the same throttling, retries, CSRF handling and errors.
+ */
 export interface RequestSpec<T = RawResponse> {
   /** Name for errors, events and logs, e.g. "threads.reply". */
   operation: string;
@@ -153,6 +237,7 @@ export interface RequestSpec<T = RawResponse> {
   action?: string;
   /** Path under baseUrl ("/threads/1/") or absolute URL on the site. */
   path: string;
+  /** Default 'GET'. */
   method?: 'GET' | 'POST';
   /** 'json' adds XenForo JSON-mode fields. Default: 'json' for POST, 'html' for GET. */
   expect?: 'html' | 'json';
@@ -160,12 +245,18 @@ export interface RequestSpec<T = RawResponse> {
   fields?: Fields;
   /** Safe to repeat. Default: true for GET, false for POST. */
   idempotent?: boolean;
+  /** Queue priority: waiting 'high' requests go before 'low' ones. Default 'high'. */
   priority?: 'high' | 'low';
+  /** Cancels the call; it then throws `ABORTED`. */
   signal?: AbortSignal;
-  /** Overrides the client's whole-call timeout. */
+  /** Overrides the client's whole-call timeout, in ms. */
   timeout?: number;
+  /** Turns a successful response into the result. Without it the call returns the {@link RawResponse}. Not called on errors. */
   parse?: (res: RawResponse) => T;
-  /** For writes: decide whether an uncertain attempt landed. */
+  /**
+   * For non-idempotent writes: decide whether an uncertain attempt (NETWORK, TIMEOUT, SERVER, UNEXPECTED_RESPONSE)
+   * landed. Without it such a failure throws with `outcome: 'unknown'`. A check that throws counts as 'unknown'.
+   */
   verify?: (ctx: { startedAt: number; signal: AbortSignal }) => Promise<VerifyResult<T>>;
   /** Per-call override of `verifyWrites`. */
   verifyOption?: VerifyOption;
@@ -180,8 +271,11 @@ export interface RequestSpec<T = RawResponse> {
 
 /** Options every SDK method accepts. */
 export interface CallOptions {
+  /** Cancels the call; it then throws `ABORTED`. */
   signal?: AbortSignal;
+  /** Deadline for the whole call, retries included, in ms. Overrides the client's `timeout` (default 30000). */
   timeout?: number;
+  /** Queue priority: waiting 'high' requests go before 'low' ones. Default 'high'; use 'low' for polling and prefetching. */
   priority?: 'high' | 'low';
 }
 
@@ -191,29 +285,138 @@ export interface WriteOptions extends CallOptions {
   verify?: VerifyOption;
 }
 
+/** A page was missing a part its parser needs, usually because the site changed (see the `parse-issue` event). */
 export interface ParseIssue {
+  /** The parser, e.g. "thread" (a key of {@link Parsers}). */
   parser: string;
+  /** The missing result field, e.g. "items". */
   field: string;
+  /** What was missing on the page, e.g. "no article.message--post". */
   message: string;
 }
 
+/**
+ * Events and their payloads, for {@link ScubaTalk.on}. URLs are redacted. Listeners run synchronously and
+ * anything they throw is ignored.
+ */
 export interface Events {
-  request: { operation: string; method: string; url: string; attempt: number };
-  response: { operation: string; status: number; ms: number; attempt: number };
-  retry: { operation: string; attempt: number; delayMs: number; code: ErrorCode };
+  /** Before each attempt of a request is sent. */
+  request: {
+    /** SDK operation, e.g. "threads.reply". */
+    operation: string;
+    /** "GET" or "POST". */
+    method: string;
+    /** Request URL, redacted (no tokens). */
+    url: string;
+    /** 1 for the first attempt. */
+    attempt: number;
+  };
+  /** When an attempt gets an HTTP response, whatever its status, before it is checked for errors. */
+  response: {
+    /** SDK operation, e.g. "threads.reply". */
+    operation: string;
+    /** HTTP status. */
+    status: number;
+    /** Time the attempt took, in ms. */
+    ms: number;
+    /** 1 for the first attempt. */
+    attempt: number;
+  };
+  /** Before waiting to retry a failed attempt. */
+  retry: {
+    /** SDK operation, e.g. "threads.reply". */
+    operation: string;
+    /** The attempt that failed (1 for the first). */
+    attempt: number;
+    /** Wait before the next attempt, in ms (the site's Retry-After or flood-control wait, when it gave one). */
+    delayMs: number;
+    /** Why the attempt failed. */
+    code: ErrorCode;
+  };
+  /**
+   * When a request fails or the site rejects a submitted form (e.g. a wrong password), with the error the call
+   * throws (after retries and write checks). Errors the SDK raises itself (e.g. `CONFIG` for a bad id, `VALIDATION`
+   * for an empty chat message) don't emit it.
+   */
   error: ScubaTalkError;
-  session: { type: 'login' | 'logout' | 'expired' | 'restored' };
+  /** The login changed. */
+  session: {
+    /**
+     * `login`: `auth.login`, `auth.loginTwoStep` or `auth.adoptSession` succeeded. `logout`: `auth.logout` finished.
+     * `expired`: a logged-in session turned into a guest one (before `onSessionExpired` runs). `restored`: the
+     * session store returned saved cookies.
+     */
+    type: 'login' | 'logout' | 'expired' | 'restored';
+  };
+  /** Unread counts changed (read from a JSON reply). The new counts are also in `db.visitor`. */
   visitor: Visitor;
   /** The logged-in account's standing changed (e.g. approved by an administrator). */
   'account-status': AccountStatus;
-  'parse-issue': ParseIssue & { operation: string };
-  verify: { operation: string; result: 'landed' | 'not-landed' | 'unknown'; ms: number };
+  /** A page was missing something its parser needs. In `strict` mode the call then throws `PARSE`. */
+  'parse-issue': ParseIssue & {
+    /** SDK operation that loaded the page. */
+    operation: string;
+  };
+  /** After each check of an uncertain write (see `verifyWrites`). */
+  verify: {
+    /** SDK operation, e.g. "threads.reply". */
+    operation: string;
+    /** What the check found. */
+    result: 'landed' | 'not-landed' | 'unknown';
+    /** Time the check took, in ms. */
+    ms: number;
+  };
 }
 
 /** Identity helper for typing extensions: `export const media = defineExtension((db) => ({ media: {...} }))`. */
 export function defineExtension<E extends Record<string, unknown>>(ext: (client: ScubaTalk) => E) {
   return ext;
 }
+
+// ---------------------------------------------------------------- namespaces
+// Each namespace's type is the type of what builds it, so methods and their docs live in one place
+// (resources.ts, api.ts, chat.ts). `@interface` makes TypeDoc list their members.
+
+type Core = ReturnType<typeof createResources>;
+type Additions = ReturnType<typeof createAdditions>;
+// `T & Record<never, never>` is T, but as an intersection TypeScript keeps the alias name, so docs and
+// declarations show `AuthApi` instead of inlining the whole object type.
+type Named<T> = T & Record<never, never>;
+
+/** `db.auth`. @interface */
+export type AuthApi = Named<Core['auth']>;
+/** `db.forums`. @interface */
+export type ForumsApi = Core['forums'] & Additions['forums'];
+/** `db.threads`. @interface */
+export type ThreadsApi = Core['threads'] & Additions['threads'];
+/** `db.posts`. @interface */
+export type PostsApi = Core['posts'] & Additions['posts'];
+/** `db.search`. @interface */
+export type SearchApi = Named<Core['search']>;
+/** `db.feeds`. @interface */
+export type FeedsApi = Core['feeds'] & Additions['feeds'];
+/** `db.members`. @interface */
+export type MembersApi = Core['members'] & Additions['members'];
+/** `db.alerts`. @interface */
+export type AlertsApi = Named<Core['alerts']>;
+/** `db.messages`. @interface */
+export type MessagesApi = Core['messages'] & Additions['messages'];
+/** `db.attachments`. @interface */
+export type AttachmentsApi = Named<Core['attachments']>;
+/** `db.account`. @interface */
+export type AccountApi = Named<ReturnType<typeof createAccount>>;
+/** `db.media`. @interface */
+export type MediaApi = Named<ReturnType<typeof createMedia>>;
+/** `db.resources`. @interface */
+export type ResourcesApi = Named<ReturnType<typeof createResourceLibrary>>;
+/** `db.reactions`. @interface */
+export type ReactionsApi = Named<Additions['reactions']>;
+/** `db.push`. @interface */
+export type PushApi = Named<ReturnType<typeof createPush>>;
+/** `db.chat`. @interface */
+export type ChatApi = Named<ReturnType<typeof createChat>>;
+/** `db.forms`. @interface */
+export type FormsApi = Named<ReturnType<typeof createForms>>;
 
 class UnexpectedRedirect extends Error {}
 
@@ -226,9 +429,34 @@ const defaultAction = (operation: string) => {
 
 // ---------------------------------------------------------------- client
 
+/**
+ * A ScubaBoard client: one login, its cookies, a request queue and the API namespaces (`db.auth`, `db.forums`,
+ * `db.threads`, …). Create one per signed-in user and reuse it. Every call throws {@link ScubaTalkError} on failure.
+ *
+ * @example
+ * ```ts
+ * import { isScubaTalkError, ScubaTalk } from 'scubatalk-client';
+ *
+ * const db = new ScubaTalk();
+ * db.on('retry', (e) => console.log(`retrying ${e.operation} in ${e.delayMs} ms (${e.code})`));
+ *
+ * try {
+ *   await db.auth.login(username, password);
+ *   const forums = await db.forums.list();
+ *   const latest = await db.feeds.newPosts();
+ *   for (const t of latest.items.slice(0, 5)) console.log(`- ${t.title} (${t.replies} replies)`);
+ * } catch (e) {
+ *   if (isScubaTalkError(e)) console.error(`${e.code}: ${e.message}`);
+ *   else throw e;
+ * }
+ * ```
+ */
 export class ScubaTalk {
+  /** The forum root, without a trailing slash. Default https://scubaboard.com/community. */
   readonly baseUrl: string;
+  /** Who keeps the cookies: the client ('jar') or the runtime ('platform'). See `ClientOptions.cookieMode`. */
   readonly cookieMode: 'jar' | 'platform';
+  /** The page parsers in use: the defaults with any `parsers` option applied. */
   readonly parsers: Parsers;
 
   /** True while the site renders pages for a logged-in user. */
@@ -240,26 +468,40 @@ export class ScubaTalk {
   /** Updated from every page while logged in; `valid` for guests. */
   accountStatus: AccountStatus = { state: 'valid', notices: [] };
 
-  /** Resource namespaces. */
-  readonly auth;
-  readonly forums;
-  readonly threads;
-  readonly posts;
-  readonly search;
-  readonly feeds;
-  readonly members;
-  readonly alerts;
-  readonly messages;
-  readonly attachments;
-  readonly account;
-  readonly media;
-  readonly resources;
-  readonly reactions;
-  readonly push;
-  /** The site chat ("General chit-chat"): room, poll, send, like, report. Members only. */
-  readonly chat;
-  /** Generic form read/modify/save, for settings pages the SDK doesn't wrap yet. */
-  readonly forms;
+  /** Log in and out, two-step, session checks. See {@link AuthApi}. */
+  readonly auth: AuthApi;
+  /** Forum list, forum pages, watching. See {@link ForumsApi}. */
+  readonly forums: ForumsApi;
+  /** Read threads, reply, start threads, watch. See {@link ThreadsApi}. */
+  readonly threads: ThreadsApi;
+  /** Single posts: edit, react, bookmark, vote, report. See {@link PostsApi}. */
+  readonly posts: PostsApi;
+  /** Site search. See {@link SearchApi}. */
+  readonly search: SearchApi;
+  /** "What's new" and activity feeds. See {@link FeedsApi}. */
+  readonly feeds: FeedsApi;
+  /** Member profiles, following, ignoring. See {@link MembersApi}. */
+  readonly members: MembersApi;
+  /** Alerts (notifications). See {@link AlertsApi}. */
+  readonly alerts: AlertsApi;
+  /** Direct messages (XenForo conversations). See {@link MessagesApi}. */
+  readonly messages: MessagesApi;
+  /** File uploads for posts and messages. See {@link AttachmentsApi}. */
+  readonly attachments: AttachmentsApi;
+  /** The logged-in account's settings. See {@link AccountApi}. */
+  readonly account: AccountApi;
+  /** The media gallery. See {@link MediaApi}. */
+  readonly media: MediaApi;
+  /** The resource library. See {@link ResourcesApi}. */
+  readonly resources: ResourcesApi;
+  /** Reaction types. See {@link ReactionsApi}. */
+  readonly reactions: ReactionsApi;
+  /** Web push subscriptions. See {@link PushApi}. */
+  readonly push: PushApi;
+  /** The site chat ("General chit-chat"): room, poll, send, like, report. Members only. See {@link ChatApi}. */
+  readonly chat: ChatApi;
+  /** Generic form read/modify/save, for settings pages the SDK doesn't wrap yet. See {@link FormsApi}. */
+  readonly forms: FormsApi;
   /** Reaction types seen on the site (filled from thread pages, or `reactions.list()`). */
   reactionTypes: import('./types.ts').ReactionType[] = [];
 
@@ -274,6 +516,21 @@ export class ScubaTalk {
   private storeLoaded?: Promise<void>;
   private saveQueued = false;
 
+  /**
+   * Create a client. Nothing is sent until the first call. Throws `CONFIG` if `minIntervalMs` is below 100.
+   *
+   * @example
+   * ```ts
+   * const db = new ScubaTalk({
+   *   session: {
+   *     load: async () => JSON.parse((await secrets.get('scubaboard-session')) ?? 'null') ?? undefined,
+   *     save: (cookies) => secrets.set('scubaboard-session', JSON.stringify(cookies)),
+   *     clear: () => secrets.delete('scubaboard-session'),
+   *   },
+   *   onSessionExpired: async (db) => (await promptLogin(db)) === 'ok',
+   * });
+   * ```
+   */
   constructor(opts: ClientOptions = {}) {
     this.opts = opts;
     this.baseUrl = (opts.baseUrl ?? 'https://scubaboard.com/community').replace(/\/$/, '');
@@ -426,6 +683,15 @@ export class ScubaTalk {
 
   // ---------------------------------------------------------------- events
 
+  /**
+   * Listen for an event (see {@link Events}). Returns a function that removes the listener.
+   *
+   * @example
+   * ```ts
+   * const off = db.on('visitor', (v) => setBadge(v.alertsUnviewed + v.conversationsUnread));
+   * off();
+   * ```
+   */
   on<K extends keyof Events>(event: K, fn: (e: Events[K]) => void): () => void {
     if (!this.listeners.has(event)) this.listeners.set(event, new Set());
     this.listeners.get(event)!.add(fn as (e: never) => void);

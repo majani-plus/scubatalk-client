@@ -3,7 +3,9 @@
 import type { HTMLElement } from 'node-html-parser';
 import { dom } from './parse.ts';
 
+/** One named field of a {@link FormModel}, with its current value. */
 export interface FormField {
+  /** The field's `name` attribute, as submitted (e.g. `labels[]`). */
   name: string;
   /** input type, or 'select' / 'textarea'. */
   type: string;
@@ -12,12 +14,21 @@ export interface FormField {
   /** Current value(s). Multi-value fields (checkbox groups, `name[]`) are arrays. */
   value: string | string[];
   /** For selects, radios and checkbox groups. */
-  options?: { value: string; label: string }[];
+  options?: {
+    /** Value submitted when this option is picked. */
+    value: string;
+    /** Text shown for it (the option or its label); for checkboxes and radios without one, the value. */
+    label: string;
+  }[];
 }
 
+/** A form read from a page by {@link parseForm}: where it submits, and its fields with their current values. */
 export interface FormModel {
+  /** The form's `action` attribute as written in the page; `''` when missing. */
   action: string;
+  /** The form's `method` attribute, lowercase; `get` when missing. */
   method: string;
+  /** Fields in page order, one per name. The security token, disabled fields and buttons are left out. */
   fields: FormField[];
 }
 
@@ -88,6 +99,10 @@ export function parseForm(html: string, action?: string): FormModel | undefined 
   };
 }
 
+/**
+ * Field changes for {@link formBody}: field name → new value. `null` clears a field, `false` unchecks a checkbox,
+ * `true` checks it, `undefined` keeps the current value, and arrays set multi-value fields. Names not in the form are added.
+ */
 export type FormChanges = Record<string, string | number | boolean | string[] | null | undefined>;
 
 /**

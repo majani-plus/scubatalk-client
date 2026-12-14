@@ -92,6 +92,10 @@ test('reply form, edit form, new-thread form', () => {
   const reply = p.parseReplyForm(fx('thread.html'));
   assert.match(reply.attachmentHash!, /^[0-9a-f]{32}$/);
   assert.equal(JSON.parse(reply.attachmentHashCombined!).context.thread_id, 672070);
+  // An empty hash field is no hash, not ''.
+  const empty = p.parseReplyForm('<form><input name="attachment_hash" value=""><input name="attachment_hash_combined" value=""></form>');
+  assert.equal(empty.attachmentHash, undefined);
+  assert.equal(empty.attachmentHashCombined, undefined);
   const edit = p.parseReplyForm(fxJson('edit-form.json'));
   assert.match(edit.messageHtml!, /Turtle for the chart seahorse/);
   const nt = p.parseReplyForm(fx('new-thread-form.html'));

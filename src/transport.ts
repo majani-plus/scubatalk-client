@@ -7,9 +7,13 @@ import type { SessionCookies } from './types.ts';
 export interface RequestContext {
   /** SDK operation, e.g. "threads.reply" or "custom.something". */
   readonly operation: string;
+  /** Absolute request URL. For GETs, the call's fields are already in its query string. */
   url: URL;
+  /** HTTP method. */
   method: 'GET' | 'POST';
+  /** Request headers to send. */
   headers: Headers;
+  /** Request body: the SDK sends `FormData` for POSTs and nothing for GETs. */
   body?: FormData | URLSearchParams | string;
   /** Safe to repeat without side effects. */
   readonly idempotent: boolean;
@@ -23,7 +27,12 @@ export interface RequestContext {
   readonly meta: Record<string, unknown>;
 }
 
+/** Hands a request on down the chain: to the next middleware, or to `fetch` at the end. */
 export type Next = (ctx: RequestContext) => Promise<Response>;
+/**
+ * One step in the request chain. It may read or change `ctx`, then call `next(ctx)` and return (or replace) its response.
+ * Add it with the `use` client option; yours run outermost, before the built-in cookie/redirect and queue middleware.
+ */
 export type Middleware = (ctx: RequestContext, next: Next) => Promise<Response>;
 
 export function compose(middleware: Middleware[], terminal: Next): Next {
@@ -32,9 +41,13 @@ export function compose(middleware: Middleware[], terminal: Next): Next {
 
 // ---------------------------------------------------------------- timing (injectable for tests)
 
+/** Clock, waits and randomness the client uses for retries, backoff and request spacing. Override parts with the `timing` option. */
 export interface Timing {
+  /** Current time in milliseconds since the epoch, like `Date.now()`. */
   now(): number;
+  /** Resolves after `ms` milliseconds; rejects with the signal's reason if `signal` aborts first. */
   sleep(ms: number, signal?: AbortSignal): Promise<void>;
+  /** A number from 0 (inclusive) to 1 (exclusive), like `Math.random()`. Used for retry jitter. */
   random(): number;
 }
 
@@ -302,9 +315,28 @@ export function recordMiddleware(onRecord: (entry: RecordedExchange) => void | P
   };
 }
 
+/** One request and its response, as {@link recordMiddleware} passes them to its callback. Redacted. */
 export interface RecordedExchange {
+  /** SDK operation, e.g. "forums.list". */
   operation: string;
-  request: { method: string; url: string };
-  response: { status: number; url: string; contentType: string; body: string };
+  /** The request. */
+  request: {
+    /** HTTP method. */
+    method: string;
+    /** Request URL with tokens and passwords masked. */
+    url: string;
+  };
+  /** The response. */
+  response: {
+    /** HTTP status. */
+    status: number;
+    /** URL the response came from (the request URL when the runtime gives none), masked like `request.url`. */
+    url: string;
+    /** The `content-type` header; `''` when missing. */
+    contentType: string;
+    /** Body text, with cookie values, CSRF tokens, logout links and passwords masked. */
+    body: string;
+  };
+  /** Milliseconds from handing the request on to having read the whole body (wall clock, not `timing`). */
   ms: number;
 }

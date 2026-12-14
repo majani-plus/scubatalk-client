@@ -236,6 +236,14 @@ test('members.find, ignore toggles to the requested state, forum filters, messag
   const { site, db } = make([
     ['GET', /^\/members\/find\?/, () => reply.json(JSON.parse(fx('member-find.json')))],
     [
+      'GET',
+      '/members/5/',
+      () =>
+        reply.html(
+          `<a href="/community/members/bo.5/ignore" data-xf-click="switch" data-sk-ignore="Ignore" data-sk-unignore="Unignore">${ignored ? 'Unignore' : 'Ignore'}</a>`,
+        ),
+    ],
+    [
       'POST',
       '/members/5/ignore',
       () => {
@@ -249,10 +257,12 @@ test('members.find, ignore toggles to the requested state, forum filters, messag
   assert.equal((await db.members.find('mem'))[0].name, 'member22');
   assert.deepEqual(await db.members.find('c'), []);
   await db.members.ignore(5);
-  await db.members.ignore(5);
+  await db.members.ignore(5); // already ignored: nothing sent
   assert.equal(ignored, true);
   await db.members.unignore(5);
+  await db.members.unignore(5);
   assert.equal(ignored, false);
+  assert.equal(site.calls('POST', '/members/5/ignore').length, 2);
   await db.forums.get(94, { order: 'reply_count', direction: 'desc', lastDays: 30 });
   assert.match(site.requests.find((r) => r.url.includes('/forums/94/'))!.url, /order=reply_count&direction=desc|last_days=30/);
   await db.messages.list({ starred: true });
@@ -289,6 +299,9 @@ test('resources: rating and rating count from the sidebar', () => {
       message: 'Wave scuba, watercraft with all the sunset lighthouse barracuda over the boat cove.',
     },
   ]);
+  // Stars that can't be read give 0, not NaN.
+  const noStars = fx('resource-rated.html').replace(/(class="ratingStars[^"]*"[^>]*?) title="[^"]*"/g, '$1');
+  assert.equal(parseResource(noStars).reviews[0].rating, 0);
   // No reviews yet: an empty list and no count.
   const none = parseResource(fx('resource.html'));
   assert.deepEqual(none.reviews, []);

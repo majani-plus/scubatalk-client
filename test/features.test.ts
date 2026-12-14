@@ -91,6 +91,13 @@ test('resources: updates tab, post-update permission; search form choices', () =
   assert.match(u[0].html, /^Dive Kit 3\.2\.1 is now shipwreck/);
   assert.equal(parseResource(fx('resource.html')).canPostUpdate, true);
   assert.equal(parseResource(fx('resource-rated.html')).canPostUpdate, undefined);
+  assert.equal(parseResource(fx('resource.html')).canEdit, true);
+  // A link in someone else's description that happens to end in /edit isn't an edit permission.
+  const rated = fx('resource-rated.html').replace(
+    /(<div class="bbWrapper">)/,
+    '$1<a href="https://docs.google.com/document/d/abc/edit">notes</a>',
+  );
+  assert.equal(parseResource(rated).canEdit, false);
 
   const s = parseSearchForm(fx('search-form.html'));
   assert.deepEqual(s.prefixes[0], { id: 47, title: 'Unknown', group: 'Accidents & Incidents' });
@@ -549,6 +556,13 @@ test('account avatar form: default avatar, and a custom one with its crop', asyn
   assert.match(custom.originalUrl ?? '', /\/avatars\/o\/1\/1\.jpg/);
 });
 
+test('member url falls back to /members/{id}/ when the page has no canonical link', async () => {
+  const { parseMember } = await import('../src/parse.ts');
+  const head = '<div class="memberHeader"><span class="memberHeader-name"><a class="username" data-user-id="7">ann</a></span></div>';
+  assert.equal(parseMember(head).url, 'https://scubaboard.com/community/members/7/');
+  assert.equal(parseMember('<div class="memberHeader"></div>').url, '');
+});
+
 test('member banner from the banner inline style (absent when there is none)', async () => {
   const { parseMember } = await import('../src/parse.ts');
   const head = '<div class="memberHeader"><span class="memberHeader-name"><a class="username" data-user-id="7">ann</a></span></div>';
@@ -600,4 +614,10 @@ test('feeds.newPosts: guests page /whats-new/posts/ itself; members use the save
   await member.db.feeds.newPosts({ url: m.url, page: 2 });
   assert.equal(member.site.calls('GET', /^\/whats-new\/posts\/123\//).length, 2, 'page 1 not fetched twice');
   await assert.rejects(member.db.feeds.newPosts({ url: '/forums/1/' }), { code: 'CONFIG' });
+});
+
+test('account.changePassword is not resent after an uncertain failure (a resend would carry the old password)', async () => {
+  const { site, db } = make([['POST', '/account/security', () => reply.serverError()]]);
+  await assert.rejects(db.account.changePassword('old', 'new'), (e: unknown) => isScubaTalkError(e, 'SERVER') && e.outcome === 'unknown');
+  assert.equal(site.calls('POST', '/account/security').length, 1);
 });

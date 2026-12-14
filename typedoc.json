@@ -6,5 +6,24 @@
   "readme": "README.md",
   "excludeInternal": true,
   "excludePrivate": true,
-  "tsconfig": "tsconfig.build.json"
+  "tsconfig": "tsconfig.build.json",
+  "validation": {
+    "notExported": true,
+    "invalidLink": true,
+    "notDocumented": true
+  },
+  "requiredToBeDocumented": [
+    "Enum",
+    "EnumMember",
+    "Variable",
+    "Function",
+    "Class",
+    "Interface",
+    "Property",
+    "Method",
+    "Accessor",
+    "TypeAlias",
+    "Namespace",
+    "Constructor"
+  ]
 }

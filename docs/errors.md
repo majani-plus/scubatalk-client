@@ -60,7 +60,7 @@ try {
 
 ## Writes and `outcome`
 
-Idempotent writes (settings saves, avatar and banner uploads, password and email changes, push subscribe and unsubscribe, `alerts.markAllRead`, `alerts.setRead`, chat `setStatus`, edits, watches) are retried like reads. Other writes are never blindly retried. Flood control and maintenance are the exception: the site refused the request, so it's retried after the wait even for writes.
+Idempotent writes (settings saves, avatar and banner uploads, email changes, push subscribe and unsubscribe, `alerts.markAllRead`, `alerts.setRead`, chat `setStatus`, edits, watches) are retried like reads. Other writes are never blindly retried. Flood control and maintenance are the exception: the site refused the request, so it's retried after the wait even for writes.
 
 When a non-idempotent write fails in a way that leaves it unclear whether it was saved (`NETWORK`, `TIMEOUT`, `SERVER` or `UNEXPECTED_RESPONSE`), what happens depends on the method.
 
@@ -70,7 +70,7 @@ When a non-idempotent write fails in a way that leaves it unclear whether it was
 - **It didn't land:** the SDK sends it once more, then throws with `outcome: 'not-sent'` if that fails too.
 - **It can't tell:** the SDK throws with `outcome: 'unknown'` and doesn't resend.
 
-All other non-idempotent writes (reactions, votes, toggles such as follow, ignore and star, DM invites, attachment and media uploads, `chat.like`, reports, `alerts.toggleRead`) aren't checked: they throw with `outcome: 'unknown'` straight away. Check the state before trying again.
+All other non-idempotent writes (reactions, votes, toggles such as follow, ignore and star, DM invites, attachment and media uploads, `chat.like`, reports, `alerts.toggleRead`, and `account.changePassword`, where a resend would carry the old password) aren't checked: they throw with `outcome: 'unknown'` straight away. Check the state before trying again.
 
 Turn verification off with `verifyWrites: false` on the client, or `{ verify: false }` on a single call (an uncertain failure then throws `outcome: 'unknown'`). `{ verify: { resend: false } }` checks but never resends.
 

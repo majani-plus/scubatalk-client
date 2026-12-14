@@ -178,9 +178,15 @@ test('reply: BBCode typed in Markdown is sent as text, brackets intact (quotes a
   );
 });
 
-test('react, edit form, edit, follow toggles to the requested state', async () => {
+test('react, edit form, edit, follow reads the state and toggles only when needed', async () => {
   let following = false;
+  let shown: boolean | undefined; // what the profile page says, when it's stale
+  const profile = () =>
+    `<div class="memberHeader"><span class="memberHeader-name"><a class="username" data-user-id="1022">ann</a></span>` +
+    `<a href="/community/members/ann.1022/follow" data-xf-click="switch" data-sk-follow="Follow" data-sk-unfollow="Unfollow">` +
+    `<span class="button-text">${(shown ?? following) ? 'Unfollow' : 'Follow'}</span></a></div>`;
   const { site, db } = make([
+    ['GET', '/members/1022/', () => reply.html(profile())],
     ['POST', '/posts/10860010/react', () => reply.json(JSON.parse(fx('react.json')))],
     ['GET', /^\/posts\/10860871\/edit\?/, () => reply.json(JSON.parse(fx('edit-form.json')))],
     ['POST', '/posts/10860871/edit', () => reply.json(JSON.parse(fx('edit-save.json')))],
@@ -197,10 +203,18 @@ test('react, edit form, edit, follow toggles to the requested state', async () =
   assert.match((await db.posts.editForm(10860871)).messageHtml!, /Turtle for the chart/);
   assert.equal((await db.posts.edit(10860871, '<p>x</p>'))?.id, 10860871);
   await db.members.follow(1022);
-  await db.members.follow(1022); // already following: toggles twice, ends following
+  await db.members.follow(1022); // already following: no request, so no second "followed you" alert
   assert.equal(following, true);
+  assert.equal(site.calls('POST', '/members/1022/follow').length, 1);
+  await db.members.unfollow(1022);
   await db.members.unfollow(1022);
   assert.equal(following, false);
+  assert.equal(site.calls('POST', '/members/1022/follow').length, 2);
+  // Changed on another device between the read and the toggle: one more toggle lands on the requested state.
+  following = true;
+  shown = false;
+  await db.members.follow(1022);
+  assert.equal(following, true);
   assert.equal(site.calls('POST', '/members/1022/follow').length, 4);
 });
 
