@@ -575,3 +575,29 @@ test('alerts.setRead sends the state (unread=0|1) and is retried like a read; to
   assert.equal((await form(toggle)).get('unread'), null);
   await assert.rejects(db.alerts.setRead(0, true), { code: 'CONFIG' });
 });
+
+test('feeds.newPosts: guests page /whats-new/posts/ itself; members use the saved result, one request for page 1', async () => {
+  const html = fx('whats-new-posts.html');
+  const guest = make([
+    ['GET', '/whats-new/posts/', () => reply.html(html)],
+    ['GET', '/whats-new/posts/page-2', () => reply.html(html)],
+  ]);
+  const g = await guest.db.feeds.newPosts();
+  assert.equal(g.url, '/whats-new/posts/');
+  assert.ok(g.items.length > 0);
+  await guest.db.feeds.newPosts({ url: g.url, page: 2 });
+  assert.deepEqual(
+    guest.site.requests.map((r) => new URL(r.url).pathname),
+    ['/community/whats-new/posts/', '/community/whats-new/posts/page-2'],
+  );
+
+  const member = make([
+    ['GET', '/whats-new/posts/', () => reply.redirect(`${BASE}/whats-new/posts/123/`)],
+    ['GET', /^\/whats-new\/posts\/123\/(page-2)?$/, () => reply.html(html)],
+  ]);
+  const m = await member.db.feeds.newPosts();
+  assert.equal(m.url, '/whats-new/posts/123/');
+  await member.db.feeds.newPosts({ url: m.url, page: 2 });
+  assert.equal(member.site.calls('GET', /^\/whats-new\/posts\/123\//).length, 2, 'page 1 not fetched twice');
+  await assert.rejects(member.db.feeds.newPosts({ url: '/forums/1/' }), { code: 'CONFIG' });
+});

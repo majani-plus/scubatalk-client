@@ -98,16 +98,19 @@ const forumQuery = (f: ForumFilters) => {
   return q.size ? `?${q}` : '';
 };
 
-/** "What's new" result paths look like /whats-new/posts/8124709/; anything else is rejected. */
+/**
+ * "What's new" paths: a member's saved result (/whats-new/posts/8124709/), or /whats-new/posts/ itself, which
+ * guests get (no redirect to a result; pages are /whats-new/posts/page-2). Anything else is rejected.
+ */
 export const newPostsPath = (url: string) => {
-  const m = new URL(url, 'https://x/community/').pathname.match(/\/whats-new\/posts\/(\d+)\/?$/);
+  const m = new URL(url, 'https://x/community/').pathname.match(/\/whats-new\/posts\/(?:(\d+)\/?)?$/);
   if (!m)
     throw new ScubaTalkError({
       code: 'CONFIG',
       operation: 'feeds.newPosts',
       message: `Couldn't use ${JSON.stringify(url)} as a "what's new" URL.`,
     });
-  return `/whats-new/posts/${m[1]}/`;
+  return m[1] ? `/whats-new/posts/${m[1]}/` : '/whats-new/posts/';
 };
 /** Positive integer or CONFIG error (ids interpolated into URLs). */
 export const int = (n: number, what: string) => {
@@ -753,17 +756,11 @@ export function createResources(db: ScubaTalk) {
   const feeds = {
     /** "What's new" posts. Pass the returned `url` back to page through the same snapshot. */
     async newPosts(opts: CallOptions & { page?: number; url?: string } = {}): Promise<Paged<ThreadSummary> & { url: string }> {
-      const base =
-        opts.url ??
-        (
-          await db.request({ operation: 'feeds.newPosts', action: "load what's new", path: '/whats-new/posts/', ...call(opts) })
-        ).url.replace(db.baseUrl, '');
-      const r = await db.request({
-        operation: 'feeds.newPosts',
-        action: "load what's new",
-        path: paged(newPostsPath(base), opts.page),
-        ...call(opts),
-      });
+      const load = (path: string) => db.request({ operation: 'feeds.newPosts', action: "load what's new", path, ...call(opts) });
+      // Members are redirected to a saved result; guests stay on /whats-new/posts/. Either way it's page 1.
+      const first = opts.url ? undefined : await load('/whats-new/posts/');
+      const base = newPostsPath(opts.url ?? first!.url.replace(db.baseUrl, ''));
+      const r = first && (opts.page ?? 1) <= 1 ? first : await load(paged(base, opts.page));
       return { ...p().threadList(r.text), url: base };
     },
   };

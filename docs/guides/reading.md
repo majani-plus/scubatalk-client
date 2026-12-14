@@ -241,7 +241,7 @@ const more = await db.feeds.newPosts({ url: latest.url, page: 2 });
 | `feeds.newMedia({ page?, url? })`     | New gallery items, plus `url`                                  |
 | `feeds.newResources({ page?, url? })` | New resources, plus `url`                                      |
 
-"What's new" results are a snapshot on the site. Pass `url` back to keep paging through the same one.
+"What's new" results are a snapshot on the site. Pass `url` back to keep paging through the same one. Guests get no snapshot: their `url` is `/whats-new/posts/` itself, and paging it works the same way.
 
 ## Members
 
