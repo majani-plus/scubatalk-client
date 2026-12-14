@@ -9,5 +9,6 @@ const newest = log.match(/^## \d+\.\d+\.\d+.*$/m)?.[0];
 if (newest && !newest.includes('(')) writeFileSync('CHANGELOG.md', log.replace(newest, `${newest} (${today})`));
 
 const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
-const jsr = JSON.parse(readFileSync('jsr.json', 'utf8'));
-if (jsr.version !== version) writeFileSync('jsr.json', `${JSON.stringify({ ...jsr, version }, null, 2)}\n`);
+// Edit the version in place so the file keeps Biome's formatting.
+const jsr = readFileSync('jsr.json', 'utf8');
+writeFileSync('jsr.json', jsr.replace(/"version": "[^"]*"/, `"version": "${version}"`));

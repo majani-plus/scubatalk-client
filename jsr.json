@@ -6,11 +6,6 @@
     "./testing": "./src/testing.ts"
   },
   "publish": {
-    "include": [
-      "src",
-      "README.md",
-      "LICENSE",
-      "DISCLAIMER.md"
-    ]
+    "include": ["src", "README.md", "LICENSE", "DISCLAIMER.md"]
   }
 }
