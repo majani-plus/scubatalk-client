@@ -64,7 +64,8 @@
     "changeset": "changeset",
     "release": "npm run build && changeset publish",
     "prepublishOnly": "npm run typecheck && npm test && npm run build",
-    "docs": "typedoc"
+    "docs": "typedoc",
+    "version": "changeset version && node scripts/version.ts"
   },
   "dependencies": {
     "node-html-parser": "9.0.17"

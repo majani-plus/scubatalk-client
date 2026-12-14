@@ -4,25 +4,25 @@ Versions before 0.5.0 were development milestones and weren't published.
 
 ## Unreleased
 
-## 0.6.2
+## 0.6.2 (2026-12-14)
 
 ### Patch Changes
 
 - 8659b11: `feeds.newPosts()` works for guests. The site doesn't redirect guests to a saved "what's new" result, so the SDK threw `Couldn't use "/whats-new/posts/" as a "what's new" URL`; it now pages `/whats-new/posts/` itself. Page 1 also no longer loads twice for members.
 
-## 0.6.1
+## 0.6.1 (2026-12-13)
 
 ### Patch Changes
 
 - 1b54562: `account.uploadAvatar` and `account.setAvatarCrop` return real image URLs in `urls`. The site sends each size as a rendered `<a><img></a>` snippet, which was passed through as a broken URL; the SDK now takes the image's `src` (or its largest `srcset` entry) and leaves out sizes without an image.
 
-## 0.6.0
+## 0.6.0 (2026-12-13)
 
 ### Minor Changes
 
 - a66fbb0: `alerts.setRead(id, read)` marks one alert read or unread explicitly (`unread=0|1`, as the site's own alert list sends). It's idempotent, so it's retried like a read. `toggleRead` still flips the current state.
 
-## 0.5.1
+## 0.5.1 (2026-12-13)
 
 ### Patch Changes
 

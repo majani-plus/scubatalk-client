@@ -25,6 +25,6 @@ jobs:
       # Publishing uses npm trusted publishing (OIDC, id-token above): no npm token is stored anywhere.
       - uses: changesets/action@v2
         with:
-          version-script: npx changeset version
+          version-script: npm run version
           publish-script: npm run release
           github-token: ${{ secrets.GITHUB_TOKEN }}
