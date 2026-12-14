@@ -12,7 +12,8 @@ This page gets you from nothing to a working read call, and explains the client 
 Install it from npm:
 
 ```sh
-npm install scubatalk-client
+npm install scubatalk-client   # or: pnpm add / yarn add / bun add scubatalk-client
+deno add npm:scubatalk-client  # Deno
 ```
 
 It's an ES module with TypeScript types. A mock site for your own tests lives at `scubatalk-client/testing` (see [Testing your app](./testing.md)).

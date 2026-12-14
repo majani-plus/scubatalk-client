@@ -1,6 +1,6 @@
 # scubatalk-client: design and status
 
-Current version: **0.4.0** (not yet on npm). Historical design record for the reliability layer: [specs/0.2-foundations.md](specs/0.2-foundations.md).
+Published on npm as `scubatalk-client`; see [CHANGELOG.md](../CHANGELOG.md) for the current version. Historical design record for the reliability layer: [specs/0.2-foundations.md](specs/0.2-foundations.md).
 
 ## What it is
 

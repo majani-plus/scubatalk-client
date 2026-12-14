@@ -4,12 +4,9 @@
 
 **A TypeScript SDK for ScubaBoard** (package `scubatalk-client`). Log in, browse forums, read threads, post, react, upload media, search, and handle alerts and direct messages. It has typed errors, automatic retries, safe writes, and runs on React Native, Node, Bun and Deno.
 
-[![CI](https://github.com/majani-plus/scubatalk-client/actions/workflows/ci.yml/badge.svg)](https://github.com/majani-plus/scubatalk-client/actions/workflows/ci.yml)
-[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-
 > **Unofficial.** ScubaTalk isn't affiliated with or endorsed by ScubaBoard. Posts and usernames belong to ScubaBoard and its members. The SDK is part of ScubaTalk, an open-source (MIT) community project published by Majani Plus, with no ads, no tracking and no product promotion. Use it the way a person uses the site, and follow ScubaBoard's rules ([being a good citizen](#being-a-good-citizen)). It comes with no warranty, and you're responsible for how you use it: read the [disclaimer](DISCLAIMER.md).
 
-**Guides:** [getting started](docs/guides/getting-started.md), [authentication](docs/guides/authentication.md), [reading](docs/guides/reading.md), [writing safely](docs/guides/writing.md), [conversations](docs/guides/conversations.md), [alerts and push](docs/guides/alerts-and-push.md), [chat](docs/guides/chat.md), [account and settings](docs/guides/account.md), [errors and retries](docs/guides/errors.md), [testing with the mock site](docs/guides/testing.md), [being a good citizen](docs/guides/good-citizen.md). They will also be published at [scubatalk.app/sdk](https://scubatalk.app/sdk).
+**Guides:** [getting started](docs/guides/getting-started.md), [authentication](docs/guides/authentication.md), [reading](docs/guides/reading.md), [writing safely](docs/guides/writing.md), [conversations](docs/guides/conversations.md), [alerts and push](docs/guides/alerts-and-push.md), [chat](docs/guides/chat.md), [account and settings](docs/guides/account.md), [errors and retries](docs/guides/errors.md), [testing with the mock site](docs/guides/testing.md), [being a good citizen](docs/guides/good-citizen.md). The guides and the full API reference are also at [scubatalk.app/sdk](https://scubatalk.app/sdk).
 
 ## Why
 
@@ -21,7 +18,8 @@ ScubaBoard runs XenForo 2.3. Its REST API needs an admin-issued key, so communit
 ## Install
 
 ```sh
-npm install scubatalk-client
+npm install scubatalk-client   # or: pnpm add / yarn add / bun add scubatalk-client
+deno add npm:scubatalk-client  # Deno
 ```
 
 Works in React Native (Metro resolves the `react-native` export to the TypeScript source), Node, Bun, Deno and bundlers. To work on the SDK itself, clone the repo and run `npm install`.
@@ -224,7 +222,7 @@ Ready-made failures include `floodControl`, `csrfError`, `loginRequired`, `noPer
 
 ## Status
 
-Version 0.5.0, on npm as [`scubatalk-client`](https://www.npmjs.com/package/scubatalk-client). The API may still change before 1.0. See [docs/SPEC.md](docs/SPEC.md) for the design and what's left.
+Published on npm as [`scubatalk-client`](https://www.npmjs.com/package/scubatalk-client) (the badge above shows the current version; [CHANGELOG.md](CHANGELOG.md) lists what changed). Releases are built and published from GitHub Actions with npm provenance. The API may still change before 1.0. See [docs/SPEC.md](docs/SPEC.md) for the design and what's left.
 
 **Verified live against scubaboard.com** (with a real account, `test/live*.ts`):
 
