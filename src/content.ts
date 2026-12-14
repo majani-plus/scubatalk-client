@@ -609,7 +609,7 @@ function blockOf(el: HTMLElement): Block[] {
  *
  * @example
  * ```ts
- * import { parseContent } from 'scubatalk-client';
+ * import { parseContent } from 'scubatalk-sdk';
  *
  * const blocks = parseContent(post.html);
  * ```

@@ -12,7 +12,7 @@ Every failure the SDK reports is a `ScubaTalkError` with a stable `code` and a r
 Use `isScubaTalkError(e, code?)`, not `instanceof`, because `instanceof` breaks across bundles and duplicate installs. It also takes one code or an array of codes, as a shortcut when that is all you handle: `if (isScubaTalkError(e, ['NETWORK', 'TIMEOUT'])) showOffline();`. To handle several codes, narrow once and switch on `e.code`:
 
 ```ts
-import { isScubaTalkError } from 'scubatalk-client';
+import { isScubaTalkError } from 'scubatalk-sdk';
 
 try {
   await db.threads.reply(672070, '<p>Thanks!</p>');
@@ -104,7 +104,7 @@ A few more rules apply:
 The phrases live in `defaultErrorPhrases` (an array of `{ pattern, code }`, first match wins). If ScubaBoard changes its wording before the SDK catches up, add your own with `errorPhrases`. They're checked before the defaults:
 
 ```ts
-import { ScubaTalk, type ErrorPhrase } from 'scubatalk-client';
+import { ScubaTalk, type ErrorPhrase } from 'scubatalk-sdk';
 
 const extra: ErrorPhrase[] = [{ pattern: /slow down/i, code: 'RATE_LIMITED' }];
 const db = new ScubaTalk({ errorPhrases: extra });

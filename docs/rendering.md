@@ -3,7 +3,7 @@
 `post.html` is the site's rendered HTML. To show posts with your own components (React Native, SwiftUI via a bridge, a terminal…), turn it into a content tree:
 
 ```ts
-import { parseContent, toPlainText, resolveLink } from 'scubatalk-client';
+import { parseContent, toPlainText, resolveLink } from 'scubatalk-sdk';
 
 const blocks = parseContent(post.html);
 ```
@@ -57,7 +57,7 @@ Route `thread`, `post` or `member` to your screens. Open `external` in the brows
 
 ```tsx
 import { Text, View, Image, Linking, Pressable } from 'react-native';
-import type { Block, Inline, Mark } from 'scubatalk-client';
+import type { Block, Inline, Mark } from 'scubatalk-sdk';
 
 const style = (marks: Mark[] = []) => ({
   fontWeight: marks.some((m) => m.type === 'bold') ? ('700' as const) : undefined,
@@ -142,7 +142,7 @@ export function PostBody({ blocks, onLink }: { blocks: Block[]; onLink: (m: Extr
 Messages are sent as editor HTML. To accept Markdown from users:
 
 ```ts
-import { markdownToHtml } from 'scubatalk-client';
+import { markdownToHtml } from 'scubatalk-sdk';
 
 await db.threads.reply(672070, markdownToHtml('Thanks **@buddy**!\n\n> quoted\n\n- one\n- two'));
 ```

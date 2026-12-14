@@ -435,7 +435,7 @@ const defaultAction = (operation: string) => {
  *
  * @example
  * ```ts
- * import { isScubaTalkError, ScubaTalk } from 'scubatalk-client';
+ * import { isScubaTalkError, ScubaTalk } from 'scubatalk-sdk';
  *
  * const db = new ScubaTalk();
  * db.on('retry', (e) => console.log(`retrying ${e.operation} in ${e.delayMs} ms (${e.code})`));

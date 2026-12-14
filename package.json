@@ -1,6 +1,6 @@
 {
-  "name": "scubatalk-client",
-  "version": "0.7.0",
+  "name": "scubatalk-sdk",
+  "version": "0.8.0",
   "description": "Unofficial TypeScript SDK for ScubaBoard: auth, forums, threads, posting, media, search, alerts and direct messages. Typed errors, retries and safe writes. Works in Node, Bun, Deno and React Native.",
   "keywords": [
     "scubaboard",
@@ -18,11 +18,11 @@
   "author": "Majani Plus",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/majani-plus/scubatalk-client.git"
+    "url": "git+https://github.com/majani-plus/scubatalk-sdk.git"
   },
   "homepage": "https://scubatalk.app/sdk",
   "bugs": {
-    "url": "https://github.com/majani-plus/scubatalk-client/issues"
+    "url": "https://github.com/majani-plus/scubatalk-sdk/issues"
   },
   "type": "module",
   "sideEffects": false,

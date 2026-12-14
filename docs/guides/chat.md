@@ -59,7 +59,7 @@ u.joinedRooms; // rooms you're a member of, when sent
 The site's own chat page polls every 5 seconds while someone is chatting and every 30 seconds when not. Do the same, only while the chat is on screen, and at low priority:
 
 ```ts title="chat-loop.ts"
-import { isScubaTalkError } from 'scubatalk-client';
+import { isScubaTalkError } from 'scubatalk-sdk';
 
 const ctl = new AbortController();
 const room = await db.chat.room({ signal: ctl.signal });
@@ -144,4 +144,4 @@ The untested methods are public or notify people, so they haven't been tried on 
 
 ## Types
 
-`ChatRoom`, `ChatMessage`, `ChatUpdate` and `ChatUser` are exported from `scubatalk-client`, along with the parsers `parseChatRoom`, `parseChatMessages`, `parseChatUpdate` and `parseChatUsers` for HTML you fetched yourself.
+`ChatRoom`, `ChatMessage`, `ChatUpdate` and `ChatUser` are exported from `scubatalk-sdk`, along with the parsers `parseChatRoom`, `parseChatMessages`, `parseChatUpdate` and `parseChatUsers` for HTML you fetched yourself.

@@ -1,6 +1,6 @@
 /**
  * ScubaTalk client: a TypeScript SDK for ScubaBoard.
- * @module scubatalk-client
+ * @module scubatalk-sdk
  */
 export type { PreferenceSettings, PrivacySettings, ProfileSettings, PushSubscription, ResourcePatch, TwoStepMethod } from './api.ts';
 export {

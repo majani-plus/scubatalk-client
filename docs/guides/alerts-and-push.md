@@ -70,7 +70,7 @@ const v = await db.auth.refreshVisitor();
 If you don't use push, poll the counts while the app is open, not in a tight loop and not while it's in the background:
 
 ```ts title="badge-poll.ts"
-import { isScubaTalkError } from 'scubatalk-client';
+import { isScubaTalkError } from 'scubatalk-sdk';
 
 const ctl = new AbortController();
 
@@ -100,7 +100,7 @@ See [Being a good citizen](./good-citizen.md) for request pacing.
 ScubaBoard (XenForo 2.3) sends standard Web Push notifications. A browser normally subscribes through the site's service worker. A native app can subscribe the same way, because a subscription is just an HTTPS endpoint plus two public keys:
 
 ```ts
-import type { PushSubscription } from 'scubatalk-client';
+import type { PushSubscription } from 'scubatalk-sdk';
 
 const sub: PushSubscription = {
   endpoint: 'https://push.example.app/device/abc123', // your relay, see below

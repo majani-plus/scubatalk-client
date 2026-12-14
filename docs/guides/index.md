@@ -1,12 +1,12 @@
 ---
 title: Introduction
-description: What scubatalk-client is, what it covers, and where to start.
+description: What scubatalk-sdk is, what it covers, and where to start.
 ---
 
-`scubatalk-client` is an **unofficial** TypeScript SDK for [ScubaBoard](https://scubaboard.com/community/). It lets an app do what a logged-in member does in a browser: log in, browse forums, read threads, post and react, search, upload media, and handle alerts and direct messages.
+`scubatalk-sdk` is an **unofficial** TypeScript SDK for [ScubaBoard](https://scubaboard.com/community/). It lets an app do what a logged-in member does in a browser: log in, browse forums, read threads, post and react, search, upload media, and handle alerts and direct messages.
 
 :::caution[Unofficial, as is]
-Provided as is under the MIT license, with no warranty and no liability for its use or misuse. ScubaTalk is an open-source community project published by Majani Plus, with no ads, no tracking and no product promotion, and isn't affiliated with or endorsed by ScubaBoard; the SDK can break whenever the site changes. You're responsible for how you use it: following ScubaBoard's terms and rules and the law, your accounts and credentials, and anything you post. It isn't for spam, scraping, automated posting or getting around the site's limits. Majani Plus runs no service for SDK users: the SDK talks directly to ScubaBoard. Read the [disclaimer and responsible use](https://github.com/majani-plus/scubatalk-client/blob/main/DISCLAIMER.md). Use the SDK the way a person uses the site.
+Provided as is under the MIT license, with no warranty and no liability for its use or misuse. ScubaTalk is an open-source community project published by Majani Plus, with no ads, no tracking and no product promotion, and isn't affiliated with or endorsed by ScubaBoard; the SDK can break whenever the site changes. You're responsible for how you use it: following ScubaBoard's terms and rules and the law, your accounts and credentials, and anything you post. It isn't for spam, scraping, automated posting or getting around the site's limits. Majani Plus runs no service for SDK users: the SDK talks directly to ScubaBoard. Read the [disclaimer and responsible use](https://github.com/majani-plus/scubatalk-sdk/blob/main/DISCLAIMER.md). Use the SDK the way a person uses the site.
 :::
 
 ## How it works
@@ -20,7 +20,7 @@ Every call goes through one request pipeline that spaces requests out, retries s
 
 ## Status
 
-- On npm as [`scubatalk-client`](https://www.npmjs.com/package/scubatalk-client); see the [changelog](https://scubatalk.app/sdk/changelog) for the current version.
+- On npm as [`scubatalk-sdk`](https://www.npmjs.com/package/scubatalk-sdk); see the [changelog](https://scubatalk.app/sdk/changelog) for the current version.
 - The API may still change before 1.0.
 - MIT licensed.
 
@@ -57,7 +57,7 @@ The only runtime dependency is `node-html-parser`, which is plain JavaScript.
 ## A short tour
 
 ```ts
-import { ScubaTalk, isScubaTalkError } from 'scubatalk-client';
+import { ScubaTalk, isScubaTalkError } from 'scubatalk-sdk';
 
 const db = new ScubaTalk();
 

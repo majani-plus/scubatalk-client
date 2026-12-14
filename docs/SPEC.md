@@ -1,6 +1,6 @@
-# scubatalk-client: design and status
+# scubatalk-sdk: design and status
 
-Published on npm as `scubatalk-client`; see [CHANGELOG.md](../CHANGELOG.md) for the current version. Historical design record for the reliability layer: [specs/0.2-foundations.md](specs/0.2-foundations.md).
+Published on npm as `scubatalk-sdk`; see [CHANGELOG.md](../CHANGELOG.md) for the current version. Historical design record for the reliability layer: [specs/0.2-foundations.md](specs/0.2-foundations.md).
 
 ## What it is
 
@@ -39,7 +39,7 @@ ScubaTalk (client.ts)            namespaces: auth, forums, threads, posts, searc
   ├─ parse.ts / parse-site.ts    pure HTML → data parsers (exported)
   ├─ forms.ts                    read a form → change only some fields → submit like a browser → verify
   ├─ content.ts                  post HTML → content tree, links → in-app targets, Markdown → editor HTML
-  └─ testing.ts                  mock site for apps' own tests (`scubatalk-client/testing`)
+  └─ testing.ts                  mock site for apps' own tests (`scubatalk-sdk/testing`)
 ```
 
 **Key decisions**

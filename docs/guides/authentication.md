@@ -10,7 +10,7 @@ Login is native: you send a username and password, and the client keeps the sess
 ## Logging in
 
 ```ts
-import { ScubaTalk, isScubaTalkError } from 'scubatalk-client';
+import { ScubaTalk, isScubaTalkError } from 'scubatalk-sdk';
 
 const db = new ScubaTalk();
 
@@ -97,7 +97,7 @@ This logs out on the site, clears the session cookies and calls your session sto
 Pass a `session` store to keep the login between launches. It has three methods, sync or async. Back it with your platform's secure storage (`secrets` below stands in for it):
 
 ```ts title="session.ts"
-import { ScubaTalk } from 'scubatalk-client';
+import { ScubaTalk } from 'scubatalk-sdk';
 
 const db = new ScubaTalk({
   session: {

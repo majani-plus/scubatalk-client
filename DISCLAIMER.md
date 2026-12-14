@@ -1,6 +1,6 @@
 # Disclaimer and responsible use
 
-The ScubaTalk SDK (`scubatalk-client`) is part of ScubaTalk, an open-source community project published by Majani Plus. This page explains, in plain English, what we promise and what we don't. It is not legal advice, and it doesn't replace the [MIT license](LICENSE), which is the binding text.
+The ScubaTalk SDK (`scubatalk-sdk`) is part of ScubaTalk, an open-source community project published by Majani Plus. This page explains, in plain English, what we promise and what we don't. It is not legal advice, and it doesn't replace the [MIT license](LICENSE), which is the binding text.
 
 ## Provided as is
 

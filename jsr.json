@@ -1,6 +1,6 @@
 {
-  "name": "@majani-plus/scubatalk-client",
-  "version": "0.7.0",
+  "name": "@majani-plus/scubatalk-sdk",
+  "version": "0.8.0",
   "exports": {
     ".": "./src/index.ts",
     "./testing": "./src/testing.ts"

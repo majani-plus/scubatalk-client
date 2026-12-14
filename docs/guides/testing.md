@@ -5,15 +5,15 @@ sidebar:
   order: 10
 ---
 
-Your tests shouldn't talk to the real ScubaBoard. `scubatalk-client/testing` gives you a fake site you pass to the client as its `fetch`. You decide what each route returns, and the client runs its real code against it: retries, error classification, CSRF refresh and write checks.
+Your tests shouldn't talk to the real ScubaBoard. `scubatalk-sdk/testing` gives you a fake site you pass to the client as its `fetch`. You decide what each route returns, and the client runs its real code against it: retries, error classification, CSRF refresh and write checks.
 
 ## A first test
 
 ```ts title="reply.test.ts"
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { isScubaTalkError, ScubaTalk } from 'scubatalk-client';
-import { createMockSite, type MockRoute, page, reply } from 'scubatalk-client/testing';
+import { isScubaTalkError, ScubaTalk } from 'scubatalk-sdk';
+import { createMockSite, type MockRoute, page, reply } from 'scubatalk-sdk/testing';
 
 const BASE = 'https://scubaboard.com/community';
 // JSON calls (every POST) fetch a security token first. Serve one from a page.
@@ -167,10 +167,10 @@ Abort your own `AbortController` instead to get `ABORTED`.
 
 ## Recording fixtures
 
-`recordMiddleware` (from the main `scubatalk-client` entry, not `/testing`) hands you every request and response the client makes, so you can save real pages and replay them in tests:
+`recordMiddleware` (from the main `scubatalk-sdk` entry, not `/testing`) hands you every request and response the client makes, so you can save real pages and replay them in tests:
 
 ```ts
-import { recordMiddleware, ScubaTalk, type RecordedExchange } from 'scubatalk-client';
+import { recordMiddleware, ScubaTalk, type RecordedExchange } from 'scubatalk-sdk';
 
 const recorded: RecordedExchange[] = [];
 const db = new ScubaTalk({

@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::caution[Unofficial, as is]
-Provided as is under the MIT license, with no warranty and no liability for its use or misuse. ScubaTalk is an open-source community project published by Majani Plus, and isn't affiliated with or endorsed by ScubaBoard; the SDK can break whenever the site changes. You're responsible for how you use it: following ScubaBoard's terms and rules and the law, your accounts and credentials, and anything you post. It isn't for spam, scraping, automated posting or getting around the site's limits. Majani Plus runs no service for SDK users: the SDK talks directly to ScubaBoard. Read the [disclaimer and responsible use](https://github.com/majani-plus/scubatalk-client/blob/main/DISCLAIMER.md).
+Provided as is under the MIT license, with no warranty and no liability for its use or misuse. ScubaTalk is an open-source community project published by Majani Plus, and isn't affiliated with or endorsed by ScubaBoard; the SDK can break whenever the site changes. You're responsible for how you use it: following ScubaBoard's terms and rules and the law, your accounts and credentials, and anything you post. It isn't for spam, scraping, automated posting or getting around the site's limits. Majani Plus runs no service for SDK users: the SDK talks directly to ScubaBoard. Read the [disclaimer and responsible use](https://github.com/majani-plus/scubatalk-sdk/blob/main/DISCLAIMER.md).
 :::
 
 The SDK works because it uses the site the way a person in a browser does. Keep it that way: an app built on the SDK should look, to ScubaBoard, like one member using the site.

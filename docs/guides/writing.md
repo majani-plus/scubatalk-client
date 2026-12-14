@@ -45,7 +45,7 @@ Messages are **editor HTML**, the same markup ScubaBoard's editor sends: `<p>`, 
 To let users write Markdown, convert it first:
 
 ```ts
-import { markdownToHtml } from 'scubatalk-client';
+import { markdownToHtml } from 'scubatalk-sdk';
 
 await db.threads.reply(672070, markdownToHtml('Thanks **@divebuddy**!\n\n> quoted\n\n- one\n- two'));
 ```
@@ -59,7 +59,7 @@ The SDK runs every message through `normalizeMessageHtml` before sending. It tur
 `threads.preview` renders a message through the site without posting it, and returns the body HTML. Feed it to `parseContent` to show "what it will look like":
 
 ```ts
-import { parseContent } from 'scubatalk-client';
+import { parseContent } from 'scubatalk-sdk';
 
 const html = await db.threads.preview(672070, markdownToHtml(draft));
 const blocks = parseContent(html);
@@ -248,7 +248,7 @@ await db.threads.reply(id, html, { verify: { resend: false } }); // check, but n
 ### Handling the outcome
 
 ```ts
-import { isScubaTalkError } from 'scubatalk-client';
+import { isScubaTalkError } from 'scubatalk-sdk';
 
 try {
   await db.threads.reply(672070, html);

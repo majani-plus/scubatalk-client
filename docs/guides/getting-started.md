@@ -12,16 +12,16 @@ This page gets you from nothing to a working read call, and explains the client 
 Install it from npm:
 
 ```sh
-npm install scubatalk-client   # or: pnpm add / yarn add / bun add scubatalk-client
-deno add npm:scubatalk-client  # Deno
+npm install scubatalk-sdk   # or: pnpm add / yarn add / bun add scubatalk-sdk
+deno add npm:scubatalk-sdk  # Deno
 ```
 
-It's an ES module with TypeScript types. A mock site for your own tests lives at `scubatalk-client/testing` (see [Testing your app](./testing.md)).
+It's an ES module with TypeScript types. A mock site for your own tests lives at `scubatalk-sdk/testing` (see [Testing your app](./testing.md)).
 
 ## Create a client
 
 ```ts
-import { ScubaTalk } from 'scubatalk-client';
+import { ScubaTalk } from 'scubatalk-sdk';
 
 const db = new ScubaTalk();
 ```
@@ -106,7 +106,7 @@ Requests are queued with `high` priority by default. Use `low` for polling and p
 `use` adds middleware around every HTTP attempt, outermost first. A middleware gets the request context and a `next` function:
 
 ```ts title="timing.ts"
-import { type Middleware, ScubaTalk } from 'scubatalk-client';
+import { type Middleware, ScubaTalk } from 'scubatalk-sdk';
 
 const timing: Middleware = async (ctx, next) => {
   const t = Date.now();

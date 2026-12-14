@@ -9,7 +9,7 @@ Report security issues privately, as described in [SECURITY.md](SECURITY.md), no
 ## Setup
 
 ```sh
-git clone https://github.com/majani-plus/scubatalk-client && cd scubatalk-client
+git clone https://github.com/majani-plus/scubatalk-sdk && cd scubatalk-sdk
 npm install
 npm test          # offline, no network
 ```

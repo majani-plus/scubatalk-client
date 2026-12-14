@@ -128,7 +128,7 @@ A `Post` has:
 `post.html` is the site's rendered HTML. `parseContent` turns it into a tree you can render with your own components, no WebView needed. It works on DM messages, media comments, signatures and resource descriptions too.
 
 ```ts
-import { parseContent, resolveLink, toPlainText } from 'scubatalk-client';
+import { parseContent, resolveLink, toPlainText } from 'scubatalk-sdk';
 
 const blocks = parseContent(post.html);
 const preview = toPlainText(blocks).slice(0, 140);
@@ -310,7 +310,7 @@ const updates = await db.resources.updates(321); // announcements, newest first
 Every parser is exported, for HTML you fetched or cached yourself. They're pure functions from HTML to the same types the client returns:
 
 ```ts
-import { parseForumList, parseSearchResults, parseThread } from 'scubatalk-client';
+import { parseForumList, parseSearchResults, parseThread } from 'scubatalk-sdk';
 
 const thread = parseThread(cachedHtml);
 const results = parseSearchResults(html, pageUrl);

@@ -1328,7 +1328,7 @@ export function createPush(db: ScubaTalk) {
      *
      * @example
      * ```ts
-     * import type { PushSubscription } from 'scubatalk-client'; // not the DOM's PushSubscription
+     * import type { PushSubscription } from 'scubatalk-sdk'; // not the DOM's PushSubscription
      *
      * const sub: PushSubscription = {
      *   endpoint: 'https://push.example.app/device/abc123', // your relay

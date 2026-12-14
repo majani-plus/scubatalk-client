@@ -1,10 +1,10 @@
 /**
  * A fake ScubaBoard for tests.
- * @module scubatalk-client/testing
+ * @module scubatalk-sdk/testing
  */
-// Test helpers for apps built on scubatalk-client: a fake ScubaBoard you pass as `fetch`.
+// Test helpers for apps built on scubatalk-sdk: a fake ScubaBoard you pass as `fetch`.
 //
-//   import { createMockSite, reply, page } from 'scubatalk-client/testing';
+//   import { createMockSite, reply, page } from 'scubatalk-sdk/testing';
 //   const site = createMockSite([
 //     ['GET', '/threads/1/', () => reply.html(page({ loggedIn: true, body: '...' }))],
 //     ['POST', '/threads/1/add-reply', () => reply.floodControl(28)],
@@ -33,8 +33,8 @@ export interface MockSite {
  *
  * @example
  * ```ts
- * import { ScubaTalk } from 'scubatalk-client';
- * import { createMockSite, page, reply } from 'scubatalk-client/testing';
+ * import { ScubaTalk } from 'scubatalk-sdk';
+ * import { createMockSite, page, reply } from 'scubatalk-sdk/testing';
  *
  * const site = createMockSite([
  *   ['GET', '/misc/style', () => reply.html(page({ loggedIn: true }))],

@@ -1,8 +1,8 @@
 # ScubaTalk SDK
 
-[![npm](https://img.shields.io/npm/v/scubatalk-client)](https://www.npmjs.com/package/scubatalk-client) [![CI](https://github.com/majani-plus/scubatalk-client/actions/workflows/ci.yml/badge.svg)](https://github.com/majani-plus/scubatalk-client/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![npm](https://img.shields.io/npm/v/scubatalk-sdk)](https://www.npmjs.com/package/scubatalk-sdk) [![CI](https://github.com/majani-plus/scubatalk-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/majani-plus/scubatalk-sdk/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**A TypeScript SDK for ScubaBoard** (package `scubatalk-client`). Log in, browse forums, read threads, post, react, upload media, search, and handle alerts and direct messages. It has typed errors, automatic retries, safe writes, and runs on React Native, Node, Bun and Deno.
+**A TypeScript SDK for ScubaBoard** (package `scubatalk-sdk`). Log in, browse forums, read threads, post, react, upload media, search, and handle alerts and direct messages. It has typed errors, automatic retries, safe writes, and runs on React Native, Node, Bun and Deno.
 
 > **Unofficial.** ScubaTalk isn't affiliated with or endorsed by ScubaBoard. Posts and usernames belong to ScubaBoard and its members. The SDK is part of ScubaTalk, an open-source (MIT) community project published by Majani Plus, with no ads, no tracking and no product promotion. Use it the way a person uses the site, and follow ScubaBoard's rules ([being a good citizen](#being-a-good-citizen)). It comes with no warranty, and you're responsible for how you use it: read the [disclaimer](DISCLAIMER.md).
 
@@ -18,8 +18,8 @@ ScubaBoard runs XenForo 2.3. Its REST API needs an admin-issued key, so communit
 ## Install
 
 ```sh
-npm install scubatalk-client   # or: pnpm add / yarn add / bun add scubatalk-client
-deno add npm:scubatalk-client  # Deno
+npm install scubatalk-sdk   # or: pnpm add / yarn add / bun add scubatalk-sdk
+deno add npm:scubatalk-sdk  # Deno
 ```
 
 Works in React Native (Metro resolves the `react-native` export to the TypeScript source), Node, Bun, Deno and bundlers. To work on the SDK itself, clone the repo and run `npm install`.
@@ -29,7 +29,7 @@ Requires Node 20 or newer at runtime (Node 22.18 or newer to develop the SDK its
 ## Quick start
 
 ```ts
-import { ScubaTalk, isScubaTalkError } from 'scubatalk-client';
+import { ScubaTalk, isScubaTalkError } from 'scubatalk-sdk';
 
 const db = new ScubaTalk();
 
@@ -163,7 +163,7 @@ Messages are editor HTML (`<p>`, `<b>`, `<i>`, lists, links, `<blockquote>` from
 ## Rendering posts natively
 
 ```ts
-import { parseContent, markdownToHtml, resolveLink } from 'scubatalk-client';
+import { parseContent, markdownToHtml, resolveLink } from 'scubatalk-sdk';
 
 const blocks = parseContent(post.html); // paragraphs, headings, quotes (with author + post id), spoilers, code,
 // lists, images, YouTube embeds, tables, mentions, emoji, marks, links
@@ -177,7 +177,7 @@ Links carry in-app targets (`{ type: 'thread', id, postId }`, `{ type: 'member',
 Every method is built on `db.request()`, which is public. You can add endpoints, or ship them as a package:
 
 ```ts
-import { defineExtension } from 'scubatalk-client';
+import { defineExtension } from 'scubatalk-sdk';
 
 export const media = defineExtension((db) => ({
   media: {
@@ -192,19 +192,19 @@ await client.media.albums(); // typed, retried, throttled, errors classified
 
 Other extension points:
 
-| Need                          | Use                                                                       |
-| ----------------------------- | ------------------------------------------------------------------------- |
-| Logging, metrics              | `db.on(...)`, or `logger`. In Node, `DEBUG=scubatalk`                     |
-| Caching, mocking, tracing     | middleware: `use: [async (ctx, next) => next(ctx)]`                       |
-| Record responses as fixtures  | `recordMiddleware(fn)` from `scubatalk-client` (URLs and bodies redacted) |
-| Site changed before a release | `parsers: { thread: myParseThread }`                                      |
-| Custom fetch (proxy, pinning) | `fetch`                                                                   |
+| Need                          | Use                                                                    |
+| ----------------------------- | ---------------------------------------------------------------------- |
+| Logging, metrics              | `db.on(...)`, or `logger`. In Node, `DEBUG=scubatalk`                  |
+| Caching, mocking, tracing     | middleware: `use: [async (ctx, next) => next(ctx)]`                    |
+| Record responses as fixtures  | `recordMiddleware(fn)` from `scubatalk-sdk` (URLs and bodies redacted) |
+| Site changed before a release | `parsers: { thread: myParseThread }`                                   |
+| Custom fetch (proxy, pinning) | `fetch`                                                                |
 
 ## Testing your app
 
 ```ts
-import { ScubaTalk } from 'scubatalk-client';
-import { createMockSite, reply, page } from 'scubatalk-client/testing';
+import { ScubaTalk } from 'scubatalk-sdk';
+import { createMockSite, reply, page } from 'scubatalk-sdk/testing';
 
 const site = createMockSite([
   // Every POST fetches a security token first; serve one from a page.
@@ -222,7 +222,7 @@ Ready-made failures include `floodControl`, `csrfError`, `loginRequired`, `noPer
 
 ## Status
 
-Published on npm as [`scubatalk-client`](https://www.npmjs.com/package/scubatalk-client) (the badge above shows the current version; [CHANGELOG.md](CHANGELOG.md) lists what changed). Releases are built and published from GitHub Actions with npm provenance. The API may still change before 1.0. See [docs/SPEC.md](docs/SPEC.md) for the design and what's left.
+Published on npm as [`scubatalk-sdk`](https://www.npmjs.com/package/scubatalk-sdk) (the badge above shows the current version; [CHANGELOG.md](CHANGELOG.md) lists what changed). Releases are built and published from GitHub Actions with npm provenance. The API may still change before 1.0. See [docs/SPEC.md](docs/SPEC.md) for the design and what's left.
 
 **Verified live against scubaboard.com** (with a real account, `test/live*.ts`):
 

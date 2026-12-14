@@ -3,7 +3,7 @@
 Every failure is a `ScubaTalkError`. Check `error.code`. Don't use `instanceof`, which breaks across bundles; use `isScubaTalkError(e, code?)` instead. `code` can be one code or a list: `isScubaTalkError(e, ['AUTH_REQUIRED', 'SESSION_EXPIRED'])`.
 
 ```ts
-import { isScubaTalkError } from 'scubatalk-client';
+import { isScubaTalkError } from 'scubatalk-sdk';
 
 try {
   await db.threads.reply(672070, '<p>Thanks!</p>');
