@@ -318,6 +318,24 @@ export interface Thread extends Paged<Post> {
   canEditTitle?: boolean;
   /** You can change the tags (`threads.setTags`). */
   canEditTags?: boolean;
+  /**
+   * The "Similar threads" the site lists under the thread (up to five), each with its forum. Absent when the page has
+   * none (some thread types and guest pages leave the block out).
+   */
+  similar?: ThreadSummary[];
+}
+
+/** `threads.newPosts`: posts added to a thread after a given time. */
+export interface NewPosts {
+  /** The new posts, oldest first. The site sends at most the newest three. Empty when nothing is new. */
+  items: Post[];
+  /** The newest post's date: pass it as `after` on the next call. Absent when nothing is new. */
+  lastDate?: Timestamp;
+  /**
+   * More posts arrived than the site sends at once: `items` are only the newest, and the ones before them are missing.
+   * Reload the thread's last page (or pages) instead.
+   */
+  more: boolean;
 }
 
 /** A poll to attach to a new thread (`threads.create(…, { poll })`). Defaults match the site's form. */
