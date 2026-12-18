@@ -53,6 +53,13 @@ const pages: Record<string, () => Promise<string>> = {
   'whats-new-posts.html': async () => (await db.page('/whats-new/posts/')).text,
   'watched-threads.html': async () => (await db.page('/watched/threads')).text,
   'new-thread-form.html': async () => (await db.page('/forums/265/post-thread')).text,
+  // Posts after a date (`threads.newPosts`): just before the 4th-newest post, so the site sends the newest three and
+  // its "There are more posts to display" notice.
+  'new-posts.json': async () => {
+    const posts = (await db.threads.latest(672070)).items;
+    const after = posts.at(-4)!.date - 1;
+    return JSON.stringify(await db.ajax(`/threads/672070/new-posts?after=${after}`));
+  },
   'edit-form.json': async () => {
     const mine = (await db.search.byMember((await db.auth.me())!.id)).items.find((i: { postId?: number }) => i.postId);
     if (!mine) throw new Error('account has no posts to open in the editor');

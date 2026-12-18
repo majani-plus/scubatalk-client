@@ -77,6 +77,25 @@ test('thread page', () => {
     t.items.map((x) => x.position),
     [...t.items.keys()].map((i) => i + 1),
   );
+  // "Similar threads" under the thread: full rows, none of them the thread itself or its posts.
+  assert.deepEqual(
+    t.similar?.map((x) => x.id),
+    [646938, 667370, 630731, 618924, 603369],
+  );
+  assert.ok(t.similar?.every((x) => x.title && x.url.includes('/threads/') && x.forum?.id && x.replies !== undefined));
+  assert.equal(t.similar?.[0].forum?.id, 94);
+  assert.equal(p.parseThread(fx('thread-article.html')).similar, undefined);
+});
+
+test('new posts since a date', () => {
+  const html = fxJson('new-posts.json');
+  assert.deepEqual(
+    p.parsePosts(html).map((x) => x.id),
+    [10860875, 10861824, 10864101],
+  );
+  assert.equal(p.parseNewPostsMore(html), true);
+  assert.equal(p.parseNewPostsMore(p.parsePosts(html)[0].html), false);
+  assert.equal(p.parseNewPostsMore('\n\n'), false);
 });
 
 test('thread page 2 (guest)', () => {

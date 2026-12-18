@@ -13,6 +13,28 @@ const make = (routes: MockRoute[], opts = {}) => {
   return { site, db: new ScubaTalk({ fetch: site.fetch, minIntervalMs: 100, ...opts }) };
 };
 
+test('threads.newPosts: posts after a date, the next date, and whether some were left out', async () => {
+  const saved = JSON.parse(fx('new-posts.json'));
+  const { site, db } = make([
+    ['GET', /^\/threads\/672070\/new-posts\?after=1796000000/, () => reply.json(saved)],
+    [
+      'GET',
+      /^\/threads\/672070\/new-posts\?after=1796449261/,
+      () => reply.json({ status: 'ok', html: { content: '\n\n' }, lastDate: null }),
+    ],
+  ]);
+  const fresh = await db.threads.newPosts(672070, 1796000000.7, { priority: 'low' });
+  assert.deepEqual(
+    fresh.items.map((x) => x.id),
+    [10860875, 10861824, 10864101],
+  );
+  assert.equal(fresh.lastDate, 1796449261);
+  assert.equal(fresh.more, true);
+  assert.equal(site.calls('GET', /new-posts/)[0].headers.get('x-requested-with'), 'XMLHttpRequest');
+  assert.deepEqual(await db.threads.newPosts(672070, fresh.lastDate!), { items: [], more: false });
+  await assert.rejects(db.threads.newPosts(672070, 0), (e) => isScubaTalkError(e) && e.code === 'CONFIG');
+});
+
 test('login: JSON-mode post, cookies kept and scoped, user and token picked up', async () => {
   const { site, db } = make([
     [

@@ -446,8 +446,28 @@ export function parseThread(html: string): Thread {
     ...(hrefs(root, /\/threads\/[^/]+\/edit$/) && { canEditTitle: true }),
     ...(hrefs(root, /\/threads\/[^/]+\/tags$/) && { canEditTags: true }),
     items: parsePosts(html),
+    ...similarOf(root),
     ...parsePagination(root),
   };
+}
+
+/** The "Similar threads" widget under a thread (XenForo Enhanced Search). */
+const similarOf = (root: HTMLElement): { similar?: ThreadSummary[] } => {
+  const items = root
+    .querySelectorAll('[data-widget-definition="xfes_similar_threads"] .structItem--thread')
+    .map(parseThreadItem)
+    .filter((t) => t.id > 0);
+  return items.length ? { similar: items } : {};
+};
+
+/**
+ * `threads/{id}/new-posts` adds a notice after the posts when more arrived than it sends ("There are more posts to
+ * display. View them?"). True when the reply has it.
+ */
+export function parseNewPostsMore(html: string): boolean {
+  return dom(html)
+    .querySelectorAll('.message-cell--alert a[href]')
+    .some((a) => /\/posts\/\d+/.test(a.getAttribute('href') ?? ''));
 }
 
 /** Poll results (thread page block or the `/poll/results` overlay). */

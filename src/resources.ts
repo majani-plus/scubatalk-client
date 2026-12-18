@@ -2,7 +2,7 @@
 // the same primitive extensions use.
 import type { CallOptions, RawResponse, ScubaTalk, VerifyResult, WriteOptions, XfJson } from './client.ts';
 import { ScubaTalkError } from './errors.ts';
-import { absUrl, dom, routeId } from './parse.ts';
+import { absUrl, dom, parseNewPostsMore, routeId } from './parse.ts';
 import { parseSearchForm } from './parse-site.ts';
 import type {
   Category,
@@ -12,6 +12,7 @@ import type {
   LoginResult,
   Member,
   NewPoll,
+  NewPosts,
   Paged,
   Post,
   ReplyForm,
@@ -465,6 +466,36 @@ export function createResources(db: ScubaTalk) {
     unread: (id: Id, o?: CallOptions) => getThreadPage(route(db, 'threads', id, 'unread'), 'threads.unread', `load thread ${id}`, o),
     /** Open at the last post. */
     latest: (id: Id, o?: CallOptions) => getThreadPage(route(db, 'threads', id, 'latest'), 'threads.latest', `load thread ${id}`, o),
+
+    /**
+     * Posts added after `after` (Unix seconds: the last post's `date`, or the previous call's `lastDate`). One cheap
+     * read, for keeping an open thread up to date; poll it gently (`priority: 'low'`, seconds apart). The site sends
+     * at most the newest three: when `more` is true, reload the thread's last page instead.
+     *
+     * @example
+     * ```ts
+     * let after = thread.items.at(-1)!.date;
+     * const fresh = await db.threads.newPosts(672070, after, { priority: 'low' });
+     * if (fresh.more) reloadLastPage();
+     * else append(fresh.items);
+     * after = fresh.lastDate ?? after;
+     * ```
+     */
+    async newPosts(id: Id, after: number, o?: CallOptions): Promise<NewPosts> {
+      const since = int(Math.floor(after), 'date');
+      const r = await db.request({
+        operation: 'threads.newPosts',
+        action: `check thread ${id} for new posts`,
+        path: `${route(db, 'threads', id, 'new-posts')}?after=${since}`,
+        expect: 'json',
+        ...call(o),
+        parse: (r) => r.json!,
+      });
+      const html = String(r.html?.content ?? '');
+      const items = html.trim() ? p().posts(html) : [];
+      const lastDate = typeof r.lastDate === 'number' && r.lastDate > 0 ? r.lastDate : undefined;
+      return { items, ...(lastDate && { lastDate }), more: !!html.trim() && parseNewPostsMore(html) };
+    },
 
     /** The thread's reply form: editor contents (`messageHtml`) and the `attachmentHash` for `attachments.upload`. */
     async replyForm(id: Id, o?: CallOptions): Promise<ReplyForm> {
