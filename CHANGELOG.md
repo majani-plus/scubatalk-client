@@ -6,6 +6,12 @@ Versions before 0.5.0 were development milestones and weren't published.
 
 ## Unreleased
 
+## 0.9.0 (2026-12-18)
+
+### Minor Changes
+
+- 66e2e52: `threads.newPosts(id, after)`: the posts added to a thread after a date (at most the newest three, with `more` when some were left out), for keeping an open thread up to date. Thread pages now carry `similar`, the "Similar threads" the site lists under a thread.
+
 ## 0.8.1 (2026-12-14)
 
 ### Patch Changes
