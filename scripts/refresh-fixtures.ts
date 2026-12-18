@@ -169,6 +169,8 @@ const scrub = (s: string) =>
     .replace(/\d{10}%2C[0-9a-f]{32}/gi, '1700000000%2C00000000000000000000000000000000')
     .replace(/(webauthn_challenge\\?" value=\\?")[^"\\]+/g, '$1x')
     .replace(/(name=\\?"attachment_hash\\?" value=\\?")[0-9a-f]{32}/g, `$1${'0'.repeat(32)}`)
+    // The same hash inside attachment_hash_combined (HTML-escaped JSON).
+    .replace(/(&quot;hash&quot;:&quot;)[0-9a-f]{32}/g, `$1${'0'.repeat(32)}`)
     .replace(/([?&]t=)\d{10}(?:,|%2C)[0-9a-f]{32}/gi, '$11700000000%2C00000000000000000000000000000000')
     .replace(/\?hash=[0-9a-f]{16,}/g, '?hash=0');
 
